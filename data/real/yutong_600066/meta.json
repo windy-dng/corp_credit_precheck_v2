@@ -1,0 +1,45 @@
+{
+ "slug": "yutong_600066",
+ "name": "宇通客车股份有限公司",
+ "short": "宇通客车",
+ "code": "600066",
+ "year": 2024,
+ "url": "https://static.cninfo.com.cn/finalpage/2025-04-01/1222974533.PDF",
+ "role": "dev",
+ "sha256_original": "5edfe6e4ac095d6c28e17903cc87e284b5d8f75ba3be3f4515a0fbb92f5bc023",
+ "original_pages": 158,
+ "selected_pages": {
+  "公司信息": [
+   4
+  ],
+  "主要会计数据": [
+   5
+  ],
+  "前五名客户": [
+   14
+  ],
+  "重大诉讼": [
+   50
+  ],
+  "对外担保": [
+   51,
+   52
+  ],
+  "审计报告": [
+   57
+  ],
+  "合并资产负债表": [
+   59,
+   60
+  ],
+  "合并利润表": [
+   63
+  ],
+  "合并现金流量表": [
+   65
+  ]
+ },
+ "excerpt_pdf": "宇通客车2024年年度报告_节选.pdf",
+ "sha256_excerpt_pdf": "3b850ae6e79274991a3361e287935ec760cfa6c9a5b5b94c7cb92b524b0a41b6",
+ "excerpt_txt": "宇通客车2024年年度报告_节选.txt"
+}

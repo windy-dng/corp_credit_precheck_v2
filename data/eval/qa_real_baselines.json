@@ -1,0 +1,194 @@
+{
+ "_note": "调优过程中各阶段的实测数（hybrid 模式），原始日志见 artifacts/qa_tuning_log/*.txt。中间阶段的代码已不存在于工作区（见 git 历史），所以这些数是记录值，不由 eval_runner 重算；最终阶段的数由 eval_runner 实时重算。",
+ "rows": [
+  {
+   "set": "qa_real_holdout2（第 1–3 轮主指标）",
+   "stage": "调优前代码（commit 05eb228，tfidf 向量）",
+   "acc": "24/42 = 57.1%",
+   "refusal_p": "13/17 = 0.765",
+   "refusal_r": "13/18 = 0.722"
+  },
+  {
+   "set": "qa_real_holdout2（第 1–3 轮主指标）",
+   "stage": "第 1 轮后",
+   "acc": "31/42 = 73.8%",
+   "refusal_p": "16/21 = 0.762",
+   "refusal_r": "16/18 = 0.889"
+  },
+  {
+   "set": "qa_real_holdout2（第 1–3 轮主指标）",
+   "stage": "第 2 轮后",
+   "acc": "32/42 = 76.2%",
+   "refusal_p": "16/20 = 0.800",
+   "refusal_r": "16/18 = 0.889"
+  },
+  {
+   "set": "qa_real_holdout2（第 1–3 轮主指标）",
+   "stage": "第 3 轮后（最终）",
+   "acc": "32/42 = 76.2%",
+   "refusal_p": "16/20 = 0.800",
+   "refusal_r": "16/18 = 0.889"
+  },
+  {
+   "set": "qa_real_holdout（已看过错例）",
+   "stage": "调优前基线",
+   "acc": "17/54 = 31.5%",
+   "refusal_p": "16/28 = 0.571",
+   "refusal_r": "16/24 = 0.667"
+  },
+  {
+   "set": "qa_real_holdout（已看过错例）",
+   "stage": "第 1 轮后",
+   "acc": "33/54 = 61.1%",
+   "refusal_p": "23/35 = 0.657",
+   "refusal_r": "23/24 = 0.958"
+  },
+  {
+   "set": "qa_real_holdout（已看过错例）",
+   "stage": "第 2 轮后",
+   "acc": "37/54 = 68.5%",
+   "refusal_p": "23/32 = 0.719",
+   "refusal_r": "23/24 = 0.958"
+  },
+  {
+   "set": "qa_real_holdout（已看过错例）",
+   "stage": "第 3 轮后（最终）",
+   "acc": "38/54 = 70.4%",
+   "refusal_p": "23/32 = 0.719",
+   "refusal_r": "23/24 = 0.958"
+  },
+  {
+   "set": "qa_real_dev",
+   "stage": "调优前基线",
+   "acc": "8/24 = 33.3%",
+   "refusal_p": "9/13 = 0.692",
+   "refusal_r": "9/12 = 0.750"
+  },
+  {
+   "set": "qa_real_dev",
+   "stage": "最终",
+   "acc": "24/24",
+   "refusal_p": "12/12",
+   "refusal_r": "12/12"
+  },
+  {
+   "set": "qa_real_dev2",
+   "stage": "调优前代码",
+   "acc": "13/24 = 54.2%",
+   "refusal_p": "8/9 = 0.889",
+   "refusal_r": "8/12 = 0.667"
+  },
+  {
+   "set": "qa_real_dev2",
+   "stage": "第 1 轮后（写成时）",
+   "acc": "16/24 = 66.7%",
+   "refusal_p": "12/17 = 0.706",
+   "refusal_r": "12/12"
+  },
+  {
+   "set": "qa_real_dev2",
+   "stage": "最终",
+   "acc": "24/24",
+   "refusal_p": "12/12",
+   "refusal_r": "12/12"
+  },
+  {
+   "set": "qa_holdout（旧样例留出集，第 3 轮被当作开发集使用，已不是留出集）",
+   "stage": "旧报告",
+   "acc": "13/17 = 76.5%",
+   "refusal_p": "6/10 = 0.6",
+   "refusal_r": "6/7 = 0.857"
+  },
+  {
+   "set": "qa_holdout（同上）",
+   "stage": "最终",
+   "acc": "16/17 = 94.1%",
+   "refusal_p": "7/7 = 1.0",
+   "refusal_r": "7/7 = 1.0"
+  },
+  {
+   "set": "qa_real_dev3（第 4 轮开发集）",
+   "stage": "第 4 轮修前",
+   "acc": "8/22 = 36.4%",
+   "refusal_p": "9/17 = 0.529",
+   "refusal_r": "9/10 = 0.900"
+  },
+  {
+   "set": "qa_real_dev3（第 4 轮开发集）",
+   "stage": "第 4 轮修后",
+   "acc": "22/22 = 100%",
+   "refusal_p": "10/10 = 1.000",
+   "refusal_r": "10/10 = 1.000"
+  },
+  {
+   "set": "qa_real_holdout2（第 4 轮起已看过）",
+   "stage": "第 4 轮修后",
+   "acc": "42/42 = 100%",
+   "refusal_p": "18/18 = 1.000",
+   "refusal_r": "18/18 = 1.000"
+  },
+  {
+   "set": "qa_real_holdout（已看过错例）",
+   "stage": "第 4 轮修后",
+   "acc": "40/54 = 74.1%",
+   "refusal_p": "24/32 = 0.750",
+   "refusal_r": "24/24 = 1.000"
+  },
+  {
+   "set": "qa_real_holdout4_lightwindy（独立同事编写；第 4 轮唯一官方测分）",
+   "stage": "第 4 轮后（官方，只测一次）",
+   "acc": "11/28 = 39.3%",
+   "refusal_p": "6/12 = 0.500",
+   "refusal_r": "6/12 = 0.500"
+  },
+  {
+   "set": "qa_real_holdout4_lightwindy（失败分析后已烧毁，第 5 轮当开发集）",
+   "stage": "第 5 轮后（已看过，不代表泛化）",
+   "acc": "25/28 = 89.3%",
+   "refusal_p": "12/13 = 0.923",
+   "refusal_r": "12/12 = 1.000"
+  },
+  {
+   "set": "qa_real_dev4（第 5 轮自写开发集）",
+   "stage": "第 5 轮修前",
+   "acc": "9/26 = 34.6%",
+   "refusal_p": "4/8 = 0.500",
+   "refusal_r": "4/8 = 0.500"
+  },
+  {
+   "set": "qa_real_dev4（第 5 轮自写开发集）",
+   "stage": "第 5 轮后",
+   "acc": "24/26 = 92.3%",
+   "refusal_p": "8/9 = 0.889",
+   "refusal_r": "8/8 = 1.000"
+  },
+  {
+   "set": "qa_real_dev5（第 6 轮自写开发集）",
+   "stage": "第 6 轮修前",
+   "acc": "12/23 = 52.2%",
+   "refusal_p": "0/5 = 0.000",
+   "refusal_r": "0/6 = 0.000"
+  },
+  {
+   "set": "qa_real_dev5（第 6 轮自写开发集）",
+   "stage": "第 6 轮后",
+   "acc": "23/23 = 100.0%",
+   "refusal_p": "6/6 = 1.000",
+   "refusal_r": "6/6 = 1.000"
+  },
+  {
+   "set": "qa_real_holdout5_lightwindy（已烧毁，已看过）",
+   "stage": "第 5 轮后官方一次",
+   "acc": "23/28 = 82.1%",
+   "refusal_p": "10/11 = 0.909",
+   "refusal_r": "10/12 = 0.833"
+  },
+  {
+   "set": "qa_real_holdout5_lightwindy（已烧毁，已看过）",
+   "stage": "第 6 轮后（调参后，不代表泛化）",
+   "acc": "28/28 = 100.0%",
+   "refusal_p": "12/12 = 1.000",
+   "refusal_r": "12/12 = 1.000"
+  }
+ ]
+}

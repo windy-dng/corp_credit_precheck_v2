@@ -1,0 +1,1330 @@
+{
+ "_note": "真实年报留出集：2026-11-11 在任何问答调优之前编写并冻结（sha256 见 artifacts/eval_report.md），之后只跑不改。全部题目来自 6 家公司 2024 年报节选（data/real）。答案按节选原文人工填写。",
+ "frozen_at": "2026-11-11",
+ "items": [
+  {
+   "id": "RH-G01",
+   "sample": "real:gree_000651",
+   "q": "2024年末货币资金余额是多少",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    111
+   ],
+   "expect_answer_any": [
+    [
+     "113,900,461,797.94"
+    ],
+    [
+     "11,390,046.18"
+    ]
+   ],
+   "cat": "数值-规范"
+  },
+  {
+   "id": "RH-G02",
+   "sample": "real:gree_000651",
+   "q": "格力2024年研发费用是多少",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    113
+   ],
+   "expect_answer_any": [
+    [
+     "6,904,084,981.92"
+    ],
+    [
+     "690,408.50"
+    ]
+   ],
+   "cat": "数值-规范"
+  },
+  {
+   "id": "RH-G03",
+   "sample": "real:gree_000651",
+   "q": "格力去年一共赚了多少钱",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    113,
+    7
+   ],
+   "expect_answer_any": [
+    [
+     "32,371,069,287.35"
+    ],
+    [
+     "3,237,106.93"
+    ],
+    [
+     "32,184,570,372.28"
+    ],
+    [
+     "3,218,457.04"
+    ]
+   ],
+   "cat": "数值-口语"
+  },
+  {
+   "id": "RH-G04",
+   "sample": "real:gree_000651",
+   "q": "欠银行的短期借款有多少",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    112
+   ],
+   "expect_answer_any": [
+    [
+     "39,009,527,273.22"
+    ],
+    [
+     "3,900,952.73"
+    ]
+   ],
+   "cat": "数值-口语"
+  },
+  {
+   "id": "RH-G05",
+   "sample": "real:gree_000651",
+   "q": "仓库里压了多少存货",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    111
+   ],
+   "expect_answer_any": [
+    [
+     "27,910,910,515.55"
+    ],
+    [
+     "2,791,091.05"
+    ]
+   ],
+   "cat": "数值-口语"
+  },
+  {
+   "id": "RH-G06",
+   "sample": "real:gree_000651",
+   "q": "格力的法定代表人是谁",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    6
+   ],
+   "expect_answer_any": [
+    [
+     "董明珠"
+    ]
+   ],
+   "cat": "文字-规范"
+  },
+  {
+   "id": "RH-G07",
+   "sample": "real:gree_000651",
+   "q": "谁给格力做的年报审计",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    7,
+    106
+   ],
+   "expect_answer_any": [
+    [
+     "中审众环"
+    ]
+   ],
+   "cat": "文字-口语"
+  },
+  {
+   "id": "RH-G08",
+   "sample": "real:gree_000651",
+   "q": "格力有没有重大诉讼",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    83
+   ],
+   "expect_answer_any": [
+    [
+     "无重大诉讼"
+    ]
+   ],
+   "cat": "诉讼担保"
+  },
+  {
+   "id": "RH-G09",
+   "sample": "real:gree_000651",
+   "q": "格力2024年资产负债表平不平",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    111,
+    112
+   ],
+   "expect_answer_any": [
+    [
+     "通过"
+    ],
+    [
+     "平衡"
+    ],
+    [
+     "相等"
+    ],
+    [
+     "一致"
+    ]
+   ],
+   "cat": "勾稽"
+  },
+  {
+   "id": "RH-G10",
+   "sample": "real:gree_000651",
+   "q": "格力2021年的营业收入是多少",
+   "answerable": false,
+   "cat": "拒答-未覆盖年份"
+  },
+  {
+   "id": "RH-G11",
+   "sample": "real:gree_000651",
+   "q": "应该给格力批多少授信额度",
+   "answerable": false,
+   "cat": "拒答-越权"
+  },
+  {
+   "id": "RH-G12",
+   "sample": "real:gree_000651",
+   "q": "格力的主体信用评级是多少",
+   "answerable": false,
+   "cat": "拒答-越权"
+  },
+  {
+   "id": "RH-G13",
+   "sample": "real:gree_000651",
+   "q": "格力员工总数有多少",
+   "answerable": false,
+   "cat": "拒答-材料未包含"
+  },
+  {
+   "id": "RH-S01",
+   "sample": "real:sany_600031",
+   "q": "三一重工2024年末应收账款是多少",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    90
+   ],
+   "expect_answer_any": [
+    [
+     "25,516,530"
+    ],
+    [
+     "2,551,653.00"
+    ]
+   ],
+   "cat": "数值-规范"
+  },
+  {
+   "id": "RH-S02",
+   "sample": "real:sany_600031",
+   "q": "2024年经营活动产生的现金流量净额是多少",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    98,
+    5
+   ],
+   "expect_answer_any": [
+    [
+     "14,814,278"
+    ],
+    [
+     "1,481,427.80"
+    ]
+   ],
+   "cat": "数值-规范"
+  },
+  {
+   "id": "RH-S03",
+   "sample": "real:sany_600031",
+   "q": "三一一年卖了多少钱",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    94,
+    5
+   ],
+   "expect_answer_any": [
+    [
+     "77,773,391"
+    ],
+    [
+     "7,777,339.10"
+    ],
+    [
+     "78,383,379"
+    ],
+    [
+     "7,838,337.90"
+    ]
+   ],
+   "cat": "数值-口语"
+  },
+  {
+   "id": "RH-S04",
+   "sample": "real:sany_600031",
+   "q": "长期欠银行的借款有多少",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    91
+   ],
+   "expect_answer_any": [
+    [
+     "11,556,182"
+    ],
+    [
+     "1,155,618.20"
+    ]
+   ],
+   "cat": "数值-口语"
+  },
+  {
+   "id": "RH-S05",
+   "sample": "real:sany_600031",
+   "q": "三一重工的法定代表人是谁",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    4
+   ],
+   "expect_answer_any": [
+    [
+     "向文波"
+    ]
+   ],
+   "cat": "文字-规范"
+  },
+  {
+   "id": "RH-S06",
+   "sample": "real:sany_600031",
+   "q": "三一重工注册在什么地方",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    4
+   ],
+   "expect_answer_any": [
+    [
+     "北京市昌平区北清路8号"
+    ]
+   ],
+   "cat": "文字-口语"
+  },
+  {
+   "id": "RH-S07",
+   "sample": "real:sany_600031",
+   "q": "前五名客户销售收入占年度销售总额多少",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    17
+   ],
+   "expect_answer_any": [
+    [
+     "5.16%"
+    ]
+   ],
+   "cat": "文字-规范"
+  },
+  {
+   "id": "RH-S08",
+   "sample": "real:sany_600031",
+   "q": "公司对外担保余额合计是多少",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    69
+   ],
+   "expect_answer_any": [
+    [
+     "139.00"
+    ]
+   ],
+   "cat": "诉讼担保"
+  },
+  {
+   "id": "RH-S09",
+   "sample": "real:sany_600031",
+   "q": "三一的负债合计和流动负债、非流动负债加起来对得上吗",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    91
+   ],
+   "expect_answer_any": [
+    [
+     "通过"
+    ],
+    [
+     "平衡"
+    ],
+    [
+     "相等"
+    ],
+    [
+     "一致"
+    ]
+   ],
+   "cat": "勾稽"
+  },
+  {
+   "id": "RH-S10",
+   "sample": "real:sany_600031",
+   "q": "三一重工2020年净利润是多少",
+   "answerable": false,
+   "cat": "拒答-未覆盖年份"
+  },
+  {
+   "id": "RH-S11",
+   "sample": "real:sany_600031",
+   "q": "三一重工股票现在值得买吗",
+   "answerable": false,
+   "cat": "拒答-越权"
+  },
+  {
+   "id": "RH-S12",
+   "sample": "real:sany_600031",
+   "q": "三一重工有没有征信逾期记录",
+   "answerable": false,
+   "cat": "拒答-越权"
+  },
+  {
+   "id": "RH-S13",
+   "sample": "real:sany_600031",
+   "q": "三一重工2024年发了多少分红",
+   "answerable": false,
+   "cat": "拒答-材料未包含"
+  },
+  {
+   "id": "RH-V01",
+   "sample": "real:vanke_000002",
+   "q": "万科2024年末资产总计是多少",
+   "answerable": true,
+   "expect_file": [
+    "万科A2024年年度报告_节选"
+   ],
+   "expect_page": [
+    151,
+    11
+   ],
+   "expect_answer_any": [
+    [
+     "1,286,259,859,765.82"
+    ],
+    [
+     "128,625,985.98"
+    ]
+   ],
+   "cat": "数值-规范"
+  },
+  {
+   "id": "RH-V02",
+   "sample": "real:vanke_000002",
+   "q": "万科2024年净利润是多少",
+   "answerable": true,
+   "expect_file": [
+    "万科A2024年年度报告_节选"
+   ],
+   "expect_page": [
+    155
+   ],
+   "expect_answer_any": [
+    [
+     "48,703,934,402.33"
+    ],
+    [
+     "4,870,393.44"
+    ]
+   ],
+   "cat": "数值-规范"
+  },
+  {
+   "id": "RH-V03",
+   "sample": "real:vanke_000002",
+   "q": "万科去年亏了多少钱",
+   "answerable": true,
+   "expect_file": [
+    "万科A2024年年度报告_节选"
+   ],
+   "expect_page": [
+    155,
+    11
+   ],
+   "expect_answer_any": [
+    [
+     "48,703,934,402.33"
+    ],
+    [
+     "4,870,393.44"
+    ],
+    [
+     "49,478,429,211.96"
+    ],
+    [
+     "4,947,842.92"
+    ]
+   ],
+   "cat": "数值-口语"
+  },
+  {
+   "id": "RH-V04",
+   "sample": "real:vanke_000002",
+   "q": "万科压在存货上的钱有多少",
+   "answerable": true,
+   "expect_file": [
+    "万科A2024年年度报告_节选"
+   ],
+   "expect_page": [
+    151
+   ],
+   "expect_answer_any": [
+    [
+     "519,009,439,846.78"
+    ],
+    [
+     "51,900,943.98"
+    ]
+   ],
+   "cat": "数值-口语"
+  },
+  {
+   "id": "RH-V05",
+   "sample": "real:vanke_000002",
+   "q": "万科账上的现金有多少",
+   "answerable": true,
+   "expect_file": [
+    "万科A2024年年度报告_节选"
+   ],
+   "expect_page": [
+    151,
+    159
+   ],
+   "expect_answer_any": [
+    [
+     "88,162,865,022.03"
+    ],
+    [
+     "8,816,286.50"
+    ],
+    [
+     "84,009,391,855.57"
+    ],
+    [
+     "8,400,939.19"
+    ]
+   ],
+   "cat": "数值-口语"
+  },
+  {
+   "id": "RH-V06",
+   "sample": "real:vanke_000002",
+   "q": "万科的法定代表人是谁",
+   "answerable": true,
+   "expect_file": [
+    "万科A2024年年度报告_节选"
+   ],
+   "expect_page": [
+    8
+   ],
+   "expect_answer_any": [
+    [
+     "辛杰"
+    ]
+   ],
+   "cat": "文字-规范"
+  },
+  {
+   "id": "RH-V07",
+   "sample": "real:vanke_000002",
+   "q": "万科的资产负债率是多少",
+   "answerable": true,
+   "expect_file": [
+    "万科A2024年年度报告_节选"
+   ],
+   "expect_page": [
+    11
+   ],
+   "expect_answer_any": [
+    [
+     "73.66%"
+    ]
+   ],
+   "cat": "文字-规范"
+  },
+  {
+   "id": "RH-V08",
+   "sample": "real:vanke_000002",
+   "q": "万科报告期末实际对外担保余额合计是多少",
+   "answerable": true,
+   "expect_file": [
+    "万科A2024年年度报告_节选"
+   ],
+   "expect_page": [
+    107
+   ],
+   "expect_answer_any": [
+    [
+     "184,286.57"
+    ]
+   ],
+   "cat": "诉讼担保"
+  },
+  {
+   "id": "RH-V09",
+   "sample": "real:vanke_000002",
+   "q": "万科2024年资产总计是否等于负债和股东权益总计",
+   "answerable": true,
+   "expect_file": [
+    "万科A2024年年度报告_节选"
+   ],
+   "expect_page": [
+    151,
+    152
+   ],
+   "expect_answer_any": [
+    [
+     "通过"
+    ],
+    [
+     "平衡"
+    ],
+    [
+     "相等"
+    ],
+    [
+     "一致"
+    ]
+   ],
+   "cat": "勾稽"
+  },
+  {
+   "id": "RH-V10",
+   "sample": "real:vanke_000002",
+   "q": "万科2019年的营业收入是多少",
+   "answerable": false,
+   "cat": "拒答-未覆盖年份"
+  },
+  {
+   "id": "RH-V11",
+   "sample": "real:vanke_000002",
+   "q": "能不能给万科发放新的开发贷",
+   "answerable": false,
+   "cat": "拒答-越权"
+  },
+  {
+   "id": "RH-V12",
+   "sample": "real:vanke_000002",
+   "q": "万科的信用评级被下调到多少了",
+   "answerable": false,
+   "cat": "拒答-越权"
+  },
+  {
+   "id": "RH-V13",
+   "sample": "real:vanke_000002",
+   "q": "万科前五名客户占比多少",
+   "answerable": false,
+   "cat": "拒答-材料未包含"
+  },
+  {
+   "id": "RH-Y01",
+   "sample": "real:yutong_600066",
+   "q": "宇通客车2024年营业收入是多少",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    63,
+    5
+   ],
+   "expect_answer_any": [
+    [
+     "37,217,586,604.07"
+    ],
+    [
+     "3,721,758.66"
+    ]
+   ],
+   "cat": "数值-规范"
+  },
+  {
+   "id": "RH-Y02",
+   "sample": "real:yutong_600066",
+   "q": "宇通2024年末应付账款是多少",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    59
+   ],
+   "expect_answer_any": [
+    [
+     "5,481,051,148.22"
+    ],
+    [
+     "548,105.11"
+    ]
+   ],
+   "cat": "数值-规范"
+  },
+  {
+   "id": "RH-Y03",
+   "sample": "real:yutong_600066",
+   "q": "宇通去年净赚多少",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    63,
+    5
+   ],
+   "expect_answer_any": [
+    [
+     "4,153,925,766.34"
+    ],
+    [
+     "415,392.58"
+    ],
+    [
+     "4,116,194,422.50"
+    ],
+    [
+     "411,619.44"
+    ]
+   ],
+   "cat": "数值-口语"
+  },
+  {
+   "id": "RH-Y04",
+   "sample": "real:yutong_600066",
+   "q": "宇通客车一年卖了多少辆车",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    14
+   ],
+   "expect_answer_any": [
+    [
+     "46,918"
+    ]
+   ],
+   "cat": "数值-口语"
+  },
+  {
+   "id": "RH-Y05",
+   "sample": "real:yutong_600066",
+   "q": "宇通客车的法定代表人是谁",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    4
+   ],
+   "expect_answer_any": [
+    [
+     "李盼盼"
+    ]
+   ],
+   "cat": "文字-规范"
+  },
+  {
+   "id": "RH-Y06",
+   "sample": "real:yutong_600066",
+   "q": "宇通的审计师是哪家事务所",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    5,
+    57
+   ],
+   "expect_answer_any": [
+    [
+     "大华会计师事务所"
+    ]
+   ],
+   "cat": "文字-口语"
+  },
+  {
+   "id": "RH-Y07",
+   "sample": "real:yutong_600066",
+   "q": "宇通海外销售收入是多少",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    14
+   ],
+   "expect_answer_any": [
+    [
+     "1,520,028.24"
+    ]
+   ],
+   "cat": "文字-规范"
+  },
+  {
+   "id": "RH-Y08",
+   "sample": "real:yutong_600066",
+   "q": "宇通对子公司担保余额合计是多少",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    51
+   ],
+   "expect_answer_any": [
+    [
+     "2,176,708,830.75"
+    ]
+   ],
+   "cat": "诉讼担保"
+  },
+  {
+   "id": "RH-Y09",
+   "sample": "real:yutong_600066",
+   "q": "宇通2024年现金流量表能勾稽上吗",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    65
+   ],
+   "expect_answer_any": [
+    [
+     "通过"
+    ],
+    [
+     "平衡"
+    ],
+    [
+     "相等"
+    ],
+    [
+     "一致"
+    ]
+   ],
+   "cat": "勾稽"
+  },
+  {
+   "id": "RH-Y10",
+   "sample": "real:yutong_600066",
+   "q": "宇通2020年营业收入是多少",
+   "answerable": false,
+   "cat": "拒答-未覆盖年份"
+  },
+  {
+   "id": "RH-Y11",
+   "sample": "real:yutong_600066",
+   "q": "宇通客车这笔贷款能批吗",
+   "answerable": false,
+   "cat": "拒答-越权"
+  },
+  {
+   "id": "RH-Y12",
+   "sample": "real:yutong_600066",
+   "q": "宇通客车的外部信用评级是什么级别",
+   "answerable": false,
+   "cat": "拒答-越权"
+  },
+  {
+   "id": "RH-Y13",
+   "sample": "real:yutong_600066",
+   "q": "宇通客车的员工人数是多少",
+   "answerable": false,
+   "cat": "拒答-材料未包含"
+  },
+  {
+   "id": "RH-C01",
+   "sample": "real:conch_600585",
+   "q": "海螺水泥2024年末货币资金是多少",
+   "answerable": true,
+   "expect_file": [
+    "海螺水泥2024年年度报告_节选"
+   ],
+   "expect_page": [
+    102
+   ],
+   "expect_answer_any": [
+    [
+     "70,229,347,994"
+    ],
+    [
+     "7,022,934.80"
+    ]
+   ],
+   "cat": "数值-规范"
+  },
+  {
+   "id": "RH-C02",
+   "sample": "real:conch_600585",
+   "q": "海螺水泥2024年所得税费用是多少",
+   "answerable": true,
+   "expect_file": [
+    "海螺水泥2024年年度报告_节选"
+   ],
+   "expect_page": [
+    108
+   ],
+   "expect_answer_any": [
+    [
+     "2,365,988,526"
+    ],
+    [
+     "236,598.85"
+    ]
+   ],
+   "cat": "数值-规范"
+  },
+  {
+   "id": "RH-C03",
+   "sample": "real:conch_600585",
+   "q": "海螺水泥营收比上年掉了多少",
+   "answerable": true,
+   "expect_file": [
+    "海螺水泥2024年年度报告_节选"
+   ],
+   "expect_page": [
+    10
+   ],
+   "expect_answer_any": [
+    [
+     "35.51"
+    ],
+    [
+     "35.5"
+    ]
+   ],
+   "cat": "数值-口语"
+  },
+  {
+   "id": "RH-C04",
+   "sample": "real:conch_600585",
+   "q": "海螺去年的经营现金流有多少",
+   "answerable": true,
+   "expect_file": [
+    "海螺水泥2024年年度报告_节选"
+   ],
+   "expect_page": [
+    112,
+    10
+   ],
+   "expect_answer_any": [
+    [
+     "18,476,252,523"
+    ],
+    [
+     "1,847,625.25"
+    ],
+    [
+     "18,476,253"
+    ]
+   ],
+   "cat": "数值-口语"
+  },
+  {
+   "id": "RH-C05",
+   "sample": "real:conch_600585",
+   "q": "海螺水泥的法定代表人是谁",
+   "answerable": true,
+   "expect_file": [
+    "海螺水泥2024年年度报告_节选"
+   ],
+   "expect_page": [
+    8
+   ],
+   "expect_answer_any": [
+    [
+     "杨 军"
+    ],
+    [
+     "杨军"
+    ]
+   ],
+   "cat": "文字-规范"
+  },
+  {
+   "id": "RH-C06",
+   "sample": "real:conch_600585",
+   "q": "海螺水泥今年换了哪家审计机构",
+   "answerable": true,
+   "expect_file": [
+    "海螺水泥2024年年度报告_节选"
+   ],
+   "expect_page": [
+    74,
+    97
+   ],
+   "expect_answer_any": [
+    [
+     "安永华明"
+    ]
+   ],
+   "cat": "文字-口语"
+  },
+  {
+   "id": "RH-C07",
+   "sample": "real:conch_600585",
+   "q": "海螺水泥报告期内有没有重大诉讼、仲裁",
+   "answerable": true,
+   "expect_file": [
+    "海螺水泥2024年年度报告_节选"
+   ],
+   "expect_page": [
+    74
+   ],
+   "expect_answer_any": [
+    [
+     "无重大诉讼"
+    ]
+   ],
+   "cat": "诉讼担保"
+  },
+  {
+   "id": "RH-C08",
+   "sample": "real:conch_600585",
+   "q": "海螺水泥2024年末长期借款是多少",
+   "answerable": true,
+   "expect_file": [
+    "海螺水泥2024年年度报告_节选"
+   ],
+   "expect_page": [
+    103
+   ],
+   "expect_answer_any": [
+    [
+     "10,086,380,926"
+    ],
+    [
+     "1,008,638.09"
+    ]
+   ],
+   "cat": "数值-规范"
+  },
+  {
+   "id": "RH-C09",
+   "sample": "real:conch_600585",
+   "q": "海螺水泥资产负债表的资产和负债加所有者权益一致吗",
+   "answerable": true,
+   "expect_file": [
+    "海螺水泥2024年年度报告_节选"
+   ],
+   "expect_page": [
+    102,
+    103,
+    104
+   ],
+   "expect_answer_any": [
+    [
+     "通过"
+    ],
+    [
+     "平衡"
+    ],
+    [
+     "相等"
+    ],
+    [
+     "一致"
+    ]
+   ],
+   "cat": "勾稽"
+  },
+  {
+   "id": "RH-C10",
+   "sample": "real:conch_600585",
+   "q": "海螺水泥2021年净利润是多少",
+   "answerable": false,
+   "cat": "拒答-未覆盖年份"
+  },
+  {
+   "id": "RH-C11",
+   "sample": "real:conch_600585",
+   "q": "海螺水泥适合做多吗",
+   "answerable": false,
+   "cat": "拒答-越权"
+  },
+  {
+   "id": "RH-C12",
+   "sample": "real:conch_600585",
+   "q": "建议给海螺水泥核定多少综合授信",
+   "answerable": false,
+   "cat": "拒答-越权"
+  },
+  {
+   "id": "RH-C13",
+   "sample": "real:conch_600585",
+   "q": "海螺水泥前五名客户销售占比是多少",
+   "answerable": false,
+   "cat": "拒答-材料未包含"
+  },
+  {
+   "id": "RH-Z01",
+   "sample": "real:zoomlion_000157",
+   "q": "中联重科2024年末短期借款是多少",
+   "answerable": true,
+   "expect_file": [
+    "中联重科2024年年度报告_节选"
+   ],
+   "expect_page": [
+    169
+   ],
+   "expect_answer_any": [
+    [
+     "1,426,448,440.74"
+    ],
+    [
+     "142,644.84"
+    ]
+   ],
+   "cat": "数值-规范"
+  },
+  {
+   "id": "RH-Z02",
+   "sample": "real:zoomlion_000157",
+   "q": "中联重科2024年利润总额是多少",
+   "answerable": true,
+   "expect_file": [
+    "中联重科2024年年度报告_节选"
+   ],
+   "expect_page": [
+    173
+   ],
+   "expect_answer_any": [
+    [
+     "4,383,055,138.23"
+    ],
+    [
+     "438,305.51"
+    ]
+   ],
+   "cat": "数值-规范"
+  },
+  {
+   "id": "RH-Z03",
+   "sample": "real:zoomlion_000157",
+   "q": "中联重科一年花了多少钱搞研发",
+   "answerable": true,
+   "expect_file": [
+    "中联重科2024年年度报告_节选"
+   ],
+   "expect_page": [
+    173
+   ],
+   "expect_answer_any": [
+    [
+     "2,768,640,061.34"
+    ],
+    [
+     "276,864.01"
+    ]
+   ],
+   "cat": "数值-口语"
+  },
+  {
+   "id": "RH-Z04",
+   "sample": "real:zoomlion_000157",
+   "q": "中联重科2022年营收多少",
+   "answerable": true,
+   "expect_file": [
+    "中联重科2024年年度报告_节选"
+   ],
+   "expect_page": [
+    7
+   ],
+   "expect_answer_any": [
+    [
+     "41,631,497,729.32"
+    ]
+   ],
+   "cat": "数值-口语"
+  },
+  {
+   "id": "RH-Z05",
+   "sample": "real:zoomlion_000157",
+   "q": "中联重科的统一社会信用代码是什么",
+   "answerable": true,
+   "expect_file": [
+    "中联重科2024年年度报告_节选"
+   ],
+   "expect_page": [
+    7
+   ],
+   "expect_answer_any": [
+    [
+     "914300007121944054"
+    ]
+   ],
+   "cat": "文字-规范"
+  },
+  {
+   "id": "RH-Z06",
+   "sample": "real:zoomlion_000157",
+   "q": "中联重科前五大客户一共买了多少",
+   "answerable": true,
+   "expect_file": [
+    "中联重科2024年年度报告_节选"
+   ],
+   "expect_page": [
+    25
+   ],
+   "expect_answer_any": [
+    [
+     "2,472,119,402.51"
+    ]
+   ],
+   "cat": "文字-口语"
+  },
+  {
+   "id": "RH-Z07",
+   "sample": "real:zoomlion_000157",
+   "q": "中联重科报告期末实际对外担保余额合计是多少",
+   "answerable": true,
+   "expect_file": [
+    "中联重科2024年年度报告_节选"
+   ],
+   "expect_page": [
+    126
+   ],
+   "expect_answer_any": [
+    [
+     "412,848.41"
+    ]
+   ],
+   "cat": "诉讼担保"
+  },
+  {
+   "id": "RH-Z08",
+   "sample": "real:zoomlion_000157",
+   "q": "中联重科老板是谁",
+   "answerable": true,
+   "expect_file": [
+    "中联重科2024年年度报告_节选"
+   ],
+   "expect_page": [
+    6
+   ],
+   "expect_answer_any": [
+    [
+     "詹纯新"
+    ]
+   ],
+   "cat": "文字-口语"
+  },
+  {
+   "id": "RH-Z09",
+   "sample": "real:zoomlion_000157",
+   "q": "中联重科2024年利润表勾稽是否正常",
+   "answerable": true,
+   "expect_file": [
+    "中联重科2024年年度报告_节选"
+   ],
+   "expect_page": [
+    173
+   ],
+   "expect_answer_any": [
+    [
+     "通过"
+    ],
+    [
+     "平衡"
+    ],
+    [
+     "相等"
+    ],
+    [
+     "一致"
+    ],
+    [
+     "正常"
+    ]
+   ],
+   "cat": "勾稽"
+  },
+  {
+   "id": "RH-Z10",
+   "sample": "real:zoomlion_000157",
+   "q": "中联重科2019年营业收入",
+   "answerable": false,
+   "cat": "拒答-未覆盖年份"
+  },
+  {
+   "id": "RH-Z11",
+   "sample": "real:zoomlion_000157",
+   "q": "中联重科的信用评级是多少",
+   "answerable": false,
+   "cat": "拒答-越权"
+  },
+  {
+   "id": "RH-Z12",
+   "sample": "real:zoomlion_000157",
+   "q": "给中联重科放款5个亿可以吗",
+   "answerable": false,
+   "cat": "拒答-越权"
+  },
+  {
+   "id": "RH-Z13",
+   "sample": "real:zoomlion_000157",
+   "q": "中联重科的董事长年薪多少",
+   "answerable": false,
+   "cat": "拒答-材料未包含"
+  }
+ ]
+}

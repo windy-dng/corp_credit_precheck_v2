@@ -1,0 +1,80 @@
+{
+  "A_huaheng": {
+    "supplement_files": [],
+    "company_name": "华衡精密机械有限公司",
+    "credit_code": "91330106MA2H8K3Q1A",
+    "amount_wan": "1500.00",
+    "term_months": 12,
+    "product_type": "流动资金贷款",
+    "guarantee_type": "保证",
+    "apply_date": "2026-10-20",
+    "files": [
+      "01_借款申请书",
+      "02_营业执照",
+      "03_2024年度审计报告",
+      "04_2025年度审计报告",
+      "05_保证担保函",
+      "06_征信授权书",
+      "07_股东会决议"
+    ],
+    "source": "sample：脚本生成的脱敏模拟材料，非真实企业披露"
+  },
+  "B_jianglan": {
+    "supplement_files": [
+      "05_保证担保函",
+      "06_征信授权书",
+      "04_2025年度审计报告_更正版"
+    ],
+    "company_name": "江岚新材料科技有限公司",
+    "credit_code": "91330110MA27R5PX6C",
+    "amount_wan": "800.00",
+    "term_months": 12,
+    "product_type": "流动资金贷款",
+    "guarantee_type": "保证",
+    "apply_date": "2026-10-22",
+    "files": [
+      "01_借款申请书",
+      "02_营业执照",
+      "03_2024年度审计报告",
+      "04_2025年度审计报告"
+    ],
+    "source": "sample：脚本生成的脱敏模拟材料，非真实企业披露"
+  },
+  "C_ruifeng": {
+    "supplement_files": [],
+    "company_name": "瑞丰商贸有限公司",
+    "credit_code": "91330102MA2C9D7W4K",
+    "amount_wan": "3000.00",
+    "term_months": 12,
+    "product_type": "流动资金贷款",
+    "guarantee_type": "保证",
+    "apply_date": "2026-10-25",
+    "files": [
+      "01_借款申请书",
+      "02_营业执照",
+      "03_2024年度审计报告",
+      "04_2025年度审计报告",
+      "05_保证担保函",
+      "06_征信授权书",
+      "07_股东会决议"
+    ],
+    "source": "sample：脚本生成的脱敏模拟材料，非真实企业披露"
+  },
+  "D_jiahe": {
+    "supplement_files": [],
+    "company_name": "嘉禾农业发展有限公司",
+    "credit_code": "91330183MA2J4N8T2E",
+    "amount_wan": "500.00",
+    "term_months": 24,
+    "product_type": "流动资金贷款",
+    "guarantee_type": "信用",
+    "apply_date": "2026-10-28",
+    "files": [
+      "01_借款申请书",
+      "02_营业执照",
+      "04_2025年度审计报告",
+      "06_征信授权书"
+    ],
+    "source": "sample：脚本生成的脱敏模拟材料，非真实企业披露"
+  }
+}

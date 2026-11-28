@@ -1,0 +1,55 @@
+{
+ "_note": "样例级金标：人工按预埋缺陷与清单口径逐条标注（2026-11 冻结）。rule 命中以 rule_id@scope 表示，只列 status=hit 的规则。",
+ "A_huaheng": {
+  "outcome": "pending_review",
+  "checklist_issues": [],
+  "rule_hits": []
+ },
+ "B_jianglan": {
+  "outcome": "need_supplement",
+  "checklist_issues": [
+   "DOC-GUA:missing",
+   "DOC-CRA:missing"
+  ],
+  "rule_hits": [
+   "FIN-001@2025",
+   "FIN-010@2025",
+   "RISK-001@2025",
+   "RISK-003@2025"
+  ]
+ },
+ "C_ruifeng": {
+  "outcome": "need_supplement",
+  "checklist_issues": [],
+  "rule_hits": [
+   "CON-001@application",
+   "FIN-007@2024->2025",
+   "FIN-010@2025",
+   "RISK-002@2025",
+   "RISK-004@2025",
+   "RISK-005@application",
+   "RISK-006@application"
+  ]
+ },
+ "D_jiahe": {
+  "outcome": "need_supplement",
+  "checklist_issues": [
+   "DOC-FS-2024:missing",
+   "DOC-CRA:invalid"
+  ],
+  "rule_hits": [
+   "FIN-004@2025",
+   "RISK-007@application",
+   "CON-004@application"
+  ]
+ },
+ "B_jianglan+supplement": {
+  "outcome": "pending_review",
+  "checklist_issues": [],
+  "rule_hits": [
+   "RISK-001@2025",
+   "RISK-003@2025"
+  ]
+ },
+ "_note_2026-11-11": "新增 FIN-008~011 明细加总规则后补充：B 预埋「所有者权益合计 +120」与 C 预埋「2025 报表上期所有者权益合计 -50」都使权益明细之和≠合计，按恒等式应命中 FIN-010@2025。"
+}

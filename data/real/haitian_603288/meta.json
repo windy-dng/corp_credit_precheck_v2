@@ -1,0 +1,47 @@
+{
+ "slug": "haitian_603288",
+ "name": "佛山市海天调味食品股份有限公司",
+ "short": "海天味业",
+ "code": "603288",
+ "year": 2024,
+ "url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222994233.PDF",
+ "role": "holdout_pool",
+ "sha256_original": "5a97b13534438f5e85249752ef492fbd9e23af73e67845e47bad1ab7d92e20ee",
+ "original_pages": 208,
+ "selected_pages": {
+  "公司信息": [
+   6
+  ],
+  "主要会计数据": [
+   7
+  ],
+  "前五名客户": [
+   19
+  ],
+  "重大诉讼": [
+   60
+  ],
+  "对外担保": [],
+  "审计报告": [
+   73
+  ],
+  "合并资产负债表": [
+   76,
+   77,
+   78
+  ],
+  "合并利润表": [
+   81,
+   82,
+   83
+  ],
+  "合并现金流量表": [
+   85,
+   86,
+   87
+  ]
+ },
+ "excerpt_pdf": "海天味业2024年年度报告_节选.pdf",
+ "sha256_excerpt_pdf": "138f74fa0df231f9bbb79dc62acaa01ea7157e7b46a232d485f3a9aa3a3aa66e",
+ "excerpt_txt": "海天味业2024年年度报告_节选.txt"
+}

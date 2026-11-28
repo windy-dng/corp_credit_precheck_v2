@@ -1,0 +1,14 @@
+{
+  "version": "2026.11-v1",
+  "note": "阈值为模拟预审口径，非任何银行真实授信政策",
+  "thresholds": {
+    "revenue_drop_medium": "0.30",
+    "revenue_drop_high": "0.50",
+    "debt_ratio_medium": "0.70",
+    "debt_ratio_high": "0.85",
+    "guarantee_to_net_assets_high": "0.50",
+    "guarantor_total_exposure_high": "1.00",
+    "loan_to_revenue_medium": "0.30"
+  },
+  "disabled": []
+}

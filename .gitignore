@@ -1,0 +1,10 @@
+.venv/
+runtime/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/real/*/original/
+.env
+*.db
+*.db-wal
+*.db-shm

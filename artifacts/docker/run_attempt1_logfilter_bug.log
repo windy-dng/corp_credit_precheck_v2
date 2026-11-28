@@ -1,0 +1,34 @@
+### docker images
+IMAGE                      ID             DISK USAGE   CONTENT SIZE   EXTRA
+corp-credit-precheck:opt   3313f186078f        489MB          123MB   U    
+### docker ps
+CONTAINER ID   IMAGE                      COMMAND                  CREATED         STATUS                            PORTS     NAMES
+273bcccfc29b   corp-credit-precheck:opt   "uvicorn src.api.mai…"   6 seconds ago   Up 6 seconds (health: starting)             ccp-opt
+### GET /health
+{"ok":true,"disclaimer":"模拟预审教学/作品集系统：材料为脱敏样例，未对接任何银行核心或征信系统，结果不构成授信意见。"}
+### 客户经理建单+预审
+outcome pending_review
+### 客户经理确认 -> 期望 403
+403
+### 审批岗确认 -> 期望 200
+200
+### 审计（actor/role/action）
+user:officer_li 客户经理 state_transition
+system 系统 state_transition
+user:officer_li 客户经理 permission_denied
+user:approver_zhao 审批岗 state_transition
+### 问答（检查 vector_backend）
+extractive 借款用途：采购数控机床原材料（钢材、铝锭）及支付上游供应商货款 tfidf
+### docker logs (tail)
+  File "/usr/local/lib/python3.11/site-packages/starlette/responses.py", line 171, in __call__
+    await send({"type": "http.response.start", "status": self.status_code, "headers": self.raw_headers})
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 39, in sender
+    await send(message)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 39, in sender
+    await send(message)
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 161, in _send
+    await send(message)
+  File "/usr/local/lib/python3.11/site-packages/uvicorn/protocols/http/h11_impl.py", line 477, in send
+    self.access_logger.info(
+Message: '127.0.0.1:51012 - "POST /api/applications/1/ask HTTP/1.1" 200'
+Arguments: ()

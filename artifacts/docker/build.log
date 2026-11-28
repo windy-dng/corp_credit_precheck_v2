@@ -1,0 +1,188 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  9.095MB
+Step 1/17 : FROM python:3.11-slim
+ ---> 07d4824036af
+Step 2/17 : WORKDIR /app
+ ---> Running in 7289683ff40a
+ ---> Removed intermediate container 7289683ff40a
+ ---> 2d9bd4681a30
+Step 3/17 : ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PRECHECK_RUNTIME_DIR=/app/runtime
+ ---> Running in ccce527c58d5
+ ---> Removed intermediate container ccce527c58d5
+ ---> 1ddcc6639f13
+Step 4/17 : COPY requirements.txt .
+ ---> f30162133714
+Step 5/17 : RUN pip install --no-cache-dir -r requirements.txt
+ ---> Running in 053e12900100
+Collecting fastapi<1.0,>=0.110 (from -r requirements.txt (line 2))
+  Downloading fastapi-0.162.4-py3-none-any.whl.metadata (27 kB)
+Collecting uvicorn<1.0,>=0.29 (from -r requirements.txt (line 3))
+  Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting pydantic<3,>=2.6 (from -r requirements.txt (line 4))
+  Downloading pydantic-2.14.3-py3-none-any.whl.metadata (141 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 141.5/141.5 kB 4.9 MB/s eta 0:00:00
+Collecting python-multipart>=0.0.9 (from -r requirements.txt (line 5))
+  Downloading python_multipart-0.0.33-py3-none-any.whl.metadata (6.3 kB)
+Collecting rank-bm25==0.2.2 (from -r requirements.txt (line 6))
+  Downloading rank_bm25-0.2.2-py3-none-any.whl.metadata (3.2 kB)
+Collecting jieba==0.42.1 (from -r requirements.txt (line 7))
+  Downloading jieba-0.42.1.tar.gz (19.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 19.2/19.2 MB 194.2 MB/s eta 0:00:00
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting pypdf<7,>=4.0 (from -r requirements.txt (line 8))
+  Downloading pypdf-6.21.4-py3-none-any.whl.metadata (7.6 kB)
+Collecting fpdf2<3,>=2.7 (from -r requirements.txt (line 10))
+  Downloading fpdf2-2.9.0-py3-none-any.whl.metadata (91 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 91.2/91.2 kB 136.7 MB/s eta 0:00:00
+Collecting pytest>=8 (from -r requirements.txt (line 12))
+  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting httpx<1,>=0.27 (from -r requirements.txt (line 13))
+  Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting numpy (from rank-bm25==0.2.2->-r requirements.txt (line 6))
+  Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting starlette>=0.46.0 (from fastapi<1.0,>=0.110->-r requirements.txt (line 2))
+  Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting anyio>=4.1.0 (from fastapi<1.0,>=0.110->-r requirements.txt (line 2))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting typing-extensions>=4.8.0 (from fastapi<1.0,>=0.110->-r requirements.txt (line 2))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.2 (from fastapi<1.0,>=0.110->-r requirements.txt (line 2))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting annotated-doc>=0.0.2 (from fastapi<1.0,>=0.110->-r requirements.txt (line 2))
+  Downloading annotated_doc-0.0.6-py3-none-any.whl.metadata (6.5 kB)
+Collecting opentelemetry-api>=1.44.0 (from fastapi<1.0,>=0.110->-r requirements.txt (line 2))
+  Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+Collecting click>=7.0 (from uvicorn<1.0,>=0.29->-r requirements.txt (line 3))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting h11>=0.8 (from uvicorn<1.0,>=0.29->-r requirements.txt (line 3))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting annotated-types>=0.6.0 (from pydantic<3,>=2.6->-r requirements.txt (line 4))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.4 (from pydantic<3,>=2.6->-r requirements.txt (line 4))
+  Downloading pydantic_core-2.50.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting Pillow!=9.2.*,>=8.3.2 (from fpdf2<3,>=2.7->-r requirements.txt (line 10))
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting fonttools>=4.34.0 (from fpdf2<3,>=2.7->-r requirements.txt (line 10))
+  Downloading fonttools-4.68.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (139 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 139.9/139.9 kB 191.3 MB/s eta 0:00:00
+Collecting iniconfig>=2 (from pytest>=8->-r requirements.txt (line 12))
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Requirement already satisfied: packaging>=24 in /usr/local/lib/python3.11/site-packages (from pytest>=8->-r requirements.txt (line 12)) (26.3)
+Collecting pluggy<2,>=1.6 (from pytest>=8->-r requirements.txt (line 12))
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest>=8->-r requirements.txt (line 12))
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting certifi (from httpx<1,>=0.27->-r requirements.txt (line 13))
+  Downloading certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.* (from httpx<1,>=0.27->-r requirements.txt (line 13))
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting idna (from httpx<1,>=0.27->-r requirements.txt (line 13))
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Downloading rank_bm25-0.2.2-py3-none-any.whl (8.6 kB)
+Downloading fastapi-0.162.4-py3-none-any.whl (151 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 151.7/151.7 kB 536.9 MB/s eta 0:00:00
+Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.4/87.4 kB 552.5 MB/s eta 0:00:00
+Downloading pydantic-2.14.3-py3-none-any.whl (494 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.1/494.1 kB 691.0 MB/s eta 0:00:00
+Downloading pydantic_core-2.50.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 441.3 MB/s eta 0:00:00
+Downloading python_multipart-0.0.33-py3-none-any.whl (32 kB)
+Downloading pypdf-6.21.4-py3-none-any.whl (410 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 410.4/410.4 kB 397.7 MB/s eta 0:00:00
+Downloading fpdf2-2.9.0-py3-none-any.whl (360 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 360.6/360.6 kB 541.7 MB/s eta 0:00:00
+Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 411.8/411.8 kB 494.9 MB/s eta 0:00:00
+Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 119.4 MB/s eta 0:00:00
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 578.1 MB/s eta 0:00:00
+Downloading annotated_doc-0.0.6-py3-none-any.whl (5.3 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 451.9 MB/s eta 0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 462.0 MB/s eta 0:00:00
+Downloading fonttools-4.68.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 162.1 MB/s eta 0:00:00
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 465.1 MB/s eta 0:00:00
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.3/60.3 kB 496.3 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 274.1 MB/s eta 0:00:00
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 482.8 MB/s eta 0:00:00
+Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.6/80.6 kB 530.5 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 338.7 MB/s eta 0:00:00
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.1/135.1 kB 385.9 MB/s eta 0:00:00
+Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 236.0 MB/s eta 0:00:00
+Building wheels for collected packages: jieba
+  Building wheel for jieba (setup.py): started
+  Building wheel for jieba (setup.py): finished with status 'done'
+  Created wheel for jieba: filename=jieba-0.42.1-py3-none-any.whl size=19314509 sha256=ca9b74d5797f387f11e146b2f8e1298a8a52e731e1a6bf2a2b17d3b417f1d08d
+  Stored in directory: /tmp/pip-ephem-wheel-cache-149qdrux/wheels/ac/60/cf/538a1f183409caf1fc136b5d2c2dee329001ef6da2c5084bef
+Successfully built jieba
+Installing collected packages: jieba, typing-extensions, python-multipart, pypdf, pygments, pluggy, Pillow, numpy, iniconfig, idna, h11, fonttools, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, rank-bm25, pytest, pydantic-core, opentelemetry-api, httpcore, fpdf2, anyio, starlette, pydantic, httpx, fastapi
+Successfully installed Pillow-13.0.0 annotated-doc-0.0.6 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.10.23 click-8.5.1 fastapi-0.162.4 fonttools-4.68.0 fpdf2-2.9.0 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.20 iniconfig-2.3.1 jieba-0.42.1 numpy-2.4.6 opentelemetry-api-1.45.2 pluggy-1.7.0 pydantic-2.14.3 pydantic-core-2.50.4 pygments-2.21.0 pypdf-6.21.4 pytest-9.2.0 python-multipart-0.0.33 rank-bm25-0.2.2 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.54.0
+[91mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+[0m[91m
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+[0m ---> Removed intermediate container 053e12900100
+ ---> 1240cbaddf8b
+Step 6/17 : ARG WITH_BGE=0
+ ---> Running in 590d4aada4b4
+ ---> Removed intermediate container 590d4aada4b4
+ ---> a04746ca0a18
+Step 7/17 : COPY requirements-bge.txt .
+ ---> 865b0f71fe4d
+Step 8/17 : RUN if [ "$WITH_BGE" = "1" ]; then pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch     && pip install --no-cache-dir -r requirements-bge.txt; fi
+ ---> Running in 53e775fdd600
+ ---> Removed intermediate container 53e775fdd600
+ ---> 33dbbdf01889
+Step 9/17 : ENV RAG_EMBED=bge
+ ---> Running in 31d1c9863fac
+ ---> Removed intermediate container 31d1c9863fac
+ ---> 17ed9dd63408
+Step 10/17 : COPY src ./src
+ ---> 10b687627d65
+Step 11/17 : COPY config ./config
+ ---> ebd3fdce8935
+Step 12/17 : COPY data ./data
+ ---> 516b8322509d
+Step 13/17 : COPY scripts ./scripts
+ ---> f1ac79c90e23
+Step 14/17 : COPY tests ./tests
+ ---> ba9f78f608f8
+Step 15/17 : EXPOSE 8000
+ ---> Running in f74d1d9e8cc3
+ ---> Removed intermediate container f74d1d9e8cc3
+ ---> 7fdbab340ef4
+Step 16/17 : HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health')" || exit 1
+ ---> Running in 612950eff4dd
+ ---> Removed intermediate container 612950eff4dd
+ ---> efb14b9fd443
+Step 17/17 : CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+ ---> Running in 7aeaba7468f8
+ ---> Removed intermediate container 7aeaba7468f8
+ ---> c3daf0db9135
+Successfully built c3daf0db9135
+Successfully tagged corp-credit-precheck:opt
+
+real	0m27.501s
+user	0m0.047s
+sys	0m0.032s

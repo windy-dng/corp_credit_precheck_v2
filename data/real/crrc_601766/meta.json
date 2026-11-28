@@ -1,0 +1,45 @@
+{
+ "slug": "crrc_601766",
+ "name": "中国中车股份有限公司",
+ "short": "中国中车",
+ "code": "601766",
+ "year": 2024,
+ "url": "https://static.cninfo.com.cn/finalpage/2025-03-29/1222949477.PDF",
+ "role": "holdout_pool",
+ "sha256_original": "5fac83c0abd7ffd877cd67156574be8bd32d1295d4dd1362d47cb8b4ca3a5b9a",
+ "original_pages": 233,
+ "selected_pages": {
+  "公司信息": [
+   5
+  ],
+  "主要会计数据": [
+   6
+  ],
+  "前五名客户": [
+   18
+  ],
+  "重大诉讼": [
+   66
+  ],
+  "对外担保": [
+   72,
+   73
+  ],
+  "审计报告": [
+   85
+  ],
+  "合并资产负债表": [
+   90,
+   91
+  ],
+  "合并利润表": [
+   93
+  ],
+  "合并现金流量表": [
+   95
+  ]
+ },
+ "excerpt_pdf": "中国中车2024年年度报告_节选.pdf",
+ "sha256_excerpt_pdf": "ae7698f56f5f4436397acec66c2b4e71e733dad9233013b996c74773c8af35d4",
+ "excerpt_txt": "中国中车2024年年度报告_节选.txt"
+}

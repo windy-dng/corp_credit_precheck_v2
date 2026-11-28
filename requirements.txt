@@ -1,0 +1,14 @@
+# 运行时
+fastapi>=0.110,<1.0
+uvicorn>=0.29,<1.0
+pydantic>=2.6,<3
+python-multipart>=0.0.9
+rank-bm25==0.2.2
+jieba==0.42.1
+pypdf>=4.0,<7
+PyJWT>=2.8,<3
+# 样例 PDF 生成（scripts/gen_samples.py；仓库已附带生成好的样例，可选）
+fpdf2>=2.7,<3
+# 测试
+pytest>=8
+httpx>=0.27,<1

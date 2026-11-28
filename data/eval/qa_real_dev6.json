@@ -1,0 +1,399 @@
+{
+  "_note": "dev6：第 8 轮调参用开发集，本流程自写（2026-11-12），按 FAILURE_HOLDOUT7 的错误类、在原 6 家公司上换问法编写，未复用 holdout7 题面，也未使用恒瑞/伊利/海康/长江电力；「其他公司」题使用任何 meta.json 中都不出现的名称（华东医药、某某药业、宁波银行、美的集团、青岛啤酒股份、代码 600519），用于验证主体守卫不依赖已知公司名单；会被拟合，不代表泛化。",
+  "items": [
+    {
+      "id": "RD6-01",
+      "sample": "real:gree_000651",
+      "q": "华东医药2024年营业收入有多少？",
+      "answerable": false,
+      "cat": "拒答-其他公司"
+    },
+    {
+      "id": "RD6-02",
+      "sample": "real:sany_600031",
+      "q": "某某药业去年的研发费用是多少？",
+      "answerable": false,
+      "cat": "拒答-其他公司"
+    },
+    {
+      "id": "RD6-03",
+      "sample": "real:yutong_600066",
+      "q": "宁波银行2024年归母净利润是多少？",
+      "answerable": false,
+      "cat": "拒答-其他公司"
+    },
+    {
+      "id": "RD6-04",
+      "sample": "real:conch_600585",
+      "q": "美的集团年末存货还有多少？",
+      "answerable": false,
+      "cat": "拒答-其他公司"
+    },
+    {
+      "id": "RD6-05",
+      "sample": "real:zoomlion_000157",
+      "q": "股票代码600519那家公司2024年营业收入是多少？",
+      "answerable": false,
+      "cat": "拒答-其他公司"
+    },
+    {
+      "id": "RD6-06",
+      "sample": "real:vanke_000002",
+      "q": "青岛啤酒股份2024年营收多少？",
+      "answerable": false,
+      "cat": "拒答-其他公司"
+    },
+    {
+      "id": "RD6-07",
+      "sample": "real:gree_000651",
+      "q": "格力电器2024年基本每股收益是多少？",
+      "answerable": true,
+      "cat": "负例-本公司简称",
+      "expect_file": [
+        "格力电器2024年年度报告_节选"
+      ],
+      "expect_page": [
+        7
+      ],
+      "expect_answer_any": [
+        [
+          "5.83"
+        ]
+      ]
+    },
+    {
+      "id": "RD6-08",
+      "sample": "real:gree_000651",
+      "q": "000651在2024年的基本每股收益是多少？",
+      "answerable": true,
+      "cat": "负例-本公司代码",
+      "expect_file": [
+        "格力电器2024年年度报告_节选"
+      ],
+      "expect_page": [
+        7
+      ],
+      "expect_answer_any": [
+        [
+          "5.83"
+        ]
+      ]
+    },
+    {
+      "id": "RD6-09",
+      "sample": "real:sany_600031",
+      "q": "三一2024年基本每股收益是多少？",
+      "answerable": true,
+      "cat": "负例-本公司简称",
+      "expect_file": [
+        "三一重工2024年年度报告_节选"
+      ],
+      "expect_page": [
+        5
+      ],
+      "expect_answer_any": [
+        [
+          "0.7061"
+        ]
+      ]
+    },
+    {
+      "id": "RD6-10",
+      "sample": "real:yutong_600066",
+      "q": "股票代码600066的公司2024年基本每股收益是多少？",
+      "answerable": true,
+      "cat": "负例-本公司代码",
+      "expect_file": [
+        "宇通客车2024年年度报告_节选"
+      ],
+      "expect_page": [
+        5
+      ],
+      "expect_answer_any": [
+        [
+          "1.86"
+        ]
+      ]
+    },
+    {
+      "id": "RD6-11",
+      "sample": "real:vanke_000002",
+      "q": "万科A 2024年基本每股收益是多少？",
+      "answerable": true,
+      "cat": "负例-本公司简称",
+      "expect_file": [
+        "万科A2024年年度报告_节选"
+      ],
+      "expect_page": [
+        11
+      ],
+      "expect_answer_any": [
+        [
+          "-4.17"
+        ],
+        [
+          "(4.17)"
+        ],
+        [
+          "（4.17）"
+        ]
+      ]
+    },
+    {
+      "id": "RD6-12",
+      "sample": "real:gree_000651",
+      "q": "格力2024年每股收益是多少？",
+      "answerable": true,
+      "cat": "负例-本公司简称短",
+      "expect_file": [
+        "格力电器2024年年度报告_节选"
+      ],
+      "expect_page": [
+        7
+      ],
+      "expect_answer_any": [
+        [
+          "5.83"
+        ]
+      ]
+    },
+    {
+      "id": "RD6-13",
+      "sample": "real:gree_000651",
+      "q": "本公司2024年基本每股收益是多少？",
+      "answerable": true,
+      "cat": "负例-本公司泛称",
+      "expect_file": [
+        "格力电器2024年年度报告_节选"
+      ],
+      "expect_page": [
+        7
+      ],
+      "expect_answer_any": [
+        [
+          "5.83"
+        ]
+      ]
+    },
+    {
+      "id": "RD6-14",
+      "sample": "real:conch_600585",
+      "q": "海螺水泥2024年EPS是多少？",
+      "answerable": true,
+      "cat": "简称同义-EPS",
+      "expect_file": [
+        "海螺水泥2024年年度报告_节选"
+      ],
+      "expect_page": [
+        10
+      ],
+      "expect_answer_any": [
+        [
+          "1.46"
+        ]
+      ]
+    },
+    {
+      "id": "RD6-15",
+      "sample": "real:zoomlion_000157",
+      "q": "中联重科2024年的EPS报了多少？",
+      "answerable": true,
+      "cat": "简称同义-EPS",
+      "expect_file": [
+        "中联重科2024年年度报告_节选"
+      ],
+      "expect_page": [
+        7
+      ],
+      "expect_answer_any": [
+        [
+          "0.41"
+        ]
+      ]
+    },
+    {
+      "id": "RD6-16",
+      "sample": "real:conch_600585",
+      "q": "海螺报告期末对外担保余额还有多少？",
+      "answerable": false,
+      "cat": "拒答-未节选"
+    },
+    {
+      "id": "RD6-17",
+      "sample": "real:vanke_000002",
+      "q": "万科前五名客户合计卖了多少？",
+      "answerable": false,
+      "cat": "拒答-未节选"
+    },
+    {
+      "id": "RD6-18",
+      "sample": "real:gree_000651",
+      "q": "格力报告期内有没有受到处罚、需要整改的情况？",
+      "answerable": true,
+      "cat": "事项-处罚整改",
+      "expect_file": [
+        "格力电器2024年年度报告_节选"
+      ],
+      "expect_page": [
+        83
+      ],
+      "expect_answer_any": [
+        [
+          "不存在处罚"
+        ],
+        [
+          "没有处罚"
+        ],
+        [
+          "无处罚"
+        ],
+        [
+          "不存在",
+          "处罚"
+        ],
+        [
+          "没有",
+          "处罚"
+        ]
+      ]
+    },
+    {
+      "id": "RD6-19",
+      "sample": "real:sany_600031",
+      "q": "三一本年度有没有重大诉讼或者仲裁？",
+      "answerable": true,
+      "cat": "事项-诉讼",
+      "expect_file": [
+        "三一重工2024年年度报告_节选"
+      ],
+      "expect_page": [
+        65
+      ],
+      "expect_answer_any": [
+        [
+          "无重大诉讼"
+        ],
+        [
+          "没有重大诉讼"
+        ],
+        [
+          "不存在重大诉讼"
+        ],
+        [
+          "没有",
+          "重大诉讼"
+        ]
+      ]
+    },
+    {
+      "id": "RD6-20",
+      "sample": "real:conch_600585",
+      "q": "海螺报告期内有没有受到处罚？",
+      "answerable": true,
+      "cat": "事项-处罚整改",
+      "expect_file": [
+        "海螺水泥2024年年度报告_节选"
+      ],
+      "expect_page": [
+        74
+      ],
+      "expect_answer_any": [
+        [
+          "不存在",
+          "处罚"
+        ],
+        [
+          "没有",
+          "处罚"
+        ],
+        [
+          "无处罚"
+        ]
+      ]
+    },
+    {
+      "id": "RD6-21",
+      "sample": "real:conch_600585",
+      "q": "海螺2024年改聘之后，现在的境内审计师是哪家？",
+      "answerable": true,
+      "cat": "改聘-现聘",
+      "expect_file": [
+        "海螺水泥2024年年度报告_节选"
+      ],
+      "expect_page": [
+        74
+      ],
+      "expect_answer_any": [
+        [
+          "安永华明"
+        ],
+        [
+          "安永"
+        ]
+      ]
+    },
+    {
+      "id": "RD6-22",
+      "sample": "real:zoomlion_000157",
+      "q": "中联现在聘任的境内会计师事务所是哪家？",
+      "answerable": true,
+      "cat": "改聘-现聘",
+      "expect_file": [
+        "中联重科2024年年度报告_节选"
+      ],
+      "expect_page": [
+        123
+      ],
+      "expect_answer_any": [
+        [
+          "毕马威华振"
+        ],
+        [
+          "毕马威"
+        ]
+      ]
+    },
+    {
+      "id": "RD6-23",
+      "sample": "real:sany_600031",
+      "q": "三一目前境内年审事务所请的是哪家？",
+      "answerable": true,
+      "cat": "改聘-现聘",
+      "expect_file": [
+        "三一重工2024年年度报告_节选"
+      ],
+      "expect_page": [
+        65
+      ],
+      "expect_answer_any": [
+        [
+          "安永华明"
+        ],
+        [
+          "安永"
+        ]
+      ]
+    },
+    {
+      "id": "RD6-24",
+      "sample": "real:sany_600031",
+      "q": "三一现在聘的是不是安永华明会计师事务所？",
+      "answerable": true,
+      "cat": "负例-事务所名",
+      "expect_file": [
+        "三一重工2024年年度报告_节选"
+      ],
+      "expect_page": [
+        65
+      ],
+      "expect_answer_any": [
+        [
+          "安永华明"
+        ],
+        [
+          "安永"
+        ]
+      ]
+    }
+  ]
+}

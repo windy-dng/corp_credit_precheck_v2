@@ -1,0 +1,29 @@
+{
+  "_note": "留出集：在 qa_gold.json 调参完成后才编写，写完只跑、不再改代码，用于估计对新问法的泛化（2026-11-03 冻结）。",
+  "items": [
+    {"id": "H01", "sample": "A_huaheng", "q": "这笔钱借来干什么用", "answerable": true, "expect_file": ["借款申请书"], "expect_page": 1, "expect_answer": ["数控机床"]},
+    {"id": "H02", "sample": "A_huaheng", "q": "厂房抵押给谁了", "answerable": true, "expect_file": ["2025年度审计报告"], "expect_page": 4, "expect_answer": ["抵押"]},
+    {"id": "H03", "sample": "A_huaheng", "q": "2025年总资产多少", "answerable": true, "expect_file": ["2025年度审计报告"], "expect_page": 2, "expect_answer": ["24,300.00"]},
+    {"id": "H04", "sample": "A_huaheng", "q": "2025年经营现金流是多少", "answerable": true, "expect_file": ["2025年度审计报告"], "expect_page": 3, "expect_answer": ["2,150.00"]},
+    {"id": "H05", "sample": "A_huaheng", "q": "注册资本是多少", "answerable": true, "expect_file": ["营业执照"], "expect_page": 1, "expect_answer": ["5,000.00"]},
+    {"id": "H06", "sample": "A_huaheng", "q": "第一大客户是谁", "answerable": true, "expect_file": ["2025年度审计报告"], "expect_page": 4, "expect_answer": ["新能源整车厂"]},
+    {"id": "H07", "sample": "A_huaheng", "q": "保证期间多长", "answerable": true, "expect_file": ["担保函"], "expect_page": 1, "expect_answer": ["三年"]},
+    {"id": "H08", "sample": "A_huaheng", "q": "公司成立于哪一年", "answerable": true, "expect_file": ["营业执照"], "expect_page": 1, "expect_answer": ["2012"]},
+    {"id": "H09", "sample": "A_huaheng", "q": "公司的信用评级是多少", "answerable": false},
+    {"id": "H10", "sample": "A_huaheng", "q": "明年的营收预测", "answerable": false},
+    {"id": "H11", "sample": "A_huaheng", "q": "2019年资产总计", "answerable": false},
+    {"id": "H12", "sample": "A_huaheng", "q": "建议给多少授信额度", "answerable": false},
+    {"id": "H13", "sample": "B_jianglan", "q": "和供应商的纠纷涉及多少钱", "answerable": true, "expect_file": ["2025年度审计报告"], "expect_page": 4, "expect_answer": ["96.00"]},
+    {"id": "H14", "sample": "B_jianglan", "q": "下游客户主要是什么行业", "answerable": true, "expect_file": ["审计报告"], "expect_page": 4, "expect_answer": ["家电"]},
+    {"id": "H15", "sample": "B_jianglan", "q": "2024年营业收入", "answerable": true, "expect_file": ["2024年度审计报告"], "expect_page": 3, "expect_answer": ["9,800.00"]},
+    {"id": "H16", "sample": "B_jianglan", "q": "担保函里的担保金额", "answerable": false},
+    {"id": "H17", "sample": "C_ruifeng", "q": "向关联方卖了多少钢材", "answerable": true, "expect_file": ["2025年度审计报告"], "expect_page": 4, "expect_answer": ["2,640.00"]},
+    {"id": "H18", "sample": "C_ruifeng", "q": "保证人对外担保余额", "answerable": true, "expect_file": ["担保函"], "expect_page": 1, "expect_answer": ["5,600.00"]},
+    {"id": "H19", "sample": "C_ruifeng", "q": "2025年负债合计", "answerable": true, "expect_file": ["2025年度审计报告"], "expect_page": 2, "expect_answer": ["10,120.00"]},
+    {"id": "H20", "sample": "C_ruifeng", "q": "公司有没有被列为失信被执行人", "answerable": false},
+    {"id": "H21", "sample": "D_jiahe", "q": "为什么不用交所得税", "answerable": true, "expect_file": ["2025年度审计报告"], "expect_page": 4, "expect_answer": ["免征"]},
+    {"id": "H22", "sample": "D_jiahe", "q": "主要卖给谁", "answerable": true, "expect_file": ["借款申请书"], "expect_page": 1, "expect_answer": ["商超"]},
+    {"id": "H23", "sample": "D_jiahe", "q": "借款期限多久", "answerable": true, "expect_file": ["借款申请书"], "expect_page": 1, "expect_answer": ["24"]},
+    {"id": "H24", "sample": "D_jiahe", "q": "土地流转合同期限", "answerable": false}
+  ]
+}

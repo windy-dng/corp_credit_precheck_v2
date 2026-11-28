@@ -1,0 +1,49 @@
+{
+ "slug": "luxshare_002475",
+ "name": "立讯精密工业股份有限公司",
+ "short": "立讯精密",
+ "code": "002475",
+ "year": 2024,
+ "url": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223326862.PDF",
+ "role": "holdout_pool",
+ "sha256_original": "e436b5ab1775cfa05aacb4a16dd8e5c6b89e926ed18a7a55a86728bab6fcb1da",
+ "original_pages": 276,
+ "selected_pages": {
+  "公司信息": [
+   7
+  ],
+  "主要会计数据": [
+   8
+  ],
+  "前五名客户": [
+   19
+  ],
+  "重大诉讼": [
+   95
+  ],
+  "对外担保": [
+   100,
+   101
+  ],
+  "审计报告": [
+   120
+  ],
+  "合并资产负债表": [
+   122,
+   123,
+   124
+  ],
+  "合并利润表": [
+   126,
+   127,
+   128
+  ],
+  "合并现金流量表": [
+   130,
+   131
+  ]
+ },
+ "excerpt_pdf": "立讯精密2024年年度报告_节选.pdf",
+ "sha256_excerpt_pdf": "5df2d8c20226ede447ade3139eee1bc7ae09e46d2ad05ff6c1a1b8951fb87623",
+ "excerpt_txt": "立讯精密2024年年度报告_节选.txt"
+}

@@ -1,0 +1,49 @@
+{
+ "slug": "sany_600031",
+ "name": "三一重工股份有限公司",
+ "short": "三一重工",
+ "code": "600031",
+ "year": 2024,
+ "url": "https://static.cninfo.com.cn/finalpage/2025-04-18/1223129214.PDF",
+ "role": "dev",
+ "sha256_original": "09b21df2cef24fd85b4efa625579138241ae1de4fa7ad4f2c9fcef0c694a0d1a",
+ "original_pages": 255,
+ "selected_pages": {
+  "公司信息": [
+   4
+  ],
+  "主要会计数据": [
+   5
+  ],
+  "前五名客户": [
+   17
+  ],
+  "重大诉讼": [
+   65
+  ],
+  "对外担保": [
+   69,
+   70
+  ],
+  "审计报告": [
+   83
+  ],
+  "合并资产负债表": [
+   90,
+   91,
+   92
+  ],
+  "合并利润表": [
+   94,
+   95,
+   96
+  ],
+  "合并现金流量表": [
+   97,
+   98
+  ]
+ },
+ "excerpt_pdf": "三一重工2024年年度报告_节选.pdf",
+ "sha256_excerpt_pdf": "e81b95d68dee13ebd77be44efbe3ec5582070612dae17c4bd5d6adcdc699ac10",
+ "excerpt_txt": "三一重工2024年年度报告_节选.txt"
+}

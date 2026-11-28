@@ -1,0 +1,725 @@
+{
+ "_note": "lightwindy 独立编写，未看过既有留出集/错题；2026-11-12 冻结，只允许测一次",
+ "frozen_at": "2026-11-12T00:23:01+08:00",
+ "items": [
+  {
+   "id": "H4-01",
+   "sample": "real:gree_000651",
+   "q": "格力24年应收大概多少？",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    111
+   ],
+   "expect_answer_any": [
+    [
+     "16,831,887,388.06"
+    ],
+    [
+     "16831887388.06"
+    ],
+    [
+     "168.32亿"
+    ]
+   ],
+   "cat": "口语取数"
+  },
+  {
+   "id": "H4-02",
+   "sample": "real:gree_000651",
+   "q": "格力去年经营现金流净额多少，同比掉了多少？",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    7,
+    114
+   ],
+   "expect_answer_any": [
+    [
+     "29,369,250,570.66"
+    ],
+    [
+     "29369250570.66"
+    ],
+    [
+     "293.69亿"
+    ]
+   ],
+   "cat": "简称同义"
+  },
+  {
+   "id": "H4-03",
+   "sample": "real:gree_000651",
+   "q": "格力资产总计跟负债和股东权益总计能对上吗？",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    111,
+    112
+   ],
+   "expect_answer_any": [
+    [
+     "368,031,704,522.86"
+    ],
+    [
+     "368031704522.86"
+    ],
+    [
+     "3680.32亿"
+    ]
+   ],
+   "cat": "勾稽核对"
+  },
+  {
+   "id": "H4-04",
+   "sample": "real:gree_000651",
+   "q": "格力有没有在打官司？重大诉讼仲裁有吗",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    83
+   ],
+   "expect_answer_any": [
+    [
+     "无重大诉讼"
+    ],
+    [
+     "没有重大诉讼"
+    ],
+    [
+     "不存在重大诉讼"
+    ]
+   ],
+   "cat": "事项判断"
+  },
+  {
+   "id": "H4-05",
+   "sample": "real:gree_000651",
+   "q": "格力前五大客户加起来卖了多少钱？",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    30
+   ],
+   "expect_answer_any": [
+    [
+     "32,115,902,791.82"
+    ],
+    [
+     "32115902791.82"
+    ],
+    [
+     "321.16亿"
+    ]
+   ],
+   "cat": "口语取数"
+  },
+  {
+   "id": "H4-06",
+   "sample": "real:gree_000651",
+   "q": "格力2025年一季度营收多少？",
+   "answerable": false,
+   "cat": "拒答-其他期间"
+  },
+  {
+   "id": "H4-07",
+   "sample": "real:gree_000651",
+   "q": "格力前五名供应商采购额合计是多少？",
+   "answerable": false,
+   "cat": "拒答-未节选"
+  },
+  {
+   "id": "H4-08",
+   "sample": "real:sany_600031",
+   "q": "三一归母净利润24年多少，涨了多少？",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    5,
+    95
+   ],
+   "expect_answer_any": [
+    [
+     "5,975,451"
+    ],
+    [
+     "5975451"
+    ],
+    [
+     "59.75亿"
+    ]
+   ],
+   "cat": "简称同义"
+  },
+  {
+   "id": "H4-09",
+   "sample": "real:sany_600031",
+   "q": "三一对外担保余额有多少？不算对子公司的",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    69
+   ],
+   "expect_answer_any": [
+    [
+     "139.00"
+    ],
+    [
+     "139亿"
+    ]
+   ],
+   "cat": "事项判断"
+  },
+  {
+   "id": "H4-10",
+   "sample": "real:sany_600031",
+   "q": "三一现金流量表期初现金加净增加额，跟期末现金余额对得上吗？期末是多少",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    98
+   ],
+   "expect_answer_any": [
+    [
+     "11,576,469"
+    ],
+    [
+     "11576469"
+    ],
+    [
+     "115.76亿"
+    ]
+   ],
+   "cat": "勾稽核对"
+  },
+  {
+   "id": "H4-11",
+   "sample": "real:sany_600031",
+   "q": "三一前五名客户销售额占比多少？",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    17
+   ],
+   "expect_answer_any": [
+    [
+     "5.16%"
+    ],
+    [
+     "401,066"
+    ]
+   ],
+   "cat": "口语取数"
+  },
+  {
+   "id": "H4-12",
+   "sample": "real:sany_600031",
+   "q": "三一的年审会计师是哪家？",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    5,
+    65,
+    83
+   ],
+   "expect_answer_any": [
+    [
+     "安永华明"
+    ]
+   ],
+   "cat": "事项判断"
+  },
+  {
+   "id": "H4-13",
+   "sample": "real:sany_600031",
+   "q": "三一重工前五名供应商采购额占比是多少？",
+   "answerable": false,
+   "cat": "拒答-未节选"
+  },
+  {
+   "id": "H4-14",
+   "sample": "real:sany_600031",
+   "q": "三一2025年营收目标定的多少？",
+   "answerable": false,
+   "cat": "拒答-预测"
+  },
+  {
+   "id": "H4-15",
+   "sample": "real:vanke_000002",
+   "q": "万科24年亏了多少？归母净利润是多少",
+   "answerable": true,
+   "expect_file": [
+    "万科A2024年年度报告_节选"
+   ],
+   "expect_page": [
+    11,
+    155
+   ],
+   "expect_answer_any": [
+    [
+     "49,478,429,211.96"
+    ],
+    [
+     "49478429211.96"
+    ],
+    [
+     "494.78亿"
+    ]
+   ],
+   "cat": "口语取数"
+  },
+  {
+   "id": "H4-16",
+   "sample": "real:vanke_000002",
+   "q": "万科净亏损和归母净亏损差多少？",
+   "answerable": true,
+   "expect_file": [
+    "万科A2024年年度报告_节选"
+   ],
+   "expect_page": [
+    155
+   ],
+   "expect_answer_any": [
+    [
+     "774,494,809.63"
+    ],
+    [
+     "774494809.63"
+    ],
+    [
+     "7.74亿"
+    ]
+   ],
+   "cat": "勾稽核对"
+  },
+  {
+   "id": "H4-17",
+   "sample": "real:vanke_000002",
+   "q": "万科资产负债率现在多少了？",
+   "answerable": true,
+   "expect_file": [
+    "万科A2024年年度报告_节选"
+   ],
+   "expect_page": [
+    11
+   ],
+   "expect_answer_any": [
+    [
+     "73.66%"
+    ]
+   ],
+   "cat": "简称同义"
+  },
+  {
+   "id": "H4-18",
+   "sample": "real:vanke_000002",
+   "q": "万科对外担保余额多少？不含对子公司担保",
+   "answerable": true,
+   "expect_file": [
+    "万科A2024年年度报告_节选"
+   ],
+   "expect_page": [
+    107
+   ],
+   "expect_answer_any": [
+    [
+     "184,286.57"
+    ],
+    [
+     "18.43亿"
+    ]
+   ],
+   "cat": "事项判断"
+  },
+  {
+   "id": "H4-19",
+   "sample": "real:vanke_000002",
+   "q": "万科年初现金减去净减少额，等不等于年末现金余额？年末是多少",
+   "answerable": true,
+   "expect_file": [
+    "万科A2024年年度报告_节选"
+   ],
+   "expect_page": [
+    159
+   ],
+   "expect_answer_any": [
+    [
+     "84,009,391,855.57"
+    ],
+    [
+     "84009391855.57"
+    ],
+    [
+     "840.09亿"
+    ]
+   ],
+   "cat": "勾稽核对"
+  },
+  {
+   "id": "H4-20",
+   "sample": "real:vanke_000002",
+   "q": "万科2024年销售签约金额是多少？",
+   "answerable": false,
+   "cat": "拒答-未节选"
+  },
+  {
+   "id": "H4-21",
+   "sample": "real:vanke_000002",
+   "q": "万科有息负债具体是多少钱？",
+   "answerable": false,
+   "cat": "拒答-未节选"
+  },
+  {
+   "id": "H4-22",
+   "sample": "real:yutong_600066",
+   "q": "宇通去年卖了多少辆客车？",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    14
+   ],
+   "expect_answer_any": [
+    [
+     "46,918"
+    ],
+    [
+     "46918"
+    ]
+   ],
+   "cat": "口语取数"
+  },
+  {
+   "id": "H4-23",
+   "sample": "real:yutong_600066",
+   "q": "宇通的应收大概多少？",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    59
+   ],
+   "expect_answer_any": [
+    [
+     "4,236,538,129.46"
+    ],
+    [
+     "4236538129.46"
+    ],
+    [
+     "42.37亿"
+    ]
+   ],
+   "cat": "简称同义"
+  },
+  {
+   "id": "H4-24",
+   "sample": "real:yutong_600066",
+   "q": "宇通主要会计数据里的营收跟利润表营业收入对得上吗？",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    5,
+    63
+   ],
+   "expect_answer_any": [
+    [
+     "37,217,586,604.07"
+    ],
+    [
+     "3,721,758.66"
+    ],
+    [
+     "372.18亿"
+    ]
+   ],
+   "cat": "勾稽核对"
+  },
+  {
+   "id": "H4-25",
+   "sample": "real:yutong_600066",
+   "q": "宇通在集团财务公司存了多少钱？期末余额",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    50
+   ],
+   "expect_answer_any": [
+    [
+     "28.55"
+    ]
+   ],
+   "cat": "口语取数"
+  },
+  {
+   "id": "H4-26",
+   "sample": "real:yutong_600066",
+   "q": "宇通担保总额占净资产比例多少？",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    51
+   ],
+   "expect_answer_any": [
+    [
+     "16.24"
+    ]
+   ],
+   "cat": "事项判断"
+  },
+  {
+   "id": "H4-27",
+   "sample": "real:yutong_600066",
+   "q": "宇通2023年前五名客户销售额是多少？",
+   "answerable": false,
+   "cat": "拒答-其他期间"
+  },
+  {
+   "id": "H4-28",
+   "sample": "real:yutong_600066",
+   "q": "宇通新能源客车销量占比多少？",
+   "answerable": false,
+   "cat": "拒答-未节选"
+  },
+  {
+   "id": "H4-29",
+   "sample": "real:conch_600585",
+   "q": "海螺24年营收多少，降了多少？",
+   "answerable": true,
+   "expect_file": [
+    "海螺水泥2024年年度报告_节选"
+   ],
+   "expect_page": [
+    10,
+    108
+   ],
+   "expect_answer_any": [
+    [
+     "91,029,615"
+    ],
+    [
+     "91029615"
+    ],
+    [
+     "910.30亿"
+    ]
+   ],
+   "cat": "简称同义"
+  },
+  {
+   "id": "H4-30",
+   "sample": "real:conch_600585",
+   "q": "海螺今年换会计师了吗？换成哪家",
+   "answerable": true,
+   "expect_file": [
+    "海螺水泥2024年年度报告_节选"
+   ],
+   "expect_page": [
+    74
+   ],
+   "expect_answer_any": [
+    [
+     "安永"
+    ]
+   ],
+   "cat": "事项判断"
+  },
+  {
+   "id": "H4-31",
+   "sample": "real:conch_600585",
+   "q": "海螺负债合计加股东权益合计，等于资产总计吗？",
+   "answerable": true,
+   "expect_file": [
+    "海螺水泥2024年年度报告_节选"
+   ],
+   "expect_page": [
+    103,
+    104
+   ],
+   "expect_answer_any": [
+    [
+     "254,635,243,900"
+    ],
+    [
+     "254635243900"
+    ],
+    [
+     "2546.35亿"
+    ]
+   ],
+   "cat": "勾稽核对"
+  },
+  {
+   "id": "H4-32",
+   "sample": "real:conch_600585",
+   "q": "海螺新发了多少债？",
+   "answerable": true,
+   "expect_file": [
+    "海螺水泥2024年年度报告_节选"
+   ],
+   "expect_page": [
+    103,
+    113
+   ],
+   "expect_answer_any": [
+    [
+     "11,500,000,000"
+    ],
+    [
+     "11500000000"
+    ],
+    [
+     "115亿"
+    ]
+   ],
+   "cat": "口语取数"
+  },
+  {
+   "id": "H4-33",
+   "sample": "real:conch_600585",
+   "q": "海螺水泥前五名客户销售额是多少？",
+   "answerable": false,
+   "cat": "拒答-未节选"
+  },
+  {
+   "id": "H4-34",
+   "sample": "real:conch_600585",
+   "q": "海螺2024年水泥熟料销量多少万吨？",
+   "answerable": false,
+   "cat": "拒答-未节选"
+  },
+  {
+   "id": "H4-35",
+   "sample": "real:zoomlion_000157",
+   "q": "中联有没有被罚过款？罚了多少",
+   "answerable": true,
+   "expect_file": [
+    "中联重科2024年年度报告_节选"
+   ],
+   "expect_page": [
+    123
+   ],
+   "expect_answer_any": [
+    [
+     "363,422.61"
+    ],
+    [
+     "310,000"
+    ]
+   ],
+   "cat": "事项判断"
+  },
+  {
+   "id": "H4-36",
+   "sample": "real:zoomlion_000157",
+   "q": "中联经营现金流净额多少？",
+   "answerable": true,
+   "expect_file": [
+    "中联重科2024年年度报告_节选"
+   ],
+   "expect_page": [
+    7,
+    176
+   ],
+   "expect_answer_any": [
+    [
+     "2,142,055,023.05"
+    ],
+    [
+     "2142055023.05"
+    ],
+    [
+     "21.42亿"
+    ]
+   ],
+   "cat": "简称同义"
+  },
+  {
+   "id": "H4-37",
+   "sample": "real:zoomlion_000157",
+   "q": "中联期初现金加净增加额，跟期末现金余额能对上吗？",
+   "answerable": true,
+   "expect_file": [
+    "中联重科2024年年度报告_节选"
+   ],
+   "expect_page": [
+    177
+   ],
+   "expect_answer_any": [
+    [
+     "12,155,419,854.78"
+    ],
+    [
+     "12155419854.78"
+    ],
+    [
+     "121.55亿"
+    ]
+   ],
+   "cat": "勾稽核对"
+  },
+  {
+   "id": "H4-38",
+   "sample": "real:zoomlion_000157",
+   "q": "中联对外担保余额有多少？",
+   "answerable": true,
+   "expect_file": [
+    "中联重科2024年年度报告_节选"
+   ],
+   "expect_page": [
+    126
+   ],
+   "expect_answer_any": [
+    [
+     "412,848.41"
+    ],
+    [
+     "41.28亿"
+    ]
+   ],
+   "cat": "事项判断"
+  },
+  {
+   "id": "H4-39",
+   "sample": "real:zoomlion_000157",
+   "q": "中联2022年末应收账款是多少？",
+   "answerable": false,
+   "cat": "拒答-其他期间"
+  },
+  {
+   "id": "H4-40",
+   "sample": "real:zoomlion_000157",
+   "q": "中联重科海外收入占比是多少？",
+   "answerable": false,
+   "cat": "拒答-未节选"
+  }
+ ]
+}

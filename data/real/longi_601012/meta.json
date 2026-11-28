@@ -1,0 +1,51 @@
+{
+ "slug": "longi_601012",
+ "name": "隆基绿能科技股份有限公司",
+ "short": "隆基绿能",
+ "code": "601012",
+ "year": 2024,
+ "url": "https://static.cninfo.com.cn/finalpage/2025-05-07/1223477802.PDF",
+ "role": "holdout_pool",
+ "sha256_original": "c9e11fc7ec92a59d7d1ccfcf8a4f1fbb35ee8ec0435df16a3e968497b5f64bb8",
+ "original_pages": 301,
+ "selected_pages": {
+  "公司信息": [
+   10
+  ],
+  "主要会计数据": [
+   11
+  ],
+  "前五名客户": [
+   26
+  ],
+  "重大诉讼": [
+   81
+  ],
+  "对外担保": [
+   85,
+   86
+  ],
+  "审计报告": [
+   111
+  ],
+  "合并资产负债表": [
+   118,
+   119,
+   120,
+   121
+  ],
+  "合并利润表": [
+   124,
+   125,
+   126
+  ],
+  "合并现金流量表": [
+   127,
+   128,
+   129
+  ]
+ },
+ "excerpt_pdf": "隆基绿能2024年年度报告_节选.pdf",
+ "sha256_excerpt_pdf": "fc7f496201c9f2adb49baea984612da8f93811a4714b6e004d845041bde30d53",
+ "excerpt_txt": "隆基绿能2024年年度报告_节选.txt"
+}

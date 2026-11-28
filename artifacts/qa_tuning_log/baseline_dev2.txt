@@ -1,0 +1,1 @@
+qa_real_dev2.json hybrid: acc 13/24=54.2% cite@1 75.0% refusal P=0.8889 R=0.6667 tp=8 fp=1 fn=4

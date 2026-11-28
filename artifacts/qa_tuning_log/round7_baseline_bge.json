@@ -1,0 +1,189 @@
+{
+  "embed": "bge",
+  "sets": {
+    "holdout1": {
+      "answer_ok": "46/54",
+      "accuracy": 0.8519,
+      "refuse": "P 0.8 (24/30) R 1.0 (24/24)",
+      "n_fail": 8,
+      "fails": [
+        {
+          "id": "RH-G07",
+          "q": "谁给格力做的年报审计",
+          "type": "miss",
+          "expect": [
+            [
+              "中审众环"
+            ]
+          ],
+          "got": "",
+          "refused": true,
+          "route": "evidence_gate",
+          "reason": "材料中未找到足够证据，拒绝作答",
+          "sample": "real:gree_000651"
+        },
+        {
+          "id": "RH-S03",
+          "q": "三一一年卖了多少钱",
+          "type": "miss",
+          "expect": [
+            [
+              "77,773,391"
+            ],
+            [
+              "7,777,339.10"
+            ],
+            [
+              "78,383,379"
+            ],
+            [
+              "7,838,337.90"
+            ]
+          ],
+          "got": "",
+          "refused": true,
+          "route": "scope_gate",
+          "reason": "答案句说的是「前五名客户」，问题没问它，拒绝用相邻主体的数作答",
+          "sample": "real:sany_600031"
+        },
+        {
+          "id": "RH-V03",
+          "q": "万科去年亏了多少钱",
+          "type": "miss",
+          "expect": [
+            [
+              "48,703,934,402.33"
+            ],
+            [
+              "4,870,393.44"
+            ],
+            [
+              "49,478,429,211.96"
+            ],
+            [
+              "4,947,842.92"
+            ]
+          ],
+          "got": "",
+          "refused": true,
+          "route": "evidence_gate",
+          "reason": "材料中未找到足够证据，拒绝作答",
+          "sample": "real:vanke_000002"
+        },
+        {
+          "id": "RH-V05",
+          "q": "万科账上的现金有多少",
+          "type": "miss",
+          "expect": [
+            [
+              "88,162,865,022.03"
+            ],
+            [
+              "8,816,286.50"
+            ],
+            [
+              "84,009,391,855.57"
+            ],
+            [
+              "8,400,939.19"
+            ]
+          ],
+          "got": "投资支付的现金  2,629,422,004.70 8,527,928,363.71",
+          "refused": false,
+          "route": "extractive",
+          "reason": "",
+          "sample": "real:vanke_000002"
+        },
+        {
+          "id": "RH-C03",
+          "q": "海螺水泥营收比上年掉了多少",
+          "type": "miss",
+          "expect": [
+            [
+              "35.51"
+            ],
+            [
+              "35.5"
+            ]
+          ],
+          "got": "2024 年营业收入为 9,102,961.53 万元，原表 91,029,615,303 元（取自报表解析字段）",
+          "refused": false,
+          "route": "structured",
+          "reason": "",
+          "sample": "real:conch_600585"
+        },
+        {
+          "id": "RH-Z03",
+          "q": "中联重科一年花了多少钱搞研发",
+          "type": "miss",
+          "expect": [
+            [
+              "2,768,640,061.34"
+            ],
+            [
+              "276,864.01"
+            ]
+          ],
+          "got": "",
+          "refused": true,
+          "route": "evidence_gate",
+          "reason": "材料中未找到足够证据，拒绝作答",
+          "sample": "real:zoomlion_000157"
+        },
+        {
+          "id": "RH-Z04",
+          "q": "中联重科2022年营收多少",
+          "type": "miss",
+          "expect": [
+            [
+              "41,631,497,729.32"
+            ]
+          ],
+          "got": "",
+          "refused": true,
+          "route": "year_gate",
+          "reason": "材料未覆盖 [2022] 年（已覆盖：[2023, 2024, 2025]），拒绝推测",
+          "sample": "real:zoomlion_000157"
+        },
+        {
+          "id": "RH-Z08",
+          "q": "中联重科老板是谁",
+          "type": "miss",
+          "expect": [
+            [
+              "詹纯新"
+            ]
+          ],
+          "got": "",
+          "refused": true,
+          "route": "evidence_gate",
+          "reason": "材料中未找到足够证据，拒绝作答",
+          "sample": "real:zoomlion_000157"
+        }
+      ]
+    },
+    "qa_holdout": {
+      "answer_ok": "16/17",
+      "accuracy": 0.9412,
+      "refuse": "P 1.0 (7/7) R 1.0 (7/7)",
+      "n_fail": 1,
+      "fails": [
+        {
+          "id": "H22",
+          "q": "主要卖给谁",
+          "type": "miss",
+          "expect": [
+            [
+              "商超"
+            ]
+          ],
+          "got": "3. 税收优惠：农产品初级销售免征企业所得税。",
+          "refused": false,
+          "route": "extractive",
+          "reason": "",
+          "sample": "D_jiahe"
+        }
+      ]
+    }
+  }
+}

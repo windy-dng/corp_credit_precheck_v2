@@ -1,0 +1,16 @@
+qa_real_dev3.json hybrid: acc 8/22=36.4% cite@1 59.1% refusal P=0.5294 R=0.9 tp=9 fp=8 fn=1
+  X RD3-G01 [数值-简称] 格力短借多少 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RD3-G03 [勾稽] 格力流动资产加非流动资产等于总资产吗 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RD3-S01 [数值-口语] 三一应收还有多少没收回来 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RD3-S02 [数值-简称] 三一年底现金及等价物还有多少 -> ref=False extractive '付的现金  2,938,287 4,525,221\n投资支付的现金  9,416,703 7,473,479' 
+  X RD3-S03 [勾稽] 三一的负债总额跟流动负债非流动负债加起来一样不 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RD3-S04 [数值-简称] 三一长借多少 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RD3-V03 [勾稽] 万科现金流量表期末现金等于期初加上净变动吗 -> ref=False extractive '合并现金流量表 编制单位：万科企业股份有限公司 2024 年 单位：元 币种：人民币' 
+  X RD3-V05 [拒答-材料未包含] 万科旗下有多少个项目公司 -> ref=False extractive '项目 附注五 2024 年 2023 年' 
+  X RD3-Y01 [数值-简称] 宇通账面上的现金及等价物年末多少 -> ref=False extractive '2024年末 2023年末 本期末比上年同期末增减（%） 2022年末' 
+  X RD3-Y02 [数值-简称] 宇通应收款有多少 -> ref=False extractive '其他应收款 七-8 748,138,935.38 1,020,759,936.91' 
+  X RD3-C02 [数值-简称] 海螺短借 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RD3-C03 [勾稽] 海螺的资产总计和负债加权益能对上吗 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RD3-Z02 [数值-简称] 中联的应收 -> ref=False extractive '应收分保合同准备金 其他应收款 875,859,253.36 704,760,099.17' 
+  X RD3-Z03 [勾稽] 中联的总资产是不是等于总负债加所有者权益 -> ref=False extractive '少数股东权益 2,700,964,921.87 2,760,256,862.71' 
+  X RD3-Z04 [数值-简称] 中联短借有多少 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答

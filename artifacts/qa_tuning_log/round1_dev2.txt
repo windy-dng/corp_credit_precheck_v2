@@ -1,0 +1,9 @@
+qa_real_dev2.json hybrid: acc 16/24=66.7% cite@1 79.2% refusal P=0.7059 R=1.0 tp=12 fp=5 fn=0
+  X RD2-G02 [数值-口语] 格力欠员工的工资有多少 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RD2-G04 [勾稽] 格力资产负债表是不是平的 -> ref=False extractive '合并资产负债表（续） 2024 年 12 月 31 日' 
+  X RD2-V02 [数值-口语] 万科管理上花了多少钱 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RD2-Y02 [数值-口语] 宇通卖车的销售费用花了多少 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RD2-Y04 [勾稽] 宇通资产负债表平吗 -> ref=False extractive '递延所得税资产 七-23 1,790,076,827.25 1,599,212,219.33\n其他非流动资产 七-24 392,479,82' 
+  X RD2-C02 [数值-口语] 海螺卖水泥花的销售费用多少 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RD2-Z02 [数值-口语] 中联重科一年的管理费用开销 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RD2-Z03 [文字-规范] 中联重科公司网址 -> ref=False extractive '公司披露年度报告的媒体名称及网址 《中国证券报》、《上海证券报》、《证券时报》、《证券日报》' 

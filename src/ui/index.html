@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对公信贷材料智能预审平台（模拟）</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>对公信贷材料智能预审平台 <small>（模拟 · 作品集）</small></h1>
+  <div class="actor">模拟登录 <select id="user"></select> <span class="muted">（演示账号快速登录，切换即重新签发 JWT）</span></div>
+</header>
+<p class="disclaimer" id="disclaimer"></p>
+<main>
+  <aside>
+    <section>
+      <h3>① 收单：从样例创建</h3>
+      <div id="samples"></div>
+    </section>
+    <section>
+      <h3>或手工新建申请</h3>
+      <form id="newApp">
+        <input name="company_name" placeholder="企业名称" required>
+        <input name="credit_code" placeholder="统一社会信用代码(18位)" required>
+        <input name="amount_wan" placeholder="申请金额(万元)" required>
+        <input name="term_months" placeholder="期限(月)" value="12" required>
+        <select name="guarantee_type"><option>保证</option><option>信用</option><option>抵押</option><option>质押</option></select>
+        <input name="apply_date" type="date" required>
+        <button>新建</button>
+      </form>
+    </section>
+    <section>
+      <h3>申请列表</h3>
+      <ul id="apps"></ul>
+    </section>
+  </aside>
+  <div id="detail">
+    <div id="empty">← 先从样例创建一笔申请（推荐 B_jianglan：缺件 + 勾稽不平）</div>
+    <div id="content" hidden>
+      <div class="head">
+        <div><b id="appTitle"></b> <span id="appStatus" class="badge"></span></div>
+        <div id="appMeta" class="muted"></div>
+        <div id="actions"></div>
+      </div>
+      <nav class="tabs">
+        <button data-tab="materials" class="on">材料</button>
+        <button data-tab="precheck">预审结果</button>
+        <button data-tab="ask">材料问答</button>
+        <button data-tab="audit">审计日志</button>
+      </nav>
+      <section id="tab-materials" class="tab">
+        <table id="matTable"></table>
+        <form id="upload">
+          <input type="file" name="file" accept=".pdf,.txt,.md" required>
+          <select name="doc_type">
+            <option value="">自动识别类型</option>
+            <option value="loan_application">借款申请书</option><option value="business_license">营业执照</option>
+            <option value="financial_statement">财务报表</option><option value="guarantee_letter">担保函</option>
+            <option value="credit_authorization">征信授权书</option><option value="board_resolution">股东会决议</option>
+          </select>
+          <label class="muted"><input type="checkbox" name="replace" value="true"> 替换同类旧件</label>
+          <button>上传/补件</button>
+        </form>
+        <p><button type="button" class="ghost" id="supBtn">加载样例补件包（B_jianglan：担保函+授权书+更正版2025年报）</button></p>
+      </section>
+      <section id="tab-precheck" class="tab" hidden>
+        <div id="pcSummary"></div>
+        <h4>要件清单</h4><table id="chkTable"></table>
+        <h4>规则结果 <label class="muted"><input type="checkbox" id="onlyHits" checked> 只看命中</label></h4>
+        <table id="ruleTable"></table>
+      </section>
+      <section id="tab-ask" class="tab" hidden>
+        <form id="askForm">
+          <input name="q" placeholder="例：受限资产有哪些？ / 2025年营业收入是多少？ / 这笔贷款能不能批？" size="50" required>
+          <select name="mode"><option value="hybrid">混合(BM25+向量 RRF)</option><option value="bm25">仅BM25</option><option value="vector">仅向量</option></select>
+          <button>提问</button>
+        </form>
+        <div class="chips" id="askChips"></div>
+        <div id="askOut"></div>
+      </section>
+      <section id="tab-audit" class="tab" hidden><table id="auditTable"></table></section>
+      <div id="evidence" hidden><div class="evhead"><b id="evTitle"></b> <button id="evClose">关闭</button></div><pre id="evText"></pre></div>
+    </div>
+  </div>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

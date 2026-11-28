@@ -1,0 +1,40 @@
+{
+ "slug": "hikvision_002415",
+ "name": "杭州海康威视数字技术股份有限公司",
+ "short": "海康威视",
+ "code": "002415",
+ "year": 2024,
+ "url": "https://static.cninfo.com.cn/finalpage/2025-04-19/1223153152.PDF",
+ "role": "holdout_pool",
+ "sha256_original": "f1a8771d81d6ed723c4d1a7d552400cf408cca4752033f5bbd0f88ae2729757b",
+ "original_pages": 272,
+ "selected_pages": {
+  "公司信息": [
+   7
+  ],
+  "主要会计数据": [
+   9
+  ],
+  "前五名客户": [],
+  "重大诉讼": [
+   133
+  ],
+  "对外担保": [],
+  "审计报告": [
+   153
+  ],
+  "合并资产负债表": [
+   157,
+   158
+  ],
+  "合并利润表": [
+   161
+  ],
+  "合并现金流量表": [
+   163
+  ]
+ },
+ "excerpt_pdf": "海康威视2024年年度报告_节选.pdf",
+ "sha256_excerpt_pdf": "7ddd70c2aa3c6bc638d996fe12367550ba2ed4ffdbfe41595cfd12a3402c81b8",
+ "excerpt_txt": "海康威视2024年年度报告_节选.txt"
+}

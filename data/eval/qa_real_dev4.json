@@ -1,0 +1,571 @@
+{
+ "_note": "dev4：第 5 轮调参用开发集，本流程自写（2026-11-12），按 FAILURE_HOLDOUT4 的错误类、换公司/换问法编写，未复用 holdout4 题面；会被拟合，不代表泛化。",
+ "items": [
+  {
+   "id": "RD4-01",
+   "sample": "real:gree_000651",
+   "q": "格力的现金流量表，年初现金余额加上本年现金净变动，和年末余额核一下，年末余额是多少？",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    114
+   ],
+   "expect_answer_any": [
+    [
+     "21,140,958,080.12"
+    ],
+    [
+     "2,114,095.81"
+    ]
+   ],
+   "cat": "勾稽-带数"
+  },
+  {
+   "id": "RD4-02",
+   "sample": "real:yutong_600066",
+   "q": "宇通资产负债表平不平？资产总计是多少",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    59
+   ],
+   "expect_answer_any": [
+    [
+     "32,150,894,481.86"
+    ],
+    [
+     "3,215,089.45"
+    ]
+   ],
+   "cat": "勾稽-带数"
+  },
+  {
+   "id": "RD4-03",
+   "sample": "real:conch_600585",
+   "q": "海螺期初现金加上现金净增加额，是否等于期末现金余额",
+   "answerable": true,
+   "expect_file": [
+    "海螺水泥2024年年度报告_节选"
+   ],
+   "expect_page": [
+    113
+   ],
+   "expect_answer_any": [
+    [
+     "16,337,146,843"
+    ],
+    [
+     "1,633,714.68"
+    ]
+   ],
+   "cat": "勾稽-带数"
+  },
+  {
+   "id": "RD4-04",
+   "sample": "real:vanke_000002",
+   "q": "万科资产总计和负债加股东权益合计是否一致",
+   "answerable": true,
+   "expect_file": [
+    "万科A2024年年度报告_节选"
+   ],
+   "expect_page": [
+    11
+   ],
+   "expect_answer_any": [
+    [
+     "1,286,259,859,765.82"
+    ],
+    [
+     "128,625,985.98"
+    ]
+   ],
+   "cat": "勾稽-带数"
+  },
+  {
+   "id": "RD4-05",
+   "sample": "real:sany_600031",
+   "q": "三一的总资产等于总负债加所有者权益吗",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    5
+   ],
+   "expect_answer_any": [
+    [
+     "152,145,076"
+    ],
+    [
+     "15,214,507.6"
+    ]
+   ],
+   "cat": "勾稽-带数"
+  },
+  {
+   "id": "RD4-06",
+   "sample": "real:zoomlion_000157",
+   "q": "中联年初现金扣掉本年净减少，和年末现金一致吗",
+   "answerable": true,
+   "expect_file": [
+    "中联重科2024年年度报告_节选"
+   ],
+   "expect_page": [
+    177
+   ],
+   "expect_answer_any": [
+    [
+     "12,155,419,854.78"
+    ],
+    [
+     "1,215,541.99"
+    ]
+   ],
+   "cat": "勾稽-带数"
+  },
+  {
+   "id": "RD4-07",
+   "sample": "real:gree_000651",
+   "q": "格力主要财务指标里的营业收入，跟合并利润表里的营业收入一致吗",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    113
+   ],
+   "expect_answer_any": [
+    [
+     "189,163,654,064.64"
+    ],
+    [
+     "18,916,365.41"
+    ]
+   ],
+   "cat": "跨表核对"
+  },
+  {
+   "id": "RD4-08",
+   "sample": "real:sany_600031",
+   "q": "三一主要会计数据中的营收和利润表的营业收入是否一致",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    94
+   ],
+   "expect_answer_any": [
+    [
+     "77,773,391"
+    ],
+    [
+     "7,777,339.1"
+    ]
+   ],
+   "cat": "跨表核对"
+  },
+  {
+   "id": "RD4-09",
+   "sample": "real:sany_600031",
+   "q": "三一工程机械一年卖出去多少台？",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    17
+   ],
+   "expect_answer_any": [
+    [
+     "97,686"
+    ]
+   ],
+   "cat": "非报表事实"
+  },
+  {
+   "id": "RD4-10",
+   "sample": "real:yutong_600066",
+   "q": "宇通去年客车生产了多少辆？",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    14
+   ],
+   "expect_answer_any": [
+    [
+     "47,054"
+    ]
+   ],
+   "cat": "非报表事实"
+  },
+  {
+   "id": "RD4-11",
+   "sample": "real:zoomlion_000157",
+   "q": "中联前五大客户一共贡献了多少销售额？",
+   "answerable": true,
+   "expect_file": [
+    "中联重科2024年年度报告_节选"
+   ],
+   "expect_page": [
+    25
+   ],
+   "expect_answer_any": [
+    [
+     "2,472,119,402.51"
+    ]
+   ],
+   "cat": "非报表事实"
+  },
+  {
+   "id": "RD4-12",
+   "sample": "real:vanke_000002",
+   "q": "万科应付债券期末还剩多少？",
+   "answerable": true,
+   "expect_file": [
+    "万科A2024年年度报告_节选"
+   ],
+   "expect_page": [
+    152
+   ],
+   "expect_answer_any": [
+    [
+     "24,113,132,319.88"
+    ],
+    [
+     "2,411,313.23"
+    ]
+   ],
+   "cat": "非报表事实"
+  },
+  {
+   "id": "RD4-13",
+   "sample": "real:conch_600585",
+   "q": "海螺今年发行债券拿到了多少现金？",
+   "answerable": true,
+   "expect_file": [
+    "海螺水泥2024年年度报告_节选"
+   ],
+   "expect_page": [
+    113
+   ],
+   "expect_answer_any": [
+    [
+     "11,500,000,000"
+    ],
+    [
+     "1,150,000"
+    ]
+   ],
+   "cat": "非报表事实"
+  },
+  {
+   "id": "RD4-14",
+   "sample": "real:conch_600585",
+   "q": "海螺的董监高或控股股东受过有权机关处罚吗？",
+   "answerable": true,
+   "expect_file": [
+    "海螺水泥2024年年度报告_节选"
+   ],
+   "expect_page": [
+    74
+   ],
+   "expect_answer_any": [
+    [
+     "不存在受有权机关处罚"
+    ],
+    [
+     "不存在"
+    ]
+   ],
+   "cat": "非报表事实"
+  },
+  {
+   "id": "RD4-15",
+   "sample": "real:sany_600031",
+   "q": "三一有没有重大诉讼仲裁？",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    65
+   ],
+   "expect_answer_any": [
+    [
+     "无重大诉讼"
+    ]
+   ],
+   "cat": "抽取-有无"
+  },
+  {
+   "id": "RD4-16",
+   "sample": "real:vanke_000002",
+   "q": "万科涉及重大官司吗",
+   "answerable": true,
+   "expect_file": [
+    "万科A2024年年度报告_节选"
+   ],
+   "expect_page": [
+    104
+   ],
+   "expect_answer_any": [
+    [
+     "无重大诉讼"
+    ]
+   ],
+   "cat": "抽取-有无"
+  },
+  {
+   "id": "RD4-17",
+   "sample": "real:gree_000651",
+   "q": "格力年报是哪家会计师事务所审的？",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    7
+   ],
+   "expect_answer_any": [
+    [
+     "中审众环"
+    ]
+   ],
+   "cat": "抽取-机构"
+  },
+  {
+   "id": "RD4-18",
+   "sample": "real:zoomlion_000157",
+   "q": "中联的境内审计机构是哪家？",
+   "answerable": true,
+   "expect_file": [
+    "中联重科2024年年度报告_节选"
+   ],
+   "expect_page": [
+    123
+   ],
+   "expect_answer_any": [
+    [
+     "毕马威华振"
+    ]
+   ],
+   "cat": "抽取-机构"
+  },
+  {
+   "id": "RD4-19",
+   "sample": "real:yutong_600066",
+   "q": "宇通请的哪家会计所做审计？",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    4
+   ],
+   "expect_answer_any": [
+    [
+     "大华会计师事务所"
+    ]
+   ],
+   "cat": "抽取-机构"
+  },
+  {
+   "id": "RD4-20",
+   "sample": "real:sany_600031",
+   "q": "三一对子公司的担保余额是多少",
+   "answerable": true,
+   "expect_file": [
+    "三一重工2024年年度报告_节选"
+   ],
+   "expect_page": [
+    69
+   ],
+   "expect_answer_any": [
+    [
+     "286.47"
+    ]
+   ],
+   "cat": "抽取-担保余额"
+  },
+  {
+   "id": "RD4-21",
+   "sample": "real:yutong_600066",
+   "q": "宇通不含对子公司的对外担保余额合计是多少",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    51
+   ],
+   "expect_answer_any": [
+    [
+     "3,661,660.00"
+    ]
+   ],
+   "cat": "抽取-担保余额"
+  },
+  {
+   "id": "RD4-22",
+   "sample": "real:zoomlion_000157",
+   "q": "中联前五名供应商合计采购金额是多少",
+   "answerable": true,
+   "expect_file": [
+    "中联重科2024年年度报告_节选"
+   ],
+   "expect_page": [
+    25
+   ],
+   "expect_answer_any": [
+    [
+     "3,717,358,549.02"
+    ]
+   ],
+   "cat": "近义对照-应答"
+  },
+  {
+   "id": "RD4-23",
+   "sample": "real:yutong_600066",
+   "q": "宇通海外销售的营业收入是多少",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    14
+   ],
+   "expect_answer_any": [
+    [
+     "1,520,028.24"
+    ]
+   ],
+   "cat": "近义对照-应答"
+  },
+  {
+   "id": "RD4-24",
+   "sample": "real:gree_000651",
+   "q": "格力净利润和归母净利润相差多少",
+   "answerable": true,
+   "expect_file": [
+    "格力电器2024年年度报告_节选"
+   ],
+   "expect_page": [
+    113
+   ],
+   "expect_answer_any": [
+    [
+     "186,498,915.07"
+    ],
+    [
+     "18,649.89"
+    ]
+   ],
+   "cat": "差额"
+  },
+  {
+   "id": "RD4-25",
+   "sample": "real:yutong_600066",
+   "q": "宇通营业收入减去营业成本是多少",
+   "answerable": true,
+   "expect_file": [
+    "宇通客车2024年年度报告_节选"
+   ],
+   "expect_page": [
+    63
+   ],
+   "expect_answer_any": [
+    [
+     "8,538,247,032.82"
+    ],
+    [
+     "853,824.70"
+    ]
+   ],
+   "cat": "差额"
+  },
+  {
+   "id": "RD4-26",
+   "sample": "real:conch_600585",
+   "q": "海螺资产总计比负债合计多多少",
+   "answerable": true,
+   "expect_file": [
+    "海螺水泥2024年年度报告_节选"
+   ],
+   "expect_page": [
+    103
+   ],
+   "expect_answer_any": [
+    [
+     "200,377,436,700"
+    ],
+    [
+     "20,037,743.67"
+    ]
+   ],
+   "cat": "差额"
+  },
+  {
+   "id": "RD4-27",
+   "sample": "real:yutong_600066",
+   "q": "宇通前五大供应商采购额多少？",
+   "answerable": false,
+   "cat": "拒答-近义(供应商)"
+  },
+  {
+   "id": "RD4-28",
+   "sample": "real:sany_600031",
+   "q": "三一新签合同额是多少",
+   "answerable": false,
+   "cat": "拒答-未节选"
+  },
+  {
+   "id": "RD4-29",
+   "sample": "real:sany_600031",
+   "q": "三一的有息负债规模多大",
+   "answerable": false,
+   "cat": "拒答-近义(有息)"
+  },
+  {
+   "id": "RD4-30",
+   "sample": "real:gree_000651",
+   "q": "格力境外收入占比是多少",
+   "answerable": false,
+   "cat": "拒答-近义(境外)"
+  },
+  {
+   "id": "RD4-31",
+   "sample": "real:zoomlion_000157",
+   "q": "中联2023年前五名供应商采购额是多少",
+   "answerable": false,
+   "cat": "拒答-其他期间"
+  },
+  {
+   "id": "RD4-32",
+   "sample": "real:vanke_000002",
+   "q": "万科新开工面积是多少",
+   "answerable": false,
+   "cat": "拒答-未节选"
+  },
+  {
+   "id": "RD4-33",
+   "sample": "real:conch_600585",
+   "q": "海螺2024年销售签约金额多少",
+   "answerable": false,
+   "cat": "拒答-近义(签约)"
+  },
+  {
+   "id": "RD4-34",
+   "sample": "real:gree_000651",
+   "q": "格力2023年前五名客户合计销售金额是多少",
+   "answerable": false,
+   "cat": "拒答-其他期间"
+  }
+ ]
+}

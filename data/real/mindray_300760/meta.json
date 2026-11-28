@@ -1,0 +1,47 @@
+{
+ "slug": "mindray_300760",
+ "name": "深圳迈瑞生物医疗电子股份有限公司",
+ "short": "迈瑞医疗",
+ "code": "300760",
+ "year": 2024,
+ "url": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223371173.PDF",
+ "role": "holdout_pool",
+ "sha256_original": "4bb8bfaa68fbbe2c9a07198a32e3228ecfcf067e1ddd42fa44fa52fdca63622b",
+ "original_pages": 400,
+ "selected_pages": {
+  "公司信息": [
+   20
+  ],
+  "主要会计数据": [
+   21,
+   22
+  ],
+  "前五名客户": [],
+  "重大诉讼": [
+   175
+  ],
+  "对外担保": [],
+  "审计报告": [
+   190
+  ],
+  "合并资产负债表": [
+   194,
+   195,
+   196,
+   197
+  ],
+  "合并利润表": [
+   200,
+   201,
+   202
+  ],
+  "合并现金流量表": [
+   204,
+   205,
+   206
+  ]
+ },
+ "excerpt_pdf": "迈瑞医疗2024年年度报告_节选.pdf",
+ "sha256_excerpt_pdf": "77535979fa7fc796bf6fc434c5383c40697b912c06506aec0e1f729cda4b5af9",
+ "excerpt_txt": "迈瑞医疗2024年年度报告_节选.txt"
+}

@@ -1,0 +1,25 @@
+qa_real_holdout.json hybrid: acc 33/54=61.1% cite@1 74.1% refusal P=0.6571 R=0.9583 tp=23 fp=12 fn=1
+  X RH-G03 [数值-口语] 格力去年一共赚了多少钱 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RH-G04 [数值-口语] 欠银行的短期借款有多少 -> ref=False extractive '长期借款 五、41 18,229,817,922.13 39,035,742,535.09' 
+  X RH-G05 [数值-口语] 仓库里压了多少存货 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RH-G06 [文字-规范] 格力的法定代表人是谁 -> ref=False extractive '法定代表人：                                                   主管会计工作负责人：   ' 
+  X RH-G07 [文字-口语] 谁给格力做的年报审计 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RH-G08 [诉讼担保] 格力有没有重大诉讼 -> ref=False extractive '十一、重大诉讼、仲裁事项' 
+  X RH-G09 [勾稽] 格力2024年资产负债表平不平 -> ref=False extractive '合并资产负债表（续） 2024 年 12 月 31 日' 
+  X RH-S03 [数值-口语] 三一一年卖了多少钱 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RH-V03 [数值-口语] 万科去年亏了多少钱 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RH-V04 [数值-口语] 万科压在存货上的钱有多少 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RH-V05 [数值-口语] 万科账上的现金有多少 -> ref=False extractive '投资支付的现金  2,629,422,004.70 8,527,928,363.71' 
+  X RH-V08 [诉讼担保] 万科报告期末实际对外担保余额合计是多少 -> ref=False extractive '报告期末已审批的对外担保额度 合计（A3） 243,337.59' 
+  X RH-Y04 [数值-口语] 宇通客车一年卖了多少辆车 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RH-Y13 [拒答-材料未包含] 宇通客车的员工人数是多少 -> ref=False extractive '续之日止。截至2024年12月31日，员工住房项目子公司为商品房承购人向银行' 
+  X RH-C03 [数值-口语] 海螺水泥营收比上年掉了多少 -> ref=False extractive '项目 2024年 2023年 本年比上年增减（%） 2022年调整后 调整前 调整后 调整前' 
+  X RH-C06 [文字-口语] 海螺水泥今年换了哪家审计机构 -> ref=False extractive '有资产监督管理委员会及中国证监会《国有企业、上市公司选聘会计师事务所管理办法》\n规定的连续聘用会计师事务所最长年限，经本公司2023 年度股' 
+  X RH-C09 [勾稽] 海螺水泥资产负债表的资产和负债加所有者权益一致吗 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RH-Z03 [数值-口语] 中联重科一年花了多少钱搞研发 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RH-Z04 [数值-口语] 中联重科2022年营收多少 -> ref=True year_gate '' 材料未覆盖 [2022] 年（已覆盖：[2023, 2024
+  X RH-Z06 [文字-口语] 中联重科前五大客户一共买了多少 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RH-Z07 [诉讼担保] 中联重科报告期末实际对外担保余额合计是多少 -> ref=False extractive '对外担保额度合计 （A3）' 
+  X RH-Z08 [文字-口语] 中联重科老板是谁 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+qa_real_holdout.json bm25: acc 34/54=63.0% cite@1 77.8% refusal P=0.6765 R=0.9583 tp=23 fp=11 fn=1
+qa_real_holdout.json vector: acc 30/54=55.6% cite@1 68.5% refusal P=0.6154 R=1.0 tp=24 fp=15 fn=0

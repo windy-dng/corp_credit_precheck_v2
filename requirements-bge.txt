@@ -1,0 +1,3 @@
+# 可选：BGE 稠密向量（BAAI/bge-small-zh-v1.5）。未安装时检索自动退回 tfidf 并在 diagnostics.vector_backend 标明。
+# CPU 版 torch：pip install --index-url https://download.pytorch.org/whl/cpu torch
+sentence-transformers>=3,<7

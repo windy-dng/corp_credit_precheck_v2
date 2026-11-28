@@ -1,0 +1,22 @@
+qa_real_dev3.json hybrid: acc 22/22=100.0% cite@1 100.0% refusal P=1.0 R=1.0 tp=10 fp=0 fn=0
+qa_real_dev.json hybrid: acc 24/24=100.0% cite@1 95.8% refusal P=1.0 R=1.0 tp=12 fp=0 fn=0
+qa_real_dev2.json hybrid: acc 24/24=100.0% cite@1 100.0% refusal P=1.0 R=1.0 tp=12 fp=0 fn=0
+qa_real_holdout2.json hybrid: acc 42/42=100.0% cite@1 100.0% refusal P=1.0 R=1.0 tp=18 fp=0 fn=0
+qa_real_holdout.json hybrid: acc 40/54=74.1% cite@1 81.5% refusal P=0.75 R=1.0 tp=24 fp=8 fn=0
+  X RH-G07 [文字-口语] 谁给格力做的年报审计 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RH-G08 [诉讼担保] 格力有没有重大诉讼 -> ref=False extractive '十一、重大诉讼、仲裁事项' 
+  X RH-S03 [数值-口语] 三一一年卖了多少钱 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RH-V03 [数值-口语] 万科去年亏了多少钱 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RH-V05 [数值-口语] 万科账上的现金有多少 -> ref=False extractive '投资支付的现金  2,629,422,004.70 8,527,928,363.71' 
+  X RH-V08 [诉讼担保] 万科报告期末实际对外担保余额合计是多少 -> ref=False extractive '报告期末已审批的对外担保额度 合计�
+  X RH-Y04 [数值-口语] 宇通客车一年卖了多少辆车 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RH-C03 [数值-口语] 海螺水泥营收比上年掉了多少 -> ref=False structured '2024 年营业收入为 9,102,961.53 万元，原表 91,029,615,303 
+  X RH-C06 [文字-口语] 海螺水泥今年换了哪家审计机构 -> ref=False extractive '有资产监督管理委员会及中国证监会《国有企业�
+  X RH-Z03 [数值-口语] 中联重科一年花了多少钱搞研发 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RH-Z04 [数值-口语] 中联重科2022年营收多少 -> ref=True year_gate '' 材料未覆盖 [2022] 年（已覆盖：[2023, 2024
+  X RH-Z06 [文字-口语] 中联重科前五大客户一共买了多少 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+  X RH-Z07 [诉讼担保] 中联重科报告期末实际对外担保余额合计是多少 -> ref=False extractive '对外担保额度合计 （A3）' 
+  X RH-Z08 [文字-口语] 中联重科老板是谁 -> ref=True evidence_gate '' 材料中未找到足够证据，拒绝作答
+qa_gold.json hybrid: acc 34/34=100.0% cite@1 100.0% refusal P=1.0 R=1.0 tp=14 fp=0 fn=0
+qa_holdout.json hybrid: acc 16/17=94.1% cite@1 94.1% refusal P=1.0 R=1.0 tp=7 fp=0 fn=0
+  X H22 [] 主要卖给谁 -> ref=False extractive '3. 税收优惠：农产品初级销售免征企业所得税。' 

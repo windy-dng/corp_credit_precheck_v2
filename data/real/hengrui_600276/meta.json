@@ -1,0 +1,44 @@
+{
+ "slug": "hengrui_600276",
+ "name": "江苏恒瑞医药股份有限公司",
+ "short": "恒瑞医药",
+ "code": "600276",
+ "year": 2024,
+ "url": "https://static.cninfo.com.cn/finalpage/2025-03-31/1222961962.PDF",
+ "role": "holdout_pool",
+ "sha256_original": "7fad40fef23755f81ce5322f45483ea257ef026ebf1f7f5655c8d5998d7049fc",
+ "original_pages": 249,
+ "selected_pages": {
+  "公司信息": [
+   5
+  ],
+  "主要会计数据": [
+   6,
+   7
+  ],
+  "前五名客户": [
+   55
+  ],
+  "重大诉讼": [
+   128
+  ],
+  "对外担保": [],
+  "审计报告": [
+   139
+  ],
+  "合并资产负债表": [
+   144,
+   145
+  ],
+  "合并利润表": [
+   146,
+   147
+  ],
+  "合并现金流量表": [
+   149
+  ]
+ },
+ "excerpt_pdf": "恒瑞医药2024年年度报告_节选.pdf",
+ "sha256_excerpt_pdf": "0e2a584b45150d49600f82c79a557ae9dd1d7ceda3c2ed2619a0959db4f8c564",
+ "excerpt_txt": "恒瑞医药2024年年度报告_节选.txt"
+}

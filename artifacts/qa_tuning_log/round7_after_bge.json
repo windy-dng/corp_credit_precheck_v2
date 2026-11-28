@@ -1,0 +1,106 @@
+{
+  "embed": "bge",
+  "sets": {
+    "qa_gold.json": {
+      "answer_ok": "34/34",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "14/14  14/14",
+      "fails": []
+    },
+    "qa_holdout.json": {
+      "answer_ok": "17/17",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "7/7  7/7",
+      "fails": []
+    },
+    "qa_real_dev.json": {
+      "answer_ok": "24/24",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "12/12  12/12",
+      "fails": []
+    },
+    "qa_real_dev2.json": {
+      "answer_ok": "24/24",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "12/12  12/12",
+      "fails": []
+    },
+    "qa_real_dev3.json": {
+      "answer_ok": "22/22",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "10/10  10/10",
+      "fails": []
+    },
+    "qa_real_dev4.json": {
+      "answer_ok": "26/26",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "8/8  8/8",
+      "fails": []
+    },
+    "qa_real_dev5.json": {
+      "answer_ok": "23/23",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "6/6  6/6",
+      "fails": []
+    },
+    "qa_real_holdout.json": {
+      "answer_ok": "54/54",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "24/24  24/24",
+      "fails": []
+    },
+    "qa_real_holdout2.json": {
+      "answer_ok": "42/42",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "18/18  18/18",
+      "fails": []
+    },
+    "qa_real_holdout4_lightwindy.json": {
+      "answer_ok": "28/28",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "12/12  12/12",
+      "fails": []
+    },
+    "qa_real_holdout5_lightwindy.json": {
+      "answer_ok": "28/28",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "12/12  12/12",
+      "fails": []
+    }
+  },
+  "rules": {
+    "untampered": {
+      "companies": 6,
+      "fin_eval": 60,
+      "fp": 0,
+      "parity": "1635/1635"
+    },
+    "mutations": {
+      "detected": "77/82",
+      "rate": 0.939,
+      "controls": "16/16"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+qa_real_holdout2.json hybrid: acc 32/42=76.2% cite@1 85.7% refusal P=0.8 R=0.8889 tp=16 fp=4 fn=2
+qa_real_holdout2.json bm25: acc 32/42=76.2% cite@1 85.7% refusal P=0.8 R=0.8889 tp=16 fp=4 fn=2
+qa_real_holdout2.json vector: acc 31/42=73.8% cite@1 83.3% refusal P=0.7727 R=0.9444 tp=17 fp=5 fn=1
+qa_real_holdout.json hybrid: acc 37/54=68.5% cite@1 77.8% refusal P=0.7188 R=0.9583 tp=23 fp=9 fn=1
+qa_real_holdout.json bm25: acc 38/54=70.4% cite@1 81.5% refusal P=0.7419 R=0.9583 tp=23 fp=8 fn=1
+qa_real_holdout.json vector: acc 35/54=64.8% cite@1 75.9% refusal P=0.7059 R=1.0 tp=24 fp=10 fn=0

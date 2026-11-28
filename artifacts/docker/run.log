@@ -1,0 +1,33 @@
+### docker images
+IMAGE                      ID             DISK USAGE   CONTENT SIZE   EXTRA
+corp-credit-precheck:opt   a8a1fe9024d5        489MB          123MB   U    
+### GET /health
+{"ok":true,"disclaimer":"模拟预审教学/作品集系统：材料为脱敏样例，未对接任何银行核心或征信系统，结果不构成授信意见。"}
+### 预审
+outcome pending_review
+### 客户经理 confirm (期望 403)
+{"detail":"pending_review → confirmed 只能由审批岗操作，当前操作人 user:officer_li（客户经理）","error":"forbidden","role":"客户经理"}
+403
+### 审批岗 confirm (期望 200)
+200
+### 脱敏后的申请单
+华衡****有限公司 9133**********3Q1A confirmed
+### 审计
+user:officer_li 客户经理 state_transition
+system 系统 state_transition
+user:officer_li 客户经理 permission_denied
+user:approver_zhao 审批岗 state_transition
+### docker inspect health
+starting
+### docker logs
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18080 (Press CTRL+C to quit)
+INFO:     127.0.0.1:47048 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "POST /api/applications/from-sample HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47068 - "POST /api/applications/1/precheck HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47074 - "POST /api/applications/1/transition HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:47084 - "POST /api/applications/1/transition HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47100 - "GET /api/applications/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47108 - "GET /api/applications/1/audit HTTP/1.1" 200 OK

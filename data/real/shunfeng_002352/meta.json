@@ -1,0 +1,49 @@
+{
+ "slug": "shunfeng_002352",
+ "name": "顺丰控股股份有限公司",
+ "short": "顺丰控股",
+ "code": "002352",
+ "year": 2024,
+ "url": "https://static.cninfo.com.cn/finalpage/2025-03-29/1222943385.PDF",
+ "role": "holdout_pool",
+ "sha256_original": "e17ec642bafcdade70524523a6fdda031d75accf57c034d96a3595933645025d",
+ "original_pages": 250,
+ "selected_pages": {
+  "公司信息": [
+   7
+  ],
+  "主要会计数据": [
+   15
+  ],
+  "前五名客户": [
+   43
+  ],
+  "重大诉讼": [
+   98
+  ],
+  "对外担保": [
+   101,
+   102
+  ],
+  "审计报告": [
+   121
+  ],
+  "合并资产负债表": [
+   125,
+   126,
+   127,
+   128
+  ],
+  "合并利润表": [
+   131,
+   132
+  ],
+  "合并现金流量表": [
+   133,
+   134
+  ]
+ },
+ "excerpt_pdf": "顺丰控股2024年年度报告_节选.pdf",
+ "sha256_excerpt_pdf": "ffa2bc9ef1e3a6f3b22d02ca9c4b5ce0a9844079500a3874326e80190281f3bf",
+ "excerpt_txt": "顺丰控股2024年年度报告_节选.txt"
+}

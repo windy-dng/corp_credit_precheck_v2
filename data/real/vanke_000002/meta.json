@@ -1,0 +1,45 @@
+{
+ "slug": "vanke_000002",
+ "name": "万科企业股份有限公司",
+ "short": "万科A",
+ "code": "000002",
+ "year": 2024,
+ "url": "https://static.cninfo.com.cn/finalpage/2025-04-01/1222974139.PDF",
+ "role": "dev",
+ "sha256_original": "734370d32036c1a18716e42f2e96c0f6ffd8a48c1fe115ecda945a09eb416ac0",
+ "original_pages": 327,
+ "selected_pages": {
+  "公司信息": [
+   8
+  ],
+  "主要会计数据": [
+   11
+  ],
+  "前五名客户": [],
+  "重大诉讼": [
+   104
+  ],
+  "对外担保": [
+   107,
+   108
+  ],
+  "审计报告": [
+   142
+  ],
+  "合并资产负债表": [
+   151,
+   152
+  ],
+  "合并利润表": [
+   155,
+   156
+  ],
+  "合并现金流量表": [
+   158,
+   159
+  ]
+ },
+ "excerpt_pdf": "万科A2024年年度报告_节选.pdf",
+ "sha256_excerpt_pdf": "31e485298710bffadc1396da6b5e03f9c951de01aeeea20206519c2fed0768a4",
+ "excerpt_txt": "万科A2024年年度报告_节选.txt"
+}

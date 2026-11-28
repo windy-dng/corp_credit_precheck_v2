@@ -1,0 +1,13 @@
+services:
+  precheck:
+    build: .
+    image: corp-credit-precheck:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - PRECHECK_RUNTIME_DIR=/app/runtime
+    volumes:
+      - precheck_runtime:/app/runtime   # SQLite 库与上传文件持久化
+    restart: unless-stopped
+volumes:
+  precheck_runtime:

@@ -1,0 +1,102 @@
+{
+  "embed": "tfidf",
+  "sets": {
+    "qa_gold.json": {
+      "answer_ok": "34/34",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "14/14  14/14",
+      "fails": []
+    },
+    "qa_holdout.json": {
+      "answer_ok": "17/17",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "7/7  7/7",
+      "fails": []
+    },
+    "qa_real_dev.json": {
+      "answer_ok": "24/24",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "12/12  12/12",
+      "fails": []
+    },
+    "qa_real_dev2.json": {
+      "answer_ok": "24/24",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "12/12  12/12",
+      "fails": []
+    },
+    "qa_real_dev3.json": {
+      "answer_ok": "22/22",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "10/10  10/10",
+      "fails": []
+    },
+    "qa_real_dev4.json": {
+      "answer_ok": "25/26",
+      "accuracy": 0.9615,
+      "P": 0.8889,
+      "R": 1.0,
+      "refuse_frac": "8/9  8/8",
+      "fails": [
+        {
+          "id": "RD4-23",
+          "q": "宇通海外销售的营业收入是多少",
+          "got": "",
+          "refused": true,
+          "route": "scope_gate",
+          "reason": "答案句中没有数值（只抽到标题/说明行），拒绝作答"
+        }
+      ]
+    },
+    "qa_real_dev5.json": {
+      "answer_ok": "23/23",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "6/6  6/6",
+      "fails": []
+    },
+    "qa_real_holdout.json": {
+      "answer_ok": "54/54",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "24/24  24/24",
+      "fails": []
+    },
+    "qa_real_holdout2.json": {
+      "answer_ok": "42/42",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "18/18  18/18",
+      "fails": []
+    },
+    "qa_real_holdout4_lightwindy.json": {
+      "answer_ok": "28/28",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "12/12  12/12",
+      "fails": []
+    },
+    "qa_real_holdout5_lightwindy.json": {
+      "answer_ok": "28/28",
+      "accuracy": 1.0,
+      "P": 1.0,
+      "R": 1.0,
+      "refuse_frac": "12/12  12/12",
+      "fails": []
+    }
+  }
+}

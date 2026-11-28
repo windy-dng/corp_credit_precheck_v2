@@ -1,0 +1,43 @@
+{
+ "slug": "conch_600585",
+ "name": "安徽海螺水泥股份有限公司",
+ "short": "海螺水泥",
+ "code": "600585",
+ "year": 2024,
+ "url": "https://static.cninfo.com.cn/finalpage/2025-03-25/1222882790.PDF",
+ "role": "validation",
+ "sha256_original": "9ec252361911db404539df2230d83ef1b263f169753e48438657e8c8a36facef",
+ "original_pages": 281,
+ "selected_pages": {
+  "公司信息": [
+   8
+  ],
+  "主要会计数据": [
+   10
+  ],
+  "前五名客户": [],
+  "重大诉讼": [
+   74
+  ],
+  "对外担保": [],
+  "审计报告": [
+   97
+  ],
+  "合并资产负债表": [
+   102,
+   103,
+   104
+  ],
+  "合并利润表": [
+   108,
+   109
+  ],
+  "合并现金流量表": [
+   112,
+   113
+  ]
+ },
+ "excerpt_pdf": "海螺水泥2024年年度报告_节选.pdf",
+ "sha256_excerpt_pdf": "581ceb9e5db97a02a105d2cc707d9d8c694da3adda1901b8d31e2c3dad65b459",
+ "excerpt_txt": "海螺水泥2024年年度报告_节选.txt"
+}

@@ -1,0 +1,28 @@
+== qa_real_dev5.json: acc 19/23  P 6/9  R 6/6
+  X RD5-04 中联2023年扣非归母净利润是多少 -> scope_gate ''
+  X RD5-07 宇通放在集团财务公司的存款年初余额是多少 -> evidence_gate ''
+  X RD5-14 中联签字会计师是哪几位 -> scope_gate ''
+  X RD5-16 中联重科董事会秘书叫什么名字 -> extractive '注册会计师姓名 王齐、刘若玲 审计报告正文'
+== qa_real_holdout5_lightwindy.json: acc 28/28  P 12/12  R 12/12
+== qa_real_dev4.json: acc 24/26  P 8/10  R 8/8
+  X RD4-09 三一工程机械一年卖出去多少台？ -> evidence_gate ''
+  X RD4-10 宇通去年客车生产了多少辆？ -> scope_gate ''
+== qa_real_dev3.json: acc 22/22  P 10/10  R 10/10
+== qa_real_holdout4_lightwindy.json: acc 26/28  P 12/14  R 12/12
+  X H4-22 宇通去年卖了多少辆客车？ -> scope_gate ''
+  X H4-25 宇通在集团财务公司存了多少钱？期末余额 -> evidence_gate ''
+== qa_real_dev.json: acc 24/24  P 12/12  R 12/12
+== qa_real_dev2.json: acc 24/24  P 12/12  R 12/12
+== qa_real_holdout2.json: acc 42/42  P 18/18  R 18/18
+== qa_real_holdout.json: acc 46/54  P 24/29  R 24/24
+  X RH-G07 谁给格力做的年报审计 -> evidence_gate ''
+  X RH-S03 三一一年卖了多少钱 -> extractive '前五名客户销售收入401,066万元，占年度销售收入总额5.16%；其中前五名客户销售额中关联方销售额0万元，占年度销售总额0 。\n报告期内向单个客户的销售比例超过总额的50%、前5 名客户中存在新增客户的或严重依赖于少'
+  X RH-V03 万科去年亏了多少钱 -> evidence_gate ''
+  X RH-V05 万科账上的现金有多少 -> extractive '投资支付的现金  2,629,422,004.70 8,527,928,363.71'
+  X RH-C03 海螺水泥营收比上年掉了多少 -> structured '2024 年营业收入为 9,102,961.53 万元，原表 91,029,615,303 元（取自报表解析字段）'
+  X RH-Z03 中联重科一年花了多少钱搞研发 -> evidence_gate ''
+  X RH-Z04 中联重科2022年营收多少 -> year_gate ''
+  X RH-Z08 中联重科老板是谁 -> evidence_gate ''
+== qa_gold.json: acc 34/34  P 14/14  R 14/14
+== qa_holdout.json: acc 16/17  P 7/7  R 7/7
+  X H22 主要卖给谁 -> extractive '3. 税收优惠：农产品初级销售免征企业所得税。'

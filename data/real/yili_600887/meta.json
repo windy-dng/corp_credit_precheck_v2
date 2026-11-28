@@ -1,0 +1,47 @@
+{
+ "slug": "yili_600887",
+ "name": "内蒙古伊利实业集团股份有限公司",
+ "short": "伊利股份",
+ "code": "600887",
+ "year": 2024,
+ "url": "https://static.cninfo.com.cn/finalpage/2025-04-30/1223421123.PDF",
+ "role": "holdout_pool",
+ "sha256_original": "a82a81e52f52da3cd1b7f38ded08625dc18e3d4522b15d3ef76bf921e54c1f43",
+ "original_pages": 270,
+ "selected_pages": {
+  "公司信息": [
+   6
+  ],
+  "主要会计数据": [
+   7
+  ],
+  "前五名客户": [
+   22
+  ],
+  "重大诉讼": [
+   63
+  ],
+  "对外担保": [
+   65,
+   66
+  ],
+  "审计报告": [
+   83
+  ],
+  "合并资产负债表": [
+   87,
+   88
+  ],
+  "合并利润表": [
+   91,
+   92
+  ],
+  "合并现金流量表": [
+   94,
+   95
+  ]
+ },
+ "excerpt_pdf": "伊利股份2024年年度报告_节选.pdf",
+ "sha256_excerpt_pdf": "9ed73583e803321f26b8182655be0b6aa8a560bcf27c852554e2433aaa0b07a6",
+ "excerpt_txt": "伊利股份2024年年度报告_节选.txt"
+}

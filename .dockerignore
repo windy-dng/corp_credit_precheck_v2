@@ -1,0 +1,7 @@
+.venv
+.git
+**/__pycache__
+runtime
+data/real/*/original
+artifacts/qa_tuning_log
+*.zip

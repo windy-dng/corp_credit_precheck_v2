@@ -1,0 +1,16 @@
+{
+  "version": "2026.11-v1",
+  "description": "对公流动资金贷款预审要件清单（模拟口径，可按产品/担保方式配置）",
+  "items": [
+    {"id": "DOC-APP", "doc_type": "loan_application", "name": "借款申请书", "required_when": {"always": true}},
+    {"id": "DOC-LIC", "doc_type": "business_license", "name": "营业执照（副本）", "required_when": {"always": true},
+     "validity": {"license_not_expired": true}},
+    {"id": "DOC-FS", "doc_type": "financial_statement", "name": "近两年审计报告/财务报表", "required_when": {"always": true},
+     "years_back": [1, 2]},
+    {"id": "DOC-GUA", "doc_type": "guarantee_letter", "name": "保证担保函", "required_when": {"guarantee_type_in": ["保证"]}},
+    {"id": "DOC-CRA", "doc_type": "credit_authorization", "name": "企业征信查询授权书", "required_when": {"always": true},
+     "validity": {"max_age_days": 90, "must_be_signed": true}},
+    {"id": "DOC-BRD", "doc_type": "board_resolution", "name": "股东会决议（同意借款）", "required_when": {"amount_gte_wan": "1000"},
+     "validity": {"must_be_signed": true}}
+  ]
+}
