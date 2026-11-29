@@ -154,8 +154,9 @@ stateDiagram-v2
 - 真实年报扫描已覆及 20 家 A 股公司，其中 15 家标准双列年报零误报（0/150）；其余 5 家（含普华永道四列「合并及公司」并排表的顺丰控股，以及存在多行科目拆行/子表头的 4 家）记为版式解析局限（`FAILURE_CASES` F-61）。
 - 不做 OCR。扫描件 PDF 抽不出文本，需要人工录入或另接 OCR。
 - 单机 SQLite（已启用 WAL + 连接锁 + `applications.version` 乐观锁）适合单实例演示；高并发多实例需切 PostgreSQL 与异步任务队列。
-- `Dockerfile` 与 `docker-compose.yml` 已在 v1 期完成构建健康检查实测（27.5s，healthy，`docs/DEPLOY.md`）；v2 Week 1–3 的 JWT/IDOR/乐观锁/脱敏受控 LLM/可溯源复核简报已完成 **215 个 pytest（`RAG_EMBED=tfidf`）** 与实机 DeepSeek 验证。
-- 轨道 A 架构消融实验（`artifacts/TRACK_A_COMPARISON.md`，`holdout7` 40 题，DeepSeek 实跑）：完整四层架构达 **28/28 (100.0%)、拒答 12/12 (1.000)、引用@1 0.964**；关闭 Decimal 工具后跌至 **23/28 (82.1%)** 且触发 3 次核验拦截。代码与提示词现已冻结为 `eval-freeze-v2`（sha256 见 `artifacts/FREEZE_MANIFEST.md`），Week 4 将在 6 家全新未见 A 股公司上执行 60 题一次性盲测。
+- `Dockerfile` 与 `docker-compose.yml` 已在 v1 期完成构建健康检查实测（27.5s，healthy，`docs/DEPLOY.md`）；v2 完整体系已完成 **219 个 pytest（`RAG_EMBED=tfidf`）** 与实机 DeepSeek 全链路验证。
+- 轨道 A 消融（`artifacts/TRACK_A_COMPARISON.md`，`holdout7` 40 题）：四层受控 LLM 达 **28/28 (100.0%)、拒答 12/12、引用@1 0.964**；关闭 Decimal 工具跌至 **23/28 (82.1%)**。
+- Week 4 全新 6 家未见 A 股公司 60 题冻结盲测（`eval-freeze-v2`，35/35 SHA-256 验真，`artifacts/BLIND_EVAL_V2.md`）：四层受控 LLM 机打可答 **41/42 (97.6%)** / 严格单位人工复核 **38/42 (90.5%)**，拒答召回 **18/18 (100.0%)**，引用@1 **0.976**，全面优于同期离线纯规则基线（机打 36/42 = 85.7% / 人工 34/42 = 81.0%，拒答召回 16/18 = 88.9%）。人工复核发现的 2 处单位解析/跨页单位盲区已记录于 `FAILURE_CASES.md`（F-68 / F-69），规划于 v2.1 演进修复。
 
 ---
 
