@@ -147,6 +147,7 @@ async function loadPrecheck() {
 }
 function renderPrecheck() {
   const pc = LAST_PC;
+  $("#briefOut").innerHTML = "";
   if (!pc) { $("#pcSummary").innerHTML = '<p class="muted">尚未预审：点击上方「运行自动预审」。</p>'; $("#chkTable").innerHTML = ""; $("#ruleTable").innerHTML = ""; return; }
   const s = pc.summary;
   $("#pcSummary").innerHTML = `<div class="summary"><span>批次 #${pc.run_id}</span><span>${pc.run_at}</span>
@@ -165,6 +166,37 @@ function renderPrecheck() {
      <td>${evLinks(r.evidence)}</td></tr>`).join("") || '<tr><td colspan="6" class="muted">无命中规则</td></tr>';
 }
 $("#onlyHits").onchange = renderPrecheck;
+
+$("#briefBtn").onclick = async () => {
+  if (!CUR) return;
+  const strategy = $("#briefStrategy").value || "auto";
+  $("#briefOut").innerHTML = '<p class="muted">正在生成并校验锚点…</p>';
+  try {
+    const b = await api(`/api/applications/${CUR}/review-brief`, {method: "POST", json: {strategy}});
+    const v = b.verification || {};
+    const badges = [
+      `策略：${esc(b.strategy)}`,
+      v.ok ? "✅ 锚点与数字硬校验通过" : `⚠️ 已降级(${esc(v.code)})`,
+      b.diagnostics && b.diagnostics.llm_masked ? "🔒 出站已脱敏" : "",
+      (v.dropped_unanchored || v.dropped_number_mismatch || v.dropped_policy)
+        ? `已剔除异常项：无锚点 ${v.dropped_unanchored || 0} / 数字不符 ${v.dropped_number_mismatch || 0} / 越界 ${v.dropped_policy || 0}`
+        : "",
+    ].filter(Boolean).join(" · ");
+    const renderList = (arr, isQ) => (arr && arr.length) ? arr.map((it) => {
+      const tags = (it.anchors || []).map((a) => `<span class="badge">${esc(a)}</span>`).join(" ");
+      const evs = evLinks((it.evidence || []).map((e) => Object.assign({field: "原文", value: ""}, e)));
+      return `<li>${tags} <b>${esc(isQ ? it.question : it.title)}</b><br><span class="muted">${esc(isQ ? it.basis : it.detail)}</span>${evs ? "<br>" + evs : ""}</li>`;
+    }).join("") : '<li class="muted">无</li>';
+    $("#briefOut").innerHTML = `<p class="muted">${badges}</p><p><b>综述：</b>${esc(b.executive_summary)}</p>`
+      + `<h5>① 阻断与补件要点</h5><ul>${renderList(b.blocking_items, false)}</ul>`
+      + `<h5>② 重点核实风险点</h5><ul>${renderList(b.risk_points, false)}</ul>`
+      + `<h5>③ 建议人工核查问题清单</h5><ul>${renderList(b.verification_questions, true)}</ul>`
+      + `<p class="muted" style="border-top:1px dashed #cbd5e1;padding-top:6px">${esc(b.disclaimer)}</p>`;
+    loadAudit();
+  } catch (_) {
+    $("#briefOut").innerHTML = "";
+  }
+};
 
 document.addEventListener("click", async (e) => {
   const a = e.target.closest("a.ev"); if (!a) return;
@@ -196,7 +228,7 @@ $("#askForm").onsubmit = async (e) => {
   loadAudit();
 };
 
-const ACT = {create_application: "创建申请", update_application: "修改申请", upload_material: "登记材料", delete_material: "删除材料", state_transition: "状态迁移", rule_hit: "规则命中", checklist_issue: "要件问题", precheck_completed: "预审完成", view_evidence: "查看证据", view_precheck: "查看预审", ask_material: "材料问答", replace_material: "替换材料", delete_application: "删除申请", transition_rejected: "迁移被拒", permission_denied: "越权被拒(403)", reveal_sensitive: "查看明文", version_conflict: "并发版本冲突(409)", login_success: "JWT登录", login_failed: "登录失败", llm_call: "脱敏受控LLM调用"};
+const ACT = {create_application: "创建申请", update_application: "修改申请", upload_material: "登记材料", delete_material: "删除材料", state_transition: "状态迁移", rule_hit: "规则命中", checklist_issue: "要件问题", precheck_completed: "预审完成", view_evidence: "查看证据", view_precheck: "查看预审", ask_material: "材料问答", replace_material: "替换材料", delete_application: "删除申请", transition_rejected: "迁移被拒", permission_denied: "越权被拒(403)", reveal_sensitive: "查看明文", version_conflict: "并发版本冲突(409)", login_success: "JWT登录", login_failed: "登录失败", llm_call: "脱敏受控LLM调用", generate_review_brief: "生成复核简报"};
 async function loadAudit() {
   const rows = await api(`/api/applications/${CUR}/audit`);
   $("#auditTable").innerHTML = "<tr><th>#</th><th>时间</th><th>操作人</th><th>动作</th><th>详情</th></tr>" + rows.slice().reverse().map((r) =>

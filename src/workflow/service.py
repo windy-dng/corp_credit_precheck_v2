@@ -15,6 +15,7 @@ from src.llm.client import OpenAICompatClient, get_llm_client
 from src.materials.checklist import load_checklist, run_checklist
 from src.materials.parser import ParsedDoc, Page, extract, read_pages
 from src.rag.qa import answer as rag_answer, answer_controlled, extract_self_aliases
+from src.rag.review_brief import generate_review_brief
 from src.rag.retriever import HybridIndex, chunk_pages
 from src.rules.engine import load_rules_config, run_rules
 from src.security.auth import APPROVER, DECISION_TRANSITIONS, OFFICER, Forbidden
@@ -460,7 +461,8 @@ class PrecheckService:
             cache[app_id] = (key, tuple(sorted(names | tickers)))
         return cache[app_id][1]
 
-    def ask(self, app_id: int, question: str, actor: str, mode: str = "hybrid", strategy: str = "auto") -> dict:
+    def ask(self, app_id: int, question: str, actor: str, mode: str = "hybrid", strategy: str = "auto",
+            *, enable_tools: bool = True, enable_verifier: bool = True) -> dict:
         app = self.check_access(app_id, actor, "qa.ask")
         idx, st = self._index(app_id)
         # 可回答年份 = 报表年度 + 其比较期（上年）+ 申请年度；其余年份一律拒答
@@ -477,7 +479,7 @@ class PrecheckService:
             ans_obj, llm_audit = answer_controlled(
                 question, idx, st, years, llm_client=client, mode=mode, company=name,
                 rule_check=rule_check, company_short=short, company_ticker=ticker,
-                company_aliases=self_aliases,
+                company_aliases=self_aliases, enable_tools=enable_tools, enable_verifier=enable_verifier,
             )
             ans = ans_obj.to_dict()
         else:
@@ -499,6 +501,29 @@ class PrecheckService:
                             "strategy": strategy,
                             "citations": [f"{x['filename']}#p{x['page']}" for x in ans["citations"]]})
         return ans
+
+    def review_brief(self, app_id: int, actor: str, strategy: str = "auto", run_id: int | None = None) -> dict:
+        """基于预审结果生成可溯源人工复核简报草稿（带规则/页码锚点硬校验，绝不出具授信意见）。"""
+        app = self.check_access(app_id, actor, "application.read")
+        try:
+            pc = self.get_precheck(app_id, run_id=run_id)
+        except NotFound as e:
+            raise Conflict("该申请尚未运行自动预审，请先运行预审后再生成复核简报") from e
+        brief, llm_audit = generate_review_brief(
+            app, pc, llm_client=self._effective_llm_client(), strategy=strategy,
+        )
+        with self.db.tx() as c:
+            if llm_audit:
+                Database.audit(c, actor, app_id, "llm_call", llm_audit)
+            Database.audit(c, actor, app_id, "generate_review_brief", {
+                "run_id": pc["run_id"],
+                "strategy": brief.get("strategy"),
+                "verified": bool((brief.get("verification") or {}).get("ok")),
+                "blocking_count": len(brief.get("blocking_items") or []),
+                "risk_count": len(brief.get("risk_points") or []),
+                "question_count": len(brief.get("verification_questions") or []),
+            })
+        return brief
 
     def audit_log(self, app_id: int) -> list[dict]:
         rows = self.db.query("SELECT * FROM audit_log WHERE app_id=? ORDER BY id", (app_id,))

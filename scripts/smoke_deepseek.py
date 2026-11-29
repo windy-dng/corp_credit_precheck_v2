@@ -59,11 +59,31 @@ def main() -> int:
                     c0 = ans["citations"][0]
                     print(f"  top_cite={c0['filename']}#p{c0['page']} ({c0['chunk_id']})")
 
+            svc.precheck(aid_b, "user:officer_li")
+            brief = svc.review_brief(aid_b, "user:officer_li", strategy="llm_controlled")
+            bv = brief["verification"]
+            dropped = (bv.get("dropped_unanchored", 0) + bv.get("dropped_number_mismatch", 0)
+                       + bv.get("dropped_policy", 0))
+            print(f"\n=== [样例-复核简报草稿] strategy={brief['strategy']} verified={bv.get('ok')} "
+                  f"code={bv.get('code')} dropped={dropped} "
+                  f"redactions={brief['diagnostics'].get('redaction_counts')}")
+            print(f"  summary={brief.get('executive_summary', '')}")
+            for sec_title, items, is_q in [
+                ("阻断与补件要点", brief.get("blocking_items", []), False),
+                ("重点核实风险点", brief.get("risk_points", []), False),
+                ("建议人工核查问题清单", brief.get("verification_questions", []), True),
+            ]:
+                print(f"  [{sec_title}] ({len(items)} items)")
+                for it in items[:2]:
+                    head = it.get("question") if is_q else it.get("title")
+                    print(f"    - {it.get('anchors')} {head}")
+
             llm_logs = [r for r in svc.audit_log(aid_b) if r["action"] == "llm_call"]
-            print(f"\n[audit] B_jianglan llm_call 记录数：{len(llm_logs)}（前置拒答 0 次外发）")
+            print(f"\n[audit] B_jianglan llm_call 记录数：{len(llm_logs)}（问答 3 次 + 复核简报 1 次；前置拒答 0 次外发）")
             for row in llm_logs:
                 d = row["detail"]
-                print(f"  id={row['id']} model={d.get('model')} masked={d.get('masked')} "
+                print(f"  id={row['id']} purpose={d.get('purpose', 'qa')} requested={d.get('requested_model')} "
+                      f"served={d.get('served_model')} masked={d.get('masked')} "
                       f"verified={d.get('verified')} tokens={d.get('total_tokens')} latency={d.get('latency_ms')}ms")
         finally:
             svc.db.conn.close()

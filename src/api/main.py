@@ -99,6 +99,11 @@ class AskIn(BaseModel):
     strategy: Literal["auto", "deterministic", "llm_controlled"] = "auto"
 
 
+class ReviewBriefIn(BaseModel):
+    strategy: Literal["auto", "deterministic", "llm_controlled"] = "auto"
+    run_id: int | None = None
+
+
 class SampleIn(BaseModel):
     sample: str
     fmt: Literal["pdf", "txt"] = "pdf"
@@ -315,6 +320,12 @@ def create_app(service: PrecheckService | None = None) -> FastAPI:
     @app.post("/api/applications/{app_id}/ask")
     def ask(app_id: int, body: AskIn, authorization: str | None = Header(default=None)):
         return M(svc.ask(app_id, body.question, need(authorization, "qa.ask", app_id), body.mode, body.strategy), app_id)
+
+    @app.post("/api/applications/{app_id}/review-brief")
+    def review_brief(app_id: int, body: ReviewBriefIn | None = None, authorization: str | None = Header(default=None)):
+        actor = need(authorization, "application.read", app_id)
+        b = body or ReviewBriefIn()
+        return M(svc.review_brief(app_id, actor, strategy=b.strategy, run_id=b.run_id), app_id)
 
     @app.get("/api/applications/{app_id}/audit")
     def audit(app_id: int, authorization: str | None = Header(default=None)):

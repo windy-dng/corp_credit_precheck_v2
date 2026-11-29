@@ -80,6 +80,8 @@ def answer_controlled(
     company_aliases=(),
     mask_company: bool | None = None,
     fallback_deterministic: bool = True,
+    enable_tools: bool = True,
+    enable_verifier: bool = True,
 ) -> tuple[Answer, dict]:
     """返回 (Answer, llm_audit_meta)。若前置门控直接拒答，llm_audit_meta 为空字典（未触发模型调用）。"""
     q = (question or "").strip()
@@ -118,16 +120,18 @@ def answer_controlled(
 
     total_prompt = total_completion = total_tokens = total_latency = 0
     redactions: dict[str, int] = {}
-    used_model = llm_client.model
+    requested_model = llm_client.model
+    served_model = llm_client.model
     rounds = 0
     parsed_json: dict | None = None
     last_content = ""
 
     try:
-        # 最多 2 轮工具调用 + 1 轮最终作答
-        for step in range(3):
+        # 最多 2 轮工具调用 + 1 轮最终作答（关闭工具消融时仅 1 轮严格 JSON）
+        max_steps = 3 if enable_tools else 2
+        for step in range(max_steps):
             rounds += 1
-            allow_tools = TOOL_SCHEMAS if step < 2 else None
+            allow_tools = TOOL_SCHEMAS if (enable_tools and step < 2) else None
             res = llm_client.chat(
                 messages,
                 tools=allow_tools,
@@ -135,7 +139,7 @@ def answer_controlled(
                 masker=masker,
                 temperature=0.0,
             )
-            used_model = res.model or used_model
+            served_model = res.served_model or res.model or served_model
             total_prompt += res.prompt_tokens
             total_completion += res.completion_tokens
             total_tokens += res.total_tokens
@@ -171,7 +175,9 @@ def answer_controlled(
     except LLMError as e:
         audit_meta = {
             "purpose": "qa",
-            "model": used_model,
+            "model": served_model,
+            "requested_model": requested_model,
+            "served_model": served_model,
             "prompt_version": llm_client.prompt_version,
             "masked": True,
             "redaction_counts": redactions,
@@ -201,7 +207,9 @@ def answer_controlled(
     non_search_tools = [t for t in executor.tools_called if t != "search_evidence"]
     base_audit = {
         "purpose": "qa",
-        "model": used_model,
+        "model": served_model,
+        "requested_model": requested_model,
+        "served_model": served_model,
         "prompt_version": llm_client.prompt_version,
         "masked": True,
         "redaction_counts": redactions,
@@ -217,7 +225,8 @@ def answer_controlled(
         audit_meta = {**base_audit, "verified": False, "verify_code": "llm_bad_json", "verify_reason": "无法解析结构化 JSON"}
         return Answer(
             q, True, "", "llm_unverified", "模型输出格式未通过结构化校验，已拦截拒答",
-            diagnostics={"strategy": "llm_controlled", "model": used_model, "raw_preview": last_content[:120],
+            diagnostics={"strategy": "llm_controlled", "model": served_model, "requested_model": requested_model,
+                         "raw_preview": last_content[:120],
                          "llm_masked": True, "redaction_counts": redactions},
         ), audit_meta
 
@@ -237,21 +246,23 @@ def answer_controlled(
         audit_meta = {**base_audit, "verified": True, "verify_code": "llm_refusal"}
         return Answer(
             q, True, "", "llm_refusal", raw_reason or "材料中未找到足够证据，拒绝作答",
-            diagnostics={"strategy": "llm_controlled", "model": used_model, "used_tools": executor.tools_called,
+            diagnostics={"strategy": "llm_controlled", "model": served_model, "requested_model": requested_model,
+                         "used_tools": executor.tools_called,
                          "llm_masked": True, "redaction_counts": redactions,
                          "verification": {"ok": True, "code": "llm_refusal"}},
         ), audit_meta
 
-    # Layer 4 确定性后置硬核验（Fail-Closed）
+    # Layer 4 确定性后置硬核验（Fail-Closed；enable_verifier=False 仅用于轨道 A 消融对照）
     vr = verify_llm_answer(
         q, raw_ans, norm_cits, executor.observed_chunks, executor.tool_outputs,
         tool_citations=executor.tool_citations, years_allowed=covered_years,
     )
-    if not vr.ok:
+    if enable_verifier and not vr.ok:
         audit_meta = {**base_audit, "verified": False, "verify_code": vr.code, "verify_reason": vr.reason}
         return Answer(
             q, True, "", vr.code, f"模型输出未通过原文核验，已拦截拒答（{vr.reason}）",
-            diagnostics={"strategy": "llm_controlled", "model": used_model, "used_tools": executor.tools_called,
+            diagnostics={"strategy": "llm_controlled", "model": served_model, "requested_model": requested_model,
+                         "used_tools": executor.tools_called,
                          "llm_masked": True, "redaction_counts": redactions, "verification": asdict(vr)},
         ), audit_meta
 
@@ -273,13 +284,15 @@ def answer_controlled(
             seen_ids.add(tc.chunk_id)
 
     route = "llm_tool" if non_search_tools else "llm_extractive"
-    audit_meta = {**base_audit, "verified": True, "verify_code": "ok"}
+    audit_meta = {**base_audit, "verified": vr.ok, "verify_code": vr.code, "verifier_enforced": bool(enable_verifier)}
     return Answer(
         q, False, raw_ans, route, "",
         citations=cits,
         diagnostics={
             "strategy": "llm_controlled",
-            "model": used_model,
+            "model": served_model,
+            "requested_model": requested_model,
+            "served_model": served_model,
             "prompt_version": llm_client.prompt_version,
             "used_tools": executor.tools_called,
             "llm_masked": True,

@@ -66,6 +66,16 @@
       </section>
       <section id="tab-precheck" class="tab" hidden>
         <div id="pcSummary"></div>
+        <div style="margin:10px 0;padding:8px 10px;border:1px solid #d1d5db;border-radius:6px;background:#f8fafc">
+          <b>可溯源人工复核简报草稿</b>
+          <select id="briefStrategy" style="margin-left:8px">
+            <option value="auto">自动策略</option>
+            <option value="deterministic">离线确定性生成</option>
+            <option value="llm_controlled">脱敏受控LLM生成</option>
+          </select>
+          <button type="button" id="briefBtn" style="margin-left:6px">生成复核简报</button>
+          <div id="briefOut" style="margin-top:8px"></div>
+        </div>
         <h4>要件清单</h4><table id="chkTable"></table>
         <h4>规则结果 <label class="muted"><input type="checkbox" id="onlyHits" checked> 只看命中</label></h4>
         <table id="ruleTable"></table>

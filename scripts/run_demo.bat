@@ -7,6 +7,7 @@ if not exist .venv (
 )
 call .venv\Scripts\activate.bat
 pip install -q -r requirements.txt
+if "%RAG_EMBED%"=="" set RAG_EMBED=tfidf
 python -m pytest -q
 if errorlevel 1 (
   echo 测试未通过，请检查上方输出

@@ -29,7 +29,7 @@ PrecheckService (src/workflow/service.py)   ← 唯一的业务入口：行级 I
    ├─ materials/checklist 要件清单（条件必需、时效、签章）
    ├─ rules/engine       24 条规则，每条输出 rule_id / severity / evidence / calc
    ├─ llm/gateway+client 出站 PII 脱敏网关 + httpx OpenAI 兼容客户端（DeepSeek/Qwen/Ollama，默认 off）
-   ├─ rag/4-layer        gates(前置门控) → tools(Decimal工具) → llm_qa(受控编排)/deterministic(离线基线) → verifier(硬校验)
+   ├─ rag/4-layer        gates(前置门控) → tools(Decimal工具) → llm_qa(受控编排)/deterministic(离线基线) → verifier(硬校验) + review_brief(可溯源复核简报)
    └─ db/database        SQLite（WAL 模式，7 张表）
 ```
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 | audit_log | 审计 | ts / actor / actor_role / app_id / action / detail_json（落库前脱敏） |
 | users | 用户表 | `username / display_name / role / password_hash`（PBKDF2-HMAC-SHA256 加盐哈希；`user:eval_bot` 为 NULL 不可 API 登录） |
 
-审计动作：`create_application`, `update_application`, `delete_application`, `upload_material`, `replace_material`, `delete_material`, `state_transition`, `rule_hit`, `checklist_issue`, `precheck_completed`, `view_precheck`, `view_evidence`, `ask_material`, `reveal_sensitive`, `transition_rejected`, `permission_denied`, `version_conflict`, `login_success`, `login_failed`（失败/冲突/越权动作通过独立事务落库，确保主事务回滚后仍完整留痕）。
+审计动作：`create_application`, `update_application`, `delete_application`, `upload_material`, `replace_material`, `delete_material`, `state_transition`, `rule_hit`, `checklist_issue`, `precheck_completed`, `view_precheck`, `view_evidence`, `ask_material`, `llm_call`, `generate_review_brief`, `reveal_sensitive`, `transition_rejected`, `permission_denied`, `version_conflict`, `login_success`, `login_failed`（失败/冲突/越权动作通过独立事务落库，确保主事务回滚后仍完整留痕；`llm_call` 同时记录 `requested_model` 与上游实际 `served_model`）。
 `Database.audit()` 与业务写入共用同一个事务：业务成功而审计丢失的情况不会出现。并发控制采用连接级 `RLock` + SQLite WAL + `busy_timeout=5000` + `applications.version` CAS 递增（传入 `expected_version` 不一致时返回 409 `version_conflict`）。
 
 ## 5. 材料解析
@@ -130,7 +130,12 @@ stateDiagram-v2
 4. **结构化直取**：问的是报表科目数值，且问题除科目名、年份、疑问词外没有其他实词时，直接读解析出来的 Decimal 字段并引用原行。当年报表缺失时，回退到下一年报表的「上期」列，并在答案中注明。
 5. **抽取式作答**：在最优块中给每一行打分：关键词覆盖 + 「词：值」行加分 + 答案类型加分（问谁偏好含机构名的行，问多少偏好含数字的行，问日期偏好含日期的行）。取前 3 行，并附 `文件 / 页 / snippet` 引用。没有指定年份时优先取最新年度。
 
-为什么不用 LLM？预审场景首先要求「说的每句话都能指到原文」。抽取式作答天然不会编造数字。代价是遇到口语化改写时召回不足，留出集上的误拒就是这个原因（见 FAILURE_CASES F-10）。如果接入 LLM，应只用它做 query 改写或生成摘要，并保留引用校验。
+为什么 v1 先用纯抽取，而 v2 改为四层受控 LLM？预审场景首先要求「说的每句话都能指到原文」，不能容忍通用聊天式自由生成；但在未见公司上纯手写正则遇到了泛化天花板。因此 v2 保留 `deterministic` 纯离线基线，并新增 `llm_controlled` 四层架构：
+1. **前置确定性门控（`src/rag/gates.py`）**：政策越界（授信结论/评级/征信）、他司查询、年份缺失直接零外发短路拒答。
+2. **确定性 Decimal 工具层（`src/rag/tools.py`）**：`get_statement_field` / `run_accounting_rule` / `calc_yoy_or_diff` / `search_evidence`，所有金额算术、同比计算与勾稽判定由确定性代码执行，严禁模型心算。
+3. **出站脱敏网关与兼容客户端（`src/llm/gateway.py`, `src/llm/client.py`）**：请求外发前对统一社会信用代码、身份证号、手机号与非公开申请人全称脱敏占位（敏感证件永不回填）；兼容 DeepSeek / 通义千问 / Ollama，默认 `LLM_MODE=off`；审计双字段记录 `requested_model`（配置请求别名）与 `served_model`（上游响应实际模型名）。
+4. **五道后置硬核验（`src/rag/verifier.py`, Fail-Closed）**：校验 `chunk_id` 白名单、原文引用子串、数字保真（禁止未依据数字与擅自单位心算）、量级单位一致性与合规输出禁词；任一不通过即拦截拒答。
+5. **可溯源人工复核简报草稿（`src/rag/review_brief.py`, `POST /api/applications/{id}/review-brief`）**：基于最新一次预审运行的确定性规则命中与要件缺陷，组织「阻断项汇总 / 待补件清单 / 风险预警提示」结构化草稿（无异常时跳过 LLM 省 Token）。所有条目必须硬绑定本次预审真实存在的 `rule_id`/`doc_code` 锚点并回挂原文页码证据；若 LLM 编造锚点、篡改数字或输出授信审批建议，核验器自动剪除/降级为确定性草稿并附固定合规免责声明。
 
 ## 8. 评测设计
 
@@ -149,8 +154,8 @@ stateDiagram-v2
 - 真实年报扫描已覆及 20 家 A 股公司，其中 15 家标准双列年报零误报（0/150）；其余 5 家（含普华永道四列「合并及公司」并排表的顺丰控股，以及存在多行科目拆行/子表头的 4 家）记为版式解析局限（`FAILURE_CASES` F-61）。
 - 不做 OCR。扫描件 PDF 抽不出文本，需要人工录入或另接 OCR。
 - 单机 SQLite（已启用 WAL + 连接锁 + `applications.version` 乐观锁）适合单实例演示；高并发多实例需切 PostgreSQL 与异步任务队列。
-- `Dockerfile` 与 `docker-compose.yml` 已在 v1 期完成构建健康检查实测（27.5s，healthy，`docs/DEPLOY.md`）；v2 Week 1–2 的 JWT/IDOR/乐观锁/脱敏受控 LLM 架构已完成 **200 个 pytest（`RAG_EMBED=tfidf`）** 与实机 HTTP 冒烟验证。
-- 受控 LLM 架构（Week 2）已落地出站脱敏网关、4 个确定性 Decimal 工具、5 道后置硬核验与 `llm_call` 审计（零网络 Mock 全绿）；Week 3–4 将补充可溯源预审复核简报草稿，并用 DeepSeek 跑真实未见公司冻结盲测对比。
+- `Dockerfile` 与 `docker-compose.yml` 已在 v1 期完成构建健康检查实测（27.5s，healthy，`docs/DEPLOY.md`）；v2 Week 1–3 的 JWT/IDOR/乐观锁/脱敏受控 LLM/可溯源复核简报已完成 **206 个 pytest（`RAG_EMBED=tfidf`）** 与实机 DeepSeek 5/5 冒烟验证。
+- 轨道 A 架构对比与消融脚本（`scripts/eval_track_a.py`）已就绪，支持在既有跨公司集上对比 `deterministic / llm_no_tools / llm_no_verifier / llm_controlled`；Week 4 将冻结代码与提示词，在全新抽样的未见 A 股公司盲测集上做一次性单跑对照评测。
 
 ---
 

@@ -24,6 +24,8 @@ class LLMResult:
     content: str
     tool_calls: list[dict] = field(default_factory=list)
     model: str = ""
+    requested_model: str = ""
+    served_model: str = ""
     prompt_tokens: int = 0
     completion_tokens: int = 0
     total_tokens: int = 0
@@ -126,10 +128,13 @@ class OpenAICompatClient:
             })
 
         usage = data.get("usage") or {}
+        served = str(data.get("model") or self.model)
         return LLMResult(
             content=(msg.get("content") or "").strip(),
             tool_calls=parsed_tcs,
-            model=data.get("model") or self.model,
+            model=served,
+            requested_model=self.model,
+            served_model=served,
             prompt_tokens=int(usage.get("prompt_tokens") or 0),
             completion_tokens=int(usage.get("completion_tokens") or 0),
             total_tokens=int(usage.get("total_tokens") or 0),

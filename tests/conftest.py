@@ -8,8 +8,10 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-# 隔离运行期目录，避免 import src.api.main 时写入仓库 runtime/
+# 隔离运行期目录与真实 .env：避免单测误用本地 API Key 触发外网请求
 os.environ.setdefault("PRECHECK_RUNTIME_DIR", tempfile.mkdtemp(prefix="precheck_test_"))
+os.environ["LLM_MODE"] = "off"
+os.environ["LLM_API_KEY"] = ""
 
 AS_OF = date(2026, 11, 3)
 
