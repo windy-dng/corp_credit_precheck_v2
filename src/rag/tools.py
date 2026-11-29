@@ -16,7 +16,7 @@ TOOL_SCHEMAS: list[dict] = [
         "type": "function",
         "function": {
             "name": "get_statement_field",
-            "description": "从已解析的结构化财务报表（Decimal）中精确查询某科目金额（返回万元值、原表值与原表单位及页码出处）。查报表科目数值时必须优先调用，不要自己估算或换算。",
+            "description": "从已解析的结构化财务报表（Decimal）中精确查询某科目金额（返回万元值、原表值与原表单位及页码出处）。也支持扣非归母净利润等主要会计数据摘要表指标。查报表科目数值时必须优先调用，不要自己估算或换算。",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -107,6 +107,9 @@ class ToolExecutor:
         return fields
 
     def _resolve_name(self, raw_name: str) -> str | None:
+        if re.search(r"扣除非经常|扣非", raw_name or ""):
+            return None
+
         from src.rag.deterministic import FIELD_SYNONYMS, NORMALIZE, _resolve_field, match_field
         text = (raw_name or "").strip()
         for a, b in NORMALIZE:
@@ -141,15 +144,24 @@ class ToolExecutor:
         }
 
     def get_statement_field(self, field_name: str, year: int | None = None) -> dict:
+        if re.search(r"扣除非经常|扣非", field_name or ""):
+            return self._statement_field_fallback(
+                field_name, year, f"未在主要会计数据表中找到「{field_name}」"
+            )
+
         from src.rag.deterministic import _field_core, _fmt_wan, _is_per_share_field
         if not self.statements:
-            return {"ok": False, "error": "本申请尚未解析出结构化财务报表字段，请改用 search_evidence 检索原文"}
+            return self._statement_field_fallback(
+                field_name, year, "本申请尚未解析出结构化财务报表字段，请改用 search_evidence 检索原文"
+            )
         fld = self._resolve_name(field_name)
         if not fld:
-            return {"ok": False, "error": f"未在报表中匹配到科目「{field_name}」，可改用 search_evidence 检索摘要表或附注"}
+            return self._statement_field_fallback(
+                field_name, year, f"未在报表中匹配到科目「{field_name}」，可改用 search_evidence 检索摘要表或附注"
+            )
         y, st, col, fv = self._lookup_field(fld, year)
         if fv is None or st is None:
-            return {"ok": False, "error": f"{y} 年报表未包含科目「{fld}」"}
+            return self._statement_field_fallback(field_name, year, f"{y} 年报表未包含科目「{fld}」")
         unit = st.get("unit", "万元")
         src = "" if col == "cur" else f"（取自 {y + 1} 年报表上期比较数）"
         if _is_per_share_field(fld):
@@ -172,6 +184,33 @@ class ToolExecutor:
             "comparative": col == "prev",
             "formatted": formatted,
             "citation": self._record_citation(cit),
+        }
+        self.tool_outputs.append({"tool": "get_statement_field", "result": out})
+        return out
+
+    def _statement_field_fallback(self, field_name: str, year: int | None, error: str) -> dict:
+        from src.rag.deterministic import _keydata_answer
+
+        if not re.search(r"扣除非经常|扣非", field_name or ""):
+            return {"ok": False, "error": error}
+        target_y = int(year) if year is not None else None
+        years = {target_y} if target_y is not None else set()
+        ans = _keydata_answer(field_name, field_name, self.index, self.statements, years)
+        if ans is None:
+            return {"ok": False, "error": error}
+        if ans.refused:
+            return {"ok": False, "error": ans.reason}
+
+        cits = [self._record_citation(c) for c in ans.citations]
+        cited_ids = {c.chunk_id for c in ans.citations}
+        self.observed_chunks.update({c.chunk_id: c for c in self.index.chunks if c.chunk_id in cited_ids})
+        out = {
+            "ok": True,
+            "source": "keydata",
+            "year": target_y,
+            "field": field_name,
+            "formatted": ans.answer,
+            "citations": cits,
         }
         self.tool_outputs.append({"tool": "get_statement_field", "result": out})
         return out
@@ -291,9 +330,20 @@ class ToolExecutor:
 
     def search_evidence(self, query: str, k: int = 6) -> dict:
         k = max(1, min(int(k or 6), 10))
-        sq = (query or "").strip()
+        raw_query = (query or "").strip()
+        sq = raw_query
         for t in sorted({t for t in tokenize(sq) if len(t) >= 2 and t in self.company}, key=len, reverse=True):
             sq = sq.replace(t, " ")
+        if "扣非" in raw_query:
+            sq += " 扣除非经常性损益的净利润"
+        if "归母净利润" in raw_query:
+            sq += " 归属于上市公司股东的净利润 归属于母公司所有者的净利润"
+        if re.search(r"\bEPS\b", raw_query, re.IGNORECASE | re.ASCII):
+            sq += " 基本每股收益"
+        if re.search(r"\bROE\b", raw_query, re.IGNORECASE | re.ASCII):
+            sq += " 加权平均净资产收益率"
+        if "经营现金流" in raw_query:
+            sq += " 经营活动产生的现金流量净额"
         hits = self.index.search(sq if sq.strip() else query, k=k, mode=self.mode)
         items = []
         for idx_i, _, bm25_s, vec_s in hits:

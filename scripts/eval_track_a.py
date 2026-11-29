@@ -55,6 +55,7 @@ def run_config(gold: list[dict], cfg_key: str, mode: str = "hybrid") -> dict:
                         app_ids[it["sample"]] = svc.create_from_sample(it["sample"], "user:eval_bot")["id"]
 
             tp = fp = fn = ans_ok = ans_ok_v1 = cit1 = n_ans = verifier_blocked = 0
+            bad_json = 0
             lats, rows = [], []
             for idx_i, it in enumerate(gold, 1):
                 t0 = time.perf_counter()
@@ -68,9 +69,14 @@ def run_config(gold: list[dict], cfg_key: str, mode: str = "hybrid") -> dict:
                     fp += 1
                 elif not a["refused"] and should_refuse:
                     fn += 1
-                if str(a.get("route", "")).startswith(("llm_unverified", "llm_number_mismatch", "llm_unit_mismatch",
-                                                       "llm_invalid_chunk", "llm_policy_blocked", "llm_missing_citation")):
+                route = a["route"]
+                if route in {
+                    "llm_unverified_quote", "llm_number_mismatch", "llm_unit_mismatch",
+                    "llm_invalid_chunk", "llm_policy_blocked", "llm_missing_citation",
+                }:
                     verifier_blocked += 1
+                elif route == "llm_bad_json":
+                    bad_json += 1
 
                 row = {
                     "id": it["id"], "q": it["q"], "answerable": it["answerable"],
@@ -121,6 +127,7 @@ def run_config(gold: list[dict], cfg_key: str, mode: str = "hybrid") -> dict:
         "refusal": prf,
         "citation_hit@1": round(cit1 / max(n_ans, 1), 4),
         "verifier_blocked": verifier_blocked,
+        "bad_json": bad_json,
         "unverified_calls": unverified_calls,
         "llm_calls": len(details),
         "total_tokens": total_tokens,

@@ -137,4 +137,6 @@ holdout7 官方只测一次（代码 `9f37e81`，2026-11-12 13:47 UTC+8）：可
 | F-62 | 实测 DeepSeek 调 `run_accounting_rule` 回答 `B_jianglan` 资产负债表平衡时，答出 `8,920.00`、`3,256.00` 被后置核验器拦为 `llm_number_mismatch` | `run_accounting_rule` 只回传了规则文本摘要，未透传 `RuleResult.calc`（`lhs`/`rhs`/`diff`），导致合计数未进入 `tool_outputs` | `ToolExecutor.run_accounting_rule` 同步返回匹配规则的结构化 `rules[].calc`，让模型直接读取 Decimal 复算结果且核验器有据可查 | 已修（实机复测 `B_jianglan` 勾稽问答 `verified=True` 全绿） |
 | F-63 | 实测 DeepSeek 回答顺丰扣非归母净利润（原文 `9,145,506 千元`）时，自行在括号附带心算换算「约 91.46 亿元」，被数字保真核验拦截 | 通用大模型偏好自动折算亿元，但金融预审禁止模型自行心算换算单位 | 坚守 Fail-Closed 核验不放松，在 `SYSTEM_PROMPT` 铁律 1 明令禁止自行换算单位与附带约数，必须原样保留原文/工具数字与单位 | 已修（实机复测 5/5 全绿：顺丰准确输出 `9,145,506 千元`） |
 | F-64 | 请求 `LLM_MODEL=deepseek-chat` 时，`llm_call` 审计里的 `model` 显示为 `deepseek-flash` | DeepSeek 服务端按别名路由，响应 JSON 的 `model` 字段返回实际提供服务的底层版本名（`deepseek-flash`），客户端直接用响应值覆盖了请求值 | `LLMResult` 与 `llm_call` 审计同时记录 `requested_model`（配置请求别名）与 `served_model`（上游实际响应模型名），满足银行 AI 治理双口径留痕 | 已修（问答与复核简报审计均已双字段记录） |
+| F-65 | Track A 受控问答中，「扣非归母净利润」等简称难以检索到年报全称，结构化报表为空或缺科目时工具取数失败 | 证据检索未扩展财务简称，字段工具只查结构化报表 | 检索追加财务指标全称；扣非指标在报表取数失败时回退主要会计数据表，将原文引用及对应证据块交给后置核验器 | 已修 |
+| F-66 | Track A 中，两轮工具调用后若模型输出无效 JSON，修复轮次不足，评测将格式错误计入核验拦截 | 三轮上限只剩一轮生成最终答案，解析失败沿用 `llm_unverified` 路由 | 有工具时最多四轮，为最终 JSON 保留两轮，并缩减初始证据与字段列表；解析失败走 `llm_bad_json`，评测单独计数，核验拦截只统计第四层核验路由 | 已修 |
 

@@ -71,7 +71,7 @@ def answer_controlled(
     years_available: set[int],
     *,
     llm_client: OpenAICompatClient,
-    k: int = 5,
+    k: int = 4,
     mode: str = "hybrid",
     company: str = "",
     rule_check=None,
@@ -102,7 +102,7 @@ def answer_controlled(
     # 预召回 top-k 原文切片，减少简单事实问答的轮次与延迟
     initial_hits = executor.search_evidence(q, k=k)["chunks"]
     avail_years = sorted(statements.keys())
-    avail_fields = sorted({f for st in statements.values() for f in st.get("cur", {})})[:40]
+    avail_fields = sorted({f for st in statements.values() for f in st.get("cur", {})})[:30]
     ctx_lines = [
         f"问题：{q}",
         f"本申请覆盖年份：{sorted(covered_years)}；已解析财务报表年度：{avail_years}",
@@ -127,8 +127,8 @@ def answer_controlled(
     last_content = ""
 
     try:
-        # 最多 2 轮工具调用 + 1 轮最终作答（关闭工具消融时仅 1 轮严格 JSON）
-        max_steps = 3 if enable_tools else 2
+        # 最多 2 轮工具调用，之后允许 2 轮严格 JSON 作答。
+        max_steps = 4 if enable_tools else 2
         for step in range(max_steps):
             rounds += 1
             allow_tools = TOOL_SCHEMAS if (enable_tools and step < 2) else None
@@ -224,7 +224,7 @@ def answer_controlled(
     if parsed_json is None:
         audit_meta = {**base_audit, "verified": False, "verify_code": "llm_bad_json", "verify_reason": "无法解析结构化 JSON"}
         return Answer(
-            q, True, "", "llm_unverified", "模型输出格式未通过结构化校验，已拦截拒答",
+            q, True, "", "llm_bad_json", "模型输出格式未通过结构化校验，已拦截拒答",
             diagnostics={"strategy": "llm_controlled", "model": served_model, "requested_model": requested_model,
                          "raw_preview": last_content[:120],
                          "llm_masked": True, "redaction_counts": redactions},

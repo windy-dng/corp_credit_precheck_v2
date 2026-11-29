@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import json
 from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
 
 import httpx
 import pytest
@@ -18,6 +20,7 @@ import pytest
 from src.db.database import Database
 from src.llm.client import LLMError, OpenAICompatClient
 from src.llm.gateway import OutboundMasker
+from src.rag.llm_qa import answer_controlled
 from src.rag.retriever import Chunk, HybridIndex
 from src.rag.tools import ToolExecutor
 from src.rag.verifier import verify_llm_answer
@@ -132,6 +135,88 @@ def test_openai_compat_client_masks_outbound_http_payload_and_hides_key():
 
 
 # ------------------------------------------------------------------ 2. 确定性工具层
+@pytest.fixture
+def keydata_index():
+    chunk = Chunk(
+        "m1-p2-c0", 1, "2024年年度报告.pdf", "financial_statement", 2,
+        "主要会计数据\n"
+        "单位：人民币千元\n"
+        "2024年 2023年 本年比上年增减\n"
+        "归属于上市公司股东的扣除非经常性损益的净利润 9,145,506 7,133,730 28.20%",
+        year=2024,
+    )
+    return HybridIndex([chunk])
+
+
+def test_search_evidence_expands_financial_shorthand(keydata_index, monkeypatch):
+    queries = []
+    search = keydata_index.search
+
+    def capture_search(query, *, k, mode):
+        queries.append(query)
+        return search(query, k=k, mode=mode)
+
+    monkeypatch.setattr(keydata_index, "search", capture_search)
+    query = "扣非归母净利润"
+    result = ToolExecutor(keydata_index, {}).search_evidence(query, k=1)
+
+    assert result["query"] == query
+    assert queries == [
+        "扣非归母净利润 扣除非经常性损益的净利润 归属于上市公司股东的净利润 归属于母公司所有者的净利润"
+    ]
+    assert "归属于上市公司股东的扣除非经常性损益的净利润" in result["chunks"][0]["text"]
+
+
+def test_statement_field_keydata_fallback_verifies_original_unit(keydata_index):
+    executor = ToolExecutor(keydata_index, statements={})
+    result = executor.get_statement_field("扣非归母净利润", 2024)
+
+    assert result["ok"] and result["source"] == "keydata"
+    assert result["year"] == 2024 and result["field"] == "扣非归母净利润"
+    assert "9,145,506 千元" in result["formatted"]
+    citation, = result["citations"]
+    assert executor.observed_chunks[citation["chunk_id"]] == keydata_index.chunks[0]
+    assert executor.tool_citations[0].chunk_id == citation["chunk_id"]
+    assert executor.tool_outputs == [{"tool": "get_statement_field", "result": result}]
+
+    verified = verify_llm_answer(
+        "2024年扣非归母净利润是多少？", result["formatted"].split("（取自", 1)[0],
+        [{"chunk_id": citation["chunk_id"], "quote": citation["snippet"]}],
+        executor.observed_chunks, executor.tool_outputs,
+        tool_citations=executor.tool_citations, years_allowed={2024},
+    )
+    assert verified.ok, verified
+
+
+def test_statement_field_keydata_takes_precedence_over_statement_net_profit(keydata_index):
+    fields = ("净利润", "归属于母公司所有者的净利润")
+    statements = {
+        2024: {
+            "cur": {
+                field: SimpleNamespace(value=Decimal("633699.46"), raw="6,336,994,647.53", page=147, line=field)
+                for field in fields
+            },
+            "prev": {
+                field: SimpleNamespace(value=Decimal("430200.00"), raw="4,302,000,000.00", page=147, line=field)
+                for field in fields
+            },
+            "unit": "元",
+            "material_id": 1,
+            "filename": "2024年年度报告.pdf",
+        }
+    }
+    executor = ToolExecutor(keydata_index, statements)
+    field_name = "扣非归母净利润"
+
+    assert executor._resolve_name(field_name) is None
+
+    result = executor.get_statement_field(field_name, 2024)
+    assert result["ok"] is True
+    assert result["source"] == "keydata"
+    assert "9,145,506 千元" in result["formatted"]
+    assert executor.calc_yoy_or_diff("yoy", field_name, year=2024)["ok"] is False
+
+
 def test_tool_executor_deterministic_decimal_math_and_rules(svc):
     from src.rules.engine import load_rules_config, run_rules
     app = svc.create_from_sample("B_jianglan", "user:officer_li")
@@ -209,6 +294,38 @@ def test_verifier_blocks_hallucinations_and_allows_grounded_answers():
 
 
 # ------------------------------------------------------------------ 4. 端到端受控编排 + 审计 + 降级
+@pytest.mark.parametrize("repair_succeeds", [True, False])
+def test_controlled_llm_json_repair_after_two_tool_rounds(keydata_index, repair_succeeds):
+    captured = []
+    question = "2024年扣非归母净利润是多少？"
+    final_answer = "2024 年扣非归母净利润为 9,145,506 千元。"
+    valid_json = json.dumps({
+        "answerable": True,
+        "answer": final_answer,
+        "refusal_reason": "",
+        "citations": [],
+    }, ensure_ascii=False)
+    client = _mock_client([
+        _reply_tool("call_1", "search_evidence", {"query": question, "k": 1}),
+        _reply_tool("call_2", "get_statement_field", {"field_name": "扣非归母净利润", "year": 2024}),
+        _reply_text("{malformed"),
+        _reply_text(valid_json if repair_succeeds else "still malformed"),
+    ], captured=captured)
+
+    answer, audit = answer_controlled(question, keydata_index, {}, {2024}, llm_client=client)
+
+    assert audit["rounds"] == len(captured) == 4
+    assert [bool(req["json"].get("tools")) for req in captured] == [True, True, False, False]
+    assert all(req["json"]["response_format"] == {"type": "json_object"} for req in captured[2:])
+    assert answer.refused == (not repair_succeeds)
+    if repair_succeeds:
+        assert answer.route == "llm_tool" and answer.answer == final_answer
+        assert audit["verified"] is True
+    else:
+        assert answer.route == audit["verify_code"] == "llm_bad_json"
+        assert audit["verified"] is False
+
+
 def test_pre_gates_short_circuit_zero_llm_calls(tmp_path):
     captured: list[dict] = []
     client = _mock_client([], captured=captured)
