@@ -43,7 +43,7 @@ scripts\run_demo.bat
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env                                  # 按需修改 JWT 密钥、关闭演示登录或填入 DeepSeek API Key
-RAG_EMBED=tfidf python -m pytest -q                   # Windows PowerShell: $env:RAG_EMBED="tfidf"; python -m pytest -q （206 passed）
+RAG_EMBED=tfidf python -m pytest -q                   # Windows PowerShell: $env:RAG_EMBED="tfidf"; python -m pytest -q （215 passed）
 uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 python -m src.eval_runner                             # 全量评测 → artifacts/eval_report.md
 ```
@@ -136,11 +136,12 @@ UI 右上角切换账号时会自动调用 `/api/auth/login` 重新签发 JWT �
 | ⑤ **真实年报·未篡改基线**（原 6 家，PDF 链路） | FIN 有效判定 60 条，**误报 0/60**（跳过 6 条 FIN-007：只有单期）；PDF/TXT 1635/1635 |
 | ⑤ **真实年报·未篡改扩展**（15 家标准双列年报，v2 Week 1） | FIN 有效判定 **150 条，误报 0/150**；PDF/TXT **3929/3929**（20 家全量扫描为 15/20 零误报，另 5 家版式局限见 `FAILURE_CASES` F-61） |
 | ⑤ **真实年报·篡改副本**（原 6 家，82 例 + 16 对照） | **检出 77/82 = 93.9%**（漏检 5 例是刻意保留的「营业收入」盲区，F-23）；对照组零命中 16/16 |
-| ⑥ **真实年报问答·holdout6 官方基线**（40 题，r6 冻结只测一次） | BGE hybrid 可答 **25/28 = 89.3%**；拒答 P/R **11/12 = 0.917**（注：r7–r9 在未见公司上出现掉分与正则膨胀，将在 Week 2–4 重构为脱敏受控 LLM 并重测新盲测集） |
+| ⑥ **真实年报问答·holdout6 官方基线**（40 题，r6 冻结只测一次） | BGE hybrid 可答 **25/28 = 89.3%**；拒答 P/R **11/12 = 0.917**（r6 冻结对外基线；Week 4 全新未见公司盲测完成后再决定是否更新对外口径） |
 | ⑥ 真实年报问答·历史留出集 2（60 题，r1–r3 调优后只测一次） | BGE hybrid 答案 **32/42 = 76.2%**；拒答 P **16/20 = 0.80**，R **16/18 = 0.889**（调优前：24/42、13/17、13/18） |
-| pytest | **206 passed**（`RAG_EMBED=tfidf`，含 JWT/IDOR 安全隔离、多线程乐观锁并发、出站脱敏与受控 LLM 硬校验、可溯源复核简报核验及 15 家真实年报回归） |
+| ⑦ **轨道 A：四层架构消融对照**（`holdout7` 历史跨公司参考集 40 题，DeepSeek 实跑，见 `artifacts/TRACK_A_COMPARISON.md`） | 完整四层架构（门控+Decimal工具+脱敏LLM+硬核验）可答 **28/28 (100.0%)**、拒答 P/R **12/12 (1.000)**、**引用@1 `0.964`**（离线基线 `0.893`）；关闭 Decimal 工具后可答跌至 **23/28 (82.1%)**、拒答 P 跌至 `0.706` 且触发 3 次核验拦截（**注**：本集为历史参考消融，不替代 Week 4 全新未见公司冻结盲测） |
+| pytest | **215 passed**（`RAG_EMBED=tfidf`，含 JWT/IDOR 安全隔离、多线程乐观锁并发、出站脱敏与受控 LLM 硬校验、可溯源复核简报核验及 15 家真实年报回归） |
 
-**怎么理解这些数字**：holdout6 的 **25/28（89.3%）/ 11/12** 是基于同批 6 家公司新出题的 r6 正式基线；后续 r8/r9 跨未见公司降到 60.7%–75.0%，暴露出纯手写规则的泛化极限。v2 的目标是在保持确定性账务/状态机底座零妥协的前提下，把问答重构为「前置门控 + 确定性工具 + 脱敏受控 LLM + 原文硬核验」并在全新抽样盲测集上对比验证。
+**怎么理解这些数字**：holdout6 的 **25/28（89.3%）/ 11/12** 是基于同批 6 家公司新出题的 r6 正式基线；轨道 A 消融实验证明确定性 Decimal 工具层可将受控 LLM 准确率从 82.1% 提升至 100.0%、引用@1 提升至 0.964，同时保持 12/12 拒答召回；接下来以 `eval-freeze-v2` 冻结代码与提示词，在全新抽样的 6 家未见 A 股公司上执行一次性盲测检验真实泛化能力。
 
 ## 项目结构
 
@@ -165,7 +166,7 @@ src/db/            database.py（SQLite WAL，7 张表：含 applications.versio
 src/ui/            index.html  app.js  style.css（原生 JS，内存态 JWT + 乐观锁版本 + 策略切换/核验标识 + 复核简报面板）
 src/eval_runner.py 全量评测（支持 `--strategy deterministic|llm_controlled` 对照）
 scripts/           run_demo.sh/.bat  run_eval.sh/.bat  smoke_deepseek.py  eval_track_a.py  sql_analytics.py  gen_samples.py  build_mutations.py
-tests/             pytest（206 用例：状态机 / 解析 / 规则 / JWT+IDOR / 乐观锁并发 / 受控 LLM 脱敏与核验 / 可溯源复核简报 / 真实年报 / 问答回归）
+tests/             pytest（215 用例：状态机 / 解析 / 规则 / JWT+IDOR / 乐观锁并发 / 受控 LLM 脱敏与核验 / 可溯源复核简报 / 真实年报 / 问答回归）
 docs/              DESIGN.md  FAILURE_CASES.md  SQL_ANALYTICS.md  DEPLOY.md  RESUME_POINTS.md
 ```
 
