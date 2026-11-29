@@ -6,6 +6,26 @@ from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def _load_dotenv(path: Path) -> None:
+    """轻量读取根目录 .env（纯标准库；shell 已显式设置的环境变量优先，不覆盖）。"""
+    if not path.is_file():
+        return
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, _, v = line.partition("=")
+        k = k.strip()
+        v = v.strip()
+        if len(v) >= 2 and v[0] == v[-1] and v[0] in ("'", '"'):
+            v = v[1:-1]
+        if k:
+            os.environ.setdefault(k, v)
+
+
+_load_dotenv(ROOT / ".env")
 DATA_DIR = ROOT / "data"
 SAMPLES_DIR = DATA_DIR / "samples"
 REAL_DIR = DATA_DIR / "real"          # 真实公开年报（巨潮资讯网）节选，见 data/real/SOURCES.md
@@ -40,3 +60,27 @@ RAG_MIN_DENSE_COVERAGE = 0.34  # 走向量放行时仍要求的最低关键词�
 RAG_EMBED = os.getenv("RAG_EMBED", "bge")
 RAG_EMBED_MODEL = os.getenv("RAG_EMBED_MODEL", "BAAI/bge-small-zh-v1.5")
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")   # 国内镜像；已设置则尊重外部配置
+
+# 受控大模型接入（标准 OpenAI 兼容协议；默认 off 保持 CI 与离线模式零外发）
+LLM_PROMPT_VERSION = "v2.0-controlled"
+
+
+def llm_settings() -> dict:
+    """动态读取 LLM 运行配置，便于单测 monkeypatch 环境变量及本地 .env 切换。"""
+    mode = os.environ.get("LLM_MODE", "off").strip().lower()
+    base_url = os.environ.get("LLM_BASE_URL", "https://api.deepseek.com/v1").strip().rstrip("/")
+    api_key = os.environ.get("LLM_API_KEY", "").strip()
+    model = os.environ.get("LLM_MODEL", "deepseek-chat").strip()
+    try:
+        timeout_sec = float(os.environ.get("LLM_TIMEOUT_SEC", "25"))
+    except ValueError:
+        timeout_sec = 25.0
+    return {
+        "mode": mode,
+        "base_url": base_url,
+        "api_key": api_key,
+        "model": model,
+        "timeout_sec": timeout_sec,
+        "prompt_version": LLM_PROMPT_VERSION,
+        "configured": bool(mode == "openai_compat" and api_key),
+    }

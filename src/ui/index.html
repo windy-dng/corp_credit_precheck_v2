@@ -74,6 +74,7 @@
         <form id="askForm">
           <input name="q" placeholder="例：受限资产有哪些？ / 2025年营业收入是多少？ / 这笔贷款能不能批？" size="50" required>
           <select name="mode"><option value="hybrid">混合(BM25+向量 RRF)</option><option value="bm25">仅BM25</option><option value="vector">仅向量</option></select>
+          <select name="strategy"><option value="auto">自动策略</option><option value="deterministic">离线确定性基线</option><option value="llm_controlled">脱敏受控LLM</option></select>
           <button>提问</button>
         </form>
         <div class="chips" id="askChips"></div>

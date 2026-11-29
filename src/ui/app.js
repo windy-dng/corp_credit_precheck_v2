@@ -184,8 +184,11 @@ $("#askChips").onclick = (e) => { const b = e.target.closest("button"); if (b) {
 $("#askForm").onsubmit = async (e) => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(e.target));
-  const r = await api(`/api/applications/${CUR}/ask`, {method: "POST", json: {question: f.q, mode: f.mode}});
-  const head = r.refused ? `<div class="refused">🚫 拒答（${r.route}）：${esc(r.reason)}</div>` : `<div class="answer">${esc(r.answer)}</div><p class="muted">路由：${r.route}</p>`;
+  const r = await api(`/api/applications/${CUR}/ask`, {method: "POST", json: {question: f.q, mode: f.mode, strategy: f.strategy || "auto"}});
+  const v = r.diagnostics && r.diagnostics.verification;
+  const vBadge = v ? (v.ok ? " · ✅ 原文引用硬校验通过" : ` · 🚫 核验拦截(${esc(v.code)})`) : "";
+  const mBadge = r.diagnostics && r.diagnostics.llm_masked ? " · 🔒 出站已脱敏" : "";
+  const head = r.refused ? `<div class="refused">🚫 拒答（${r.route}）：${esc(r.reason)}</div>` : `<div class="answer">${esc(r.answer)}</div><p class="muted">路由：${r.route}${vBadge}${mBadge}</p>`;
   const cits = r.citations.map((c, i) => `<tr><td>[${i + 1}]</td><td><a class="ev" data-m="${c.material_id}" data-p="${c.page}" data-hl="${esc((r.answer.split("\n")[0] || "").slice(0, 40))}">${esc(c.filename)} 第${c.page}页</a><span class="muted">${c.chunk_id}</span></td>
     <td class="muted">bm25=${c.bm25} vec=${c.vec}</td><td><pre style="margin:0;white-space:pre-wrap;font-size:12px">${esc(c.snippet)}</pre></td></tr>`).join("");
   $("#askOut").innerHTML = head + (cits ? `<h4>引用证据</h4><table>${cits}</table>` : "") +
@@ -193,7 +196,7 @@ $("#askForm").onsubmit = async (e) => {
   loadAudit();
 };
 
-const ACT = {create_application: "创建申请", update_application: "修改申请", upload_material: "登记材料", delete_material: "删除材料", state_transition: "状态迁移", rule_hit: "规则命中", checklist_issue: "要件问题", precheck_completed: "预审完成", view_evidence: "查看证据", view_precheck: "查看预审", ask_material: "材料问答", replace_material: "替换材料", delete_application: "删除申请", transition_rejected: "迁移被拒", permission_denied: "越权被拒(403)", reveal_sensitive: "查看明文", version_conflict: "并发版本冲突(409)", login_success: "JWT登录", login_failed: "登录失败"};
+const ACT = {create_application: "创建申请", update_application: "修改申请", upload_material: "登记材料", delete_material: "删除材料", state_transition: "状态迁移", rule_hit: "规则命中", checklist_issue: "要件问题", precheck_completed: "预审完成", view_evidence: "查看证据", view_precheck: "查看预审", ask_material: "材料问答", replace_material: "替换材料", delete_application: "删除申请", transition_rejected: "迁移被拒", permission_denied: "越权被拒(403)", reveal_sensitive: "查看明文", version_conflict: "并发版本冲突(409)", login_success: "JWT登录", login_failed: "登录失败", llm_call: "脱敏受控LLM调用"};
 async function loadAudit() {
   const rows = await api(`/api/applications/${CUR}/audit`);
   $("#auditTable").innerHTML = "<tr><th>#</th><th>时间</th><th>操作人</th><th>动作</th><th>详情</th></tr>" + rows.slice().reverse().map((r) =>

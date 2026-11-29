@@ -11,9 +11,10 @@ from pathlib import Path
 
 from src import config
 from src.db.database import Database, now
+from src.llm.client import OpenAICompatClient, get_llm_client
 from src.materials.checklist import load_checklist, run_checklist
 from src.materials.parser import ParsedDoc, Page, extract, read_pages
-from src.rag.qa import answer as rag_answer, extract_self_aliases
+from src.rag.qa import answer as rag_answer, answer_controlled, extract_self_aliases
 from src.rag.retriever import HybridIndex, chunk_pages
 from src.rules.engine import load_rules_config, run_rules
 from src.security.auth import APPROVER, DECISION_TRANSITIONS, OFFICER, Forbidden
@@ -61,12 +62,17 @@ APP_FIELDS = ["company_name", "credit_code", "product_type", "amount_wan", "term
 
 
 class PrecheckService:
-    def __init__(self, db: Database | None = None, upload_dir: Path | None = None, as_of: date | None = None):
+    def __init__(self, db: Database | None = None, upload_dir: Path | None = None, as_of: date | None = None,
+                 llm_client: OpenAICompatClient | None = None):
         self.as_of = as_of  # 预审基准日；None=今天。评测/测试固定日期以保证可复现
         self.db = db or Database()
         self.upload_dir = Path(upload_dir or config.UPLOAD_DIR)
         self.upload_dir.mkdir(parents=True, exist_ok=True)
         self._index_cache: dict[int, tuple[tuple, HybridIndex]] = {}
+        self._llm_client = llm_client
+
+    def _effective_llm_client(self) -> OpenAICompatClient | None:
+        return self._llm_client if self._llm_client is not None else get_llm_client()
 
     # ------------------------------------------------------------ 申请单
     def create_application(self, data: dict, actor: str) -> dict:
@@ -454,7 +460,7 @@ class PrecheckService:
             cache[app_id] = (key, tuple(sorted(names | tickers)))
         return cache[app_id][1]
 
-    def ask(self, app_id: int, question: str, actor: str, mode: str = "hybrid") -> dict:
+    def ask(self, app_id: int, question: str, actor: str, mode: str = "hybrid", strategy: str = "auto") -> dict:
         app = self.check_access(app_id, actor, "qa.ask")
         idx, st = self._index(app_id)
         # 可回答年份 = 报表年度 + 其比较期（上年）+ 申请年度；其余年份一律拒答
@@ -463,12 +469,34 @@ class PrecheckService:
             return run_rules(app, self._parsed_docs(app_id), load_rules_config())
         name, short, ticker = self._app_identity(app)
         self_aliases = self._self_aliases(app_id, name)
-        ans = rag_answer(question, idx, st, years, mode=mode, company=name,
-                         rule_check=rule_check, company_short=short, company_ticker=ticker,
-                         company_aliases=self_aliases).to_dict()
+
+        client = self._effective_llm_client()
+        use_llm = (strategy == "llm_controlled" and client is not None) or (strategy == "auto" and client is not None)
+        llm_audit: dict = {}
+        if use_llm:
+            ans_obj, llm_audit = answer_controlled(
+                question, idx, st, years, llm_client=client, mode=mode, company=name,
+                rule_check=rule_check, company_short=short, company_ticker=ticker,
+                company_aliases=self_aliases,
+            )
+            ans = ans_obj.to_dict()
+        else:
+            ans_obj = rag_answer(question, idx, st, years, mode=mode, company=name,
+                                 rule_check=rule_check, company_short=short, company_ticker=ticker,
+                                 company_aliases=self_aliases)
+            if strategy == "llm_controlled" and client is None:
+                ans_obj.diagnostics = {**ans_obj.diagnostics, "strategy": "deterministic_fallback",
+                                       "llm_unavailable": "LLM_MODE=off 或未配置 LLM_API_KEY"}
+            elif strategy == "deterministic":
+                ans_obj.diagnostics = {**ans_obj.diagnostics, "strategy": "deterministic"}
+            ans = ans_obj.to_dict()
+
         with self.db.tx() as c:
+            if llm_audit:
+                Database.audit(c, actor, app_id, "llm_call", llm_audit)
             Database.audit(c, actor, app_id, "ask_material",
                            {"question": question, "refused": ans["refused"], "route": ans["route"],
+                            "strategy": strategy,
                             "citations": [f"{x['filename']}#p{x['page']}" for x in ans["citations"]]})
         return ans
 

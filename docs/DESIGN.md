@@ -28,7 +28,8 @@ PrecheckService (src/workflow/service.py)   ← 唯一的业务入口：行级 I
    ├─ materials/parser   PDF/TXT → 分页文本 → 文档分类 → 字段/报表抽取（Decimal）
    ├─ materials/checklist 要件清单（条件必需、时效、签章）
    ├─ rules/engine       24 条规则，每条输出 rule_id / severity / evidence / calc
-   ├─ rag/retriever+qa   BM25 + 向量(BGE / TF-IDF) + RRF；门控；结构化直取；抽取式作答
+   ├─ llm/gateway+client 出站 PII 脱敏网关 + httpx OpenAI 兼容客户端（DeepSeek/Qwen/Ollama，默认 off）
+   ├─ rag/4-layer        gates(前置门控) → tools(Decimal工具) → llm_qa(受控编排)/deterministic(离线基线) → verifier(硬校验)
    └─ db/database        SQLite（WAL 模式，7 张表）
 ```
 
@@ -148,8 +149,8 @@ stateDiagram-v2
 - 真实年报扫描已覆及 20 家 A 股公司，其中 15 家标准双列年报零误报（0/150）；其余 5 家（含普华永道四列「合并及公司」并排表的顺丰控股，以及存在多行科目拆行/子表头的 4 家）记为版式解析局限（`FAILURE_CASES` F-61）。
 - 不做 OCR。扫描件 PDF 抽不出文本，需要人工录入或另接 OCR。
 - 单机 SQLite（已启用 WAL + 连接锁 + `applications.version` 乐观锁）适合单实例演示；高并发多实例需切 PostgreSQL 与异步任务队列。
-- `Dockerfile` 与 `docker-compose.yml` 已在 v1 期完成构建健康检查实测（27.5s，healthy，`docs/DEPLOY.md`）；v2 Week 1 的 JWT/IDOR/乐观锁已完成 **191 个 pytest（`RAG_EMBED=tfidf`）** 与实机 HTTP 冒烟验证。
-- 当前问答主链路仍为无 LLM 规则与检索抽取（v2 Week 2 起将拆分 `qa.py` 并引入脱敏受控 LLM 工具调用与原文硬校验）。
+- `Dockerfile` 与 `docker-compose.yml` 已在 v1 期完成构建健康检查实测（27.5s，healthy，`docs/DEPLOY.md`）；v2 Week 1–2 的 JWT/IDOR/乐观锁/脱敏受控 LLM 架构已完成 **200 个 pytest（`RAG_EMBED=tfidf`）** 与实机 HTTP 冒烟验证。
+- 受控 LLM 架构（Week 2）已落地出站脱敏网关、4 个确定性 Decimal 工具、5 道后置硬核验与 `llm_call` 审计（零网络 Mock 全绿）；Week 3–4 将补充可溯源预审复核简报草稿，并用 DeepSeek 跑真实未见公司冻结盲测对比。
 
 ---
 

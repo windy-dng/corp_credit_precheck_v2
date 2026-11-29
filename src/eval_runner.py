@@ -237,7 +237,7 @@ def _load_gold(path: Path) -> list[dict]:
 
 
 def eval_qa(svc: PrecheckService, modes=("hybrid", "bm25", "vector"), gold_file: str = "qa_gold.json",
-            gold_path: Path | None = None) -> dict:
+            gold_path: Path | None = None, strategy: str = "deterministic") -> dict:
     gold = _load_gold(gold_path or (config.EVAL_DIR / gold_file))
     app_ids = {}
     for it in gold:
@@ -253,7 +253,7 @@ def eval_qa(svc: PrecheckService, modes=("hybrid", "bm25", "vector"), gold_file:
         rows, lat = [], []
         for it in gold:
             t0 = time.perf_counter()
-            a = svc.ask(app_ids[it["sample"]], it["q"], "user:eval_bot", mode=mode)
+            a = svc.ask(app_ids[it["sample"]], it["q"], "user:eval_bot", mode=mode, strategy=strategy)
             lat.append((time.perf_counter() - t0) * 1000)
             should_refuse = not it["answerable"]
             if a["refused"] and should_refuse:
@@ -487,7 +487,8 @@ def to_markdown(rep: dict) -> str:
     return "\n".join(L) + "\n"
 
 
-def run_single(qa_path: str, expect_sha: str | None, mode: str = "hybrid", show_errors: bool = False) -> int:
+def run_single(qa_path: str, expect_sha: str | None, mode: str = "hybrid", show_errors: bool = False,
+               strategy: str = "deterministic") -> int:
     """单集一键评测：先校验 sha256（不一致直接退出，不加载题目），再跑 QA，输出 n/d。
     期望 hash 取 --sha256；未给时取同目录 <文件名去 .json>.sha256 旁注文件；都没有则拒绝运行。"""
     path = Path(qa_path)
@@ -503,18 +504,20 @@ def run_single(qa_path: str, expect_sha: str | None, mode: str = "hybrid", show_
     print(f"[sha256] OK {actual}  {path.name}")
     with tempfile.TemporaryDirectory() as t:
         svc = PrecheckService(Database(Path(t) / "eval.db"), Path(t) / "up", as_of=AS_OF)
-        r = eval_qa(svc, modes=(mode,), gold_path=path)[mode]
+        r = eval_qa(svc, modes=(mode,), gold_path=path, strategy=strategy)[mode]
+        svc.db.conn.close()
     tp, fp, fn = r["refuse_tp"], r["refuse_fp"], r["refuse_fn"]
     def frac(a, b):
         return f"{a}/{b} = {a / b:.4f}" if b else f"{a}/{b} = n/a"
-    print(f"mode={mode}  题数 {r['n']}（可答 {r['n_answerable']} / 应拒 {r['n_should_refuse']}）")
+    print(f"mode={mode}  strategy={strategy}  题数 {r['n']}（可答 {r['n_answerable']} / 应拒 {r['n_should_refuse']}）")
     print(f"answer accuracy   : {frac(r['answer_ok'], r['n_answerable'])}   (打分规则 {r['scoring_version']}；v1 原样子串 {r['answer_ok_v1']}/{r['n_answerable']})")
     print(f"refusal precision : {frac(tp, tp + fp)}   (拒答中正确拒答)")
     print(f"refusal recall    : {frac(tp, tp + fn)}   (应拒答被拒)")
     print(f"citation_hit@1    : {r['citation_hit@1']}")
-    out = config.ARTIFACTS_DIR / f"qa_single_{path.stem}.json"
+    out = config.ARTIFACTS_DIR / f"qa_single_{path.stem}_{strategy}.json"
     config.ARTIFACTS_DIR.mkdir(exist_ok=True)
-    out.write_text(json.dumps({"file": path.name, "sha256": actual, "mode": mode, **r}, ensure_ascii=False, indent=1),
+    out.write_text(json.dumps({"file": path.name, "sha256": actual, "mode": mode, "strategy": strategy, **r},
+                              ensure_ascii=False, indent=1),
                    encoding="utf-8")
     print(f"逐题结果写入 {out}")
     if show_errors:
@@ -530,9 +533,10 @@ if __name__ == "__main__":
     ap.add_argument("--qa", help="QA 金标文件路径")
     ap.add_argument("--sha256", help="期望 sha256；缺省读同名 .sha256 旁注文件")
     ap.add_argument("--mode", default="hybrid", choices=["hybrid", "bm25", "vector"])
+    ap.add_argument("--strategy", default="deterministic", choices=["deterministic", "llm_controlled", "auto"])
     ap.add_argument("--show-errors", action="store_true", help="打印错题（会让该集变成「已看过」）")
     a = ap.parse_args()
     if a.qa:
-        raise SystemExit(run_single(a.qa, a.sha256, a.mode, a.show_errors))
+        raise SystemExit(run_single(a.qa, a.sha256, a.mode, a.show_errors, a.strategy))
     r = run_all()
     print(to_markdown(r))

@@ -8,8 +8,8 @@
 2. **按可配置的要件清单查缺件、查时效**：例如征信授权书超过 90 天、营业执照过期。
 3. **用 24 条 Decimal 规则做报表勾稽、跨材料一致性检查和风险预警**：每条命中都给出 `rule_id`、严重度、算式，以及可以点开看原文的证据（文件 / 页 / 行）。
 4. **由状态机给出「待补件」或「待人工复核」**：`applications.version` 乐观锁防止并发写覆盖（版本落后返回 409 `version_conflict`），非法流转一律拒绝。
-5. **在本申请材料内做带引用的问答**：证据不足、超出范围的问题会拒答。
-6. **全程写审计日志**：谁（用户名 + 角色）、在什么时候、对哪笔申请、做了什么（与业务写同事务）。
+5. **在本申请材料内做带引用的四层受控问答**：支持 `deterministic`（纯离线确定性基线）与 `llm_controlled`（**前置门控 → 确定性 Decimal 工具 → 出站脱敏受控 LLM → 原文引用/数字/单位硬核验 Fail-Closed**），兼容 DeepSeek / 通义千问 / 本机私有化 Ollama，默认 `LLM_MODE=off` 零外发。
+6. **全程写审计日志**：谁（用户名 + 角色）、在什么时候、对哪笔申请、做了什么（与业务写同事务；受控 LLM 调用写入 `llm_call` 脱敏与核验审计）。
 7. **纵/横向双重权限隔离（JWT）**：通过 `POST /api/auth/login` 签发短期 JWT（PBKDF2 口令哈希入库）；纵向校验角色（客户经理负责收单、上传、预审，审批岗负责确认、退回），横向校验归属（客户经理只能访问自己创建的申请单，越权操作他人申请单返回 403 `owner_mismatch`），所有越权尝试写入 `permission_denied` 审计。
 8. **脱敏**：信用代码、证件号、手机号、客户名在 API 响应、审计落库和应用日志中都做脱敏；查看明文需要 `reveal=1`，并写审计。
 9. **SQL 统计**：`GET /api/analytics`（审批岗），见 `docs/SQL_ANALYTICS.md`。
@@ -42,11 +42,13 @@ scripts\run_demo.bat
 ```bash
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env                                  # 按需修改 JWT 密钥或关闭演示登录
-RAG_EMBED=tfidf python -m pytest -q                   # Windows PowerShell: $env:RAG_EMBED="tfidf"; python -m pytest -q （191 passed）
+cp .env.example .env                                  # 按需修改 JWT 密钥、关闭演示登录或填入 DeepSeek API Key
+RAG_EMBED=tfidf python -m pytest -q                   # Windows PowerShell: $env:RAG_EMBED="tfidf"; python -m pytest -q （200 passed）
 uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 python -m src.eval_runner                             # 全量评测 → artifacts/eval_report.md
 ```
+
+> 启用 **DeepSeek（`deepseek-chat`）** 或其他 OpenAI 兼容接口（通义千问百炼 / 本机 Ollama）：在 `.env` 中设置 `LLM_MODE=openai_compat` 与 `LLM_API_KEY=<你的密钥>`，然后运行 `RAG_EMBED=tfidf python scripts/smoke_deepseek.py` 即可验证出站脱敏、工具调用与原文引用硬校验。默认 `LLM_MODE=off`，CI 与离线环境零外发。
 
 > 本地不安装 `torch` / `sentence-transformers` 时，通过 `RAG_EMBED=tfidf` 使用纯离线字符二元 TF-IDF 向量（CI 默认模式）；装有 `requirements-bge.txt` 且缓存了 `BAAI/bge-small-zh-v1.5` 时默认使用 BGE。
 
@@ -134,7 +136,7 @@ UI 右上角切换账号时会自动调用 `/api/auth/login` 重新签发 JWT �
 | ⑤ **真实年报·篡改副本**（原 6 家，82 例 + 16 对照） | **检出 77/82 = 93.9%**（漏检 5 例是刻意保留的「营业收入」盲区，F-23）；对照组零命中 16/16 |
 | ⑥ **真实年报问答·holdout6 官方基线**（40 题，r6 冻结只测一次） | BGE hybrid 可答 **25/28 = 89.3%**；拒答 P/R **11/12 = 0.917**（注：r7–r9 在未见公司上出现掉分与正则膨胀，将在 Week 2–4 重构为脱敏受控 LLM 并重测新盲测集） |
 | ⑥ 真实年报问答·历史留出集 2（60 题，r1–r3 调优后只测一次） | BGE hybrid 答案 **32/42 = 76.2%**；拒答 P **16/20 = 0.80**，R **16/18 = 0.889**（调优前：24/42、13/17、13/18） |
-| pytest | **191 passed**（`RAG_EMBED=tfidf`，含 JWT/IDOR 安全隔离、多线程乐观锁并发及 15 家真实年报回归） |
+| pytest | **200 passed**（`RAG_EMBED=tfidf`，含 JWT/IDOR 安全隔离、多线程乐观锁并发、出站脱敏与受控 LLM 硬校验及 15 家真实年报回归） |
 
 **怎么理解这些数字**：holdout6 的 **25/28（89.3%）/ 11/12** 是基于同批 6 家公司新出题的 r6 正式基线；后续 r8/r9 跨未见公司降到 60.7%–75.0%，暴露出纯手写规则的泛化极限。v2 的目标是在保持确定性账务/状态机底座零妥协的前提下，把问答重构为「前置门控 + 确定性工具 + 脱敏受控 LLM + 原文硬核验」并在全新抽样盲测集上对比验证。
 
@@ -154,12 +156,14 @@ src/materials/     parser.py（PDF/TXT 版面解析）  checklist.py  dates.py
 src/rules/         engine.py（24 条规则）
 src/security/      auth.py（PBKDF2 口令哈希 / JWT / 角色权限）  masking.py（脱敏）
 src/analytics.py   SQL 统计
-src/rag/           retriever.py（BM25 + 向量 + RRF）  qa.py（门控 / 结构化直取 / 抽取作答）
+src/llm/           gateway.py（出站 PII 脱敏网关）  client.py（httpx OpenAI 兼容客户端，支持 DeepSeek/Qwen/Ollama）
+src/rag/           retriever.py（BM25+向量+RRF）  types.py  gates.py（前置门控）  tools.py（Decimal 工具）
+                   llm_qa.py（受控编排）  verifier.py（原文/数字/单位硬校验）  deterministic.py（离线基线）  qa.py（兼容门面）
 src/db/            database.py（SQLite WAL，7 张表：含 applications.version 与 users.password_hash）
-src/ui/            index.html  app.js  style.css（原生 JS，内存态 JWT + 乐观锁版本传递）
-src/eval_runner.py 全量评测
-scripts/           run_demo.sh/.bat  run_eval.sh/.bat  gen_samples.py  build_mutations.py  sql_analytics.py
-tests/             pytest（191 用例：状态机 / 解析 / 规则 / 边界 / JWT+IDOR / 乐观锁并发 / 真实年报 / 问答回归）
+src/ui/            index.html  app.js  style.css（原生 JS，内存态 JWT + 乐观锁版本 + 策略切换与核验标识）
+src/eval_runner.py 全量评测（支持 `--strategy deterministic|llm_controlled` 对照）
+scripts/           run_demo.sh/.bat  run_eval.sh/.bat  smoke_deepseek.py  sql_analytics.py  gen_samples.py  build_mutations.py
+tests/             pytest（200 用例：状态机 / 解析 / 规则 / JWT+IDOR / 乐观锁并发 / 受控 LLM 脱敏与核验 / 真实年报 / 问答回归）
 docs/              DESIGN.md  FAILURE_CASES.md  SQL_ANALYTICS.md  DEPLOY.md  RESUME_POINTS.md
 ```
 

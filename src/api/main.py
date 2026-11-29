@@ -96,6 +96,7 @@ class PrecheckIn(BaseModel):
 class AskIn(BaseModel):
     question: str = Field(min_length=2, max_length=200)
     mode: Literal["hybrid", "bm25", "vector"] = "hybrid"
+    strategy: Literal["auto", "deterministic", "llm_controlled"] = "auto"
 
 
 class SampleIn(BaseModel):
@@ -173,9 +174,17 @@ def create_app(service: PrecheckService | None = None) -> FastAPI:
 
     @app.get("/api/meta")
     def meta():
+        ls = config.llm_settings()
+        llm_info = {
+            "mode": ls["mode"],
+            "model": ls["model"],
+            "configured": bool(svc._effective_llm_client() is not None),
+            "prompt_version": ls["prompt_version"],
+        }
         return {"disclaimer": DISCLAIMER, "rules": catalog(), "rules_config": load_rules_config(),
                 "checklist": load_checklist(), "status_labels": {k.value: v for k, v in LABELS.items()},
-                "transitions": [{"from": a.value, "to": b.value, "by": sorted(w)} for (a, b), w in TRANSITIONS.items()]}
+                "transitions": [{"from": a.value, "to": b.value, "by": sorted(w)} for (a, b), w in TRANSITIONS.items()],
+                "llm": llm_info}
 
     @app.post("/api/auth/login")
     def login(body: LoginIn):
@@ -305,7 +314,7 @@ def create_app(service: PrecheckService | None = None) -> FastAPI:
     # ---------------- 问答 / 审计 / 统计
     @app.post("/api/applications/{app_id}/ask")
     def ask(app_id: int, body: AskIn, authorization: str | None = Header(default=None)):
-        return M(svc.ask(app_id, body.question, need(authorization, "qa.ask", app_id), body.mode), app_id)
+        return M(svc.ask(app_id, body.question, need(authorization, "qa.ask", app_id), body.mode, body.strategy), app_id)
 
     @app.get("/api/applications/{app_id}/audit")
     def audit(app_id: int, authorization: str | None = Header(default=None)):
