@@ -79,7 +79,7 @@ docker compose up --build      # 端口 8000，SQLite 与上传文件存放在 p
 
 ---
 
-## 5 分钟演示脚本（面试时照着点，口播词见 `docs/INTERVIEW_GUIDE.md`）
+## 5 分钟演示脚本
 
 打开 http://127.0.0.1:8000/ ：
 
@@ -180,12 +180,14 @@ src/db/              database.py（SQLite WAL，7 张表：含 applications.vers
 src/ui/              index.html  app.js  style.css（原生 JS，内存态 JWT + 乐观锁 + 策略切换/核验标识 + 复核简报面板）
 scripts/             run_demo.sh/.bat  smoke_deepseek.py  eval_track_a.py  fetch_blind_v2_reports.py  eval_blind_v2.py  sql_analytics.py
 tests/               pytest（219 用例：状态机 / 解析 / 规则 / JWT+IDOR / 乐观锁并发 / 受控 LLM 与复核简报 / 盲测校验 / 真实年报回归）
-docs/                DESIGN.md  FAILURE_CASES.md  SQL_ANALYTICS.md  DEPLOY.md  RESUME_POINTS.md  INTERVIEW_GUIDE.md
+docs/                DESIGN.md  FAILURE_CASES.md  SQL_ANALYTICS.md  DEPLOY.md
 ```
 
 ---
 
-## 简历要点与面试指南
+## 评测冻结与复现
 
-- 简历可直接复用的量化表述（含严格双口径说明）：见 `docs/RESUME_POINTS.md`
-- 5 分钟演示口播稿 + 银行科技面试高频 10 问与答法：见 `docs/INTERVIEW_GUIDE.md`
+- 冻结标签：[`eval-freeze-v2`](https://github.com/windy-dng/corp_credit_precheck_v2/tree/eval-freeze-v2)（代码与提示词冻结存证，35 份文件 SHA-256 见 `artifacts/FREEZE_MANIFEST.md`）
+- Week 4 盲测报告：`artifacts/BLIND_EVAL_V2.md`
+- Track A 对照：`artifacts/TRACK_A_COMPARISON.md`
+- `.env` 与年报原文（`data/**/original/`）已忽略，不会进入仓库

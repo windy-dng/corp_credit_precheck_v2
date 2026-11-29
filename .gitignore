@@ -9,3 +9,5 @@ data/real_blind_v2/*/original/
 *.db
 *.db-wal
 *.db-shm
+docs/RESUME_POINTS.md
+docs/INTERVIEW_GUIDE.md
