@@ -177,15 +177,35 @@ class ToolExecutor:
         return out
 
     def run_accounting_rule(self, topic: str, year: int | None = None) -> dict:
-        from src.rag.deterministic import _rule_answer
+        from src.rag.deterministic import RULE_GROUPS, RULE_KEYS, _rule_answer, _strip_stmt_names
         if self.rule_check is None or not self.statements:
             return {"ok": False, "error": "本申请缺少结构化报表或规则引擎回调，无法执行勾稽核对"}
         years = {int(year)} if year is not None else set()
-        ans = _rule_answer(topic, self.rule_check, self.statements, years)
+        all_rules = self.rule_check()
+        ans = _rule_answer(topic, lambda: all_rules, self.statements, years)
         if ans is None:
             return {"ok": False, "error": f"未能按「{topic}」定位到具体会计勾稽规则，请明确涉及科目（资产/负债/权益/净利润/现金流）"}
+        # 同步透传匹配规则的结构化 calc（含 lhs / rhs / diff / checks），避免模型自行加总并让后置核验器有据可查
+        q_norm = _strip_stmt_names(topic)
+        group = next((g for g in RULE_GROUPS if re.search(g[0], q_norm)), None)
+        ids = list(group[1]) if group else []
+        named = [rid for rid, keys in RULE_KEYS if all(k in q_norm for k in keys)]
+        if named and all(r in ids for r in named):
+            ids = list(dict.fromkeys(named))
+        matched = [
+            {
+                "rule_id": r.rule_id,
+                "name": r.name,
+                "scope": r.scope,
+                "status": r.status,
+                "message": r.message,
+                "calc": r.calc,
+            }
+            for r in all_rules
+            if r.rule_id in ids and r.status in ("hit", "pass") and (not years or r.scope in {str(y) for y in years})
+        ]
         cits = [self._record_citation(c) for c in ans.citations]
-        out = {"ok": True, "route": ans.route, "answer": ans.answer, "citations": cits}
+        out = {"ok": True, "route": ans.route, "answer": ans.answer, "rules": matched, "citations": cits}
         self.tool_outputs.append({"tool": "run_accounting_rule", "result": out})
         return out
 

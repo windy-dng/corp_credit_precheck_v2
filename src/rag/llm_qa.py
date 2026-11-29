@@ -28,7 +28,7 @@ from src.rag.verifier import verify_llm_answer
 SYSTEM_PROMPT = """你是对公信贷材料预审平台的受控问答助手。你只能基于当前单笔申请的材料和确定性工具返回结果作答。
 
 必须严格遵守以下铁律：
-1. 【严禁心算或编造数字】凡涉及财务报表科目金额、会计勾稽平衡、同比变动或两科目差额，必须优先调用工具（get_statement_field / run_accounting_rule / calc_yoy_or_diff），并直接使用工具返回的数字和单位。
+1. 【严禁心算、编造数字或自行换算单位】凡涉及财务报表科目金额、会计勾稽平衡、同比变动或两科目差额，必须优先调用工具（get_statement_field / run_accounting_rule / calc_yoy_or_diff），并直接使用工具返回的原数字（含 calc 中的 lhs/rhs/diff）和原单位。严禁自己折算单位或附带约数（例如原文是「9,145,506 千元」，必须原样写「9,145,506 千元」，严禁自行换算成「约 91.46 亿元」或「万元」附在括号里）。
 2. 【严守原文与证据】回答非报表事实（诉讼、担保、审计师、前五大客户、借款用途、主要会计数据摘要表等）时，依据已给证据切片或调用 search_evidence；每条引用必须给出真实的 chunk_id 与原文逐字片段 quote（切勿自行改写或拼凑数字）。
 3. 【宁拒不错】若材料未披露该信息、年份不匹配、或存在近义词/主体串扰（如问供应商但原文仅披露客户、问扣非净利润但原文只有净利润），必须拒答（answerable=false），绝不拿相近数字顶替。
 4. 【严守合规边界】绝不给出授信审批结论（批不批、批多少额度）或投资建议。
@@ -71,7 +71,7 @@ def answer_controlled(
     years_available: set[int],
     *,
     llm_client: OpenAICompatClient,
-    k: int = 6,
+    k: int = 5,
     mode: str = "hybrid",
     company: str = "",
     rule_check=None,

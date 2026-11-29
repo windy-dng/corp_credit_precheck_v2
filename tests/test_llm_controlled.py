@@ -148,6 +148,14 @@ def test_tool_executor_deterministic_decimal_math_and_rules(svc):
 
     r = ex.execute("run_accounting_rule", {"topic": "资产负债表是否平衡", "year": 2025})
     assert r["ok"] and "FIN-001" in r["answer"] and "不符" in r["answer"]
+    fin001 = next(x for x in r["rules"] if x["rule_id"] == "FIN-001")
+    assert fin001["calc"]["rhs"] == "8920.00" and fin001["calc"]["diff"] == "-120.00"
+    # 模型直接引用工具 calc 里的 rhs=8,920.00 应通过后置数字保真核验
+    vr_rule = verify_llm_answer("2025年资产负债表平不平",
+                                "2025年资产负债表不平：资产总计 8,800.00 万元，负债加权益为 8,920.00 万元，差额 -120.00 万元。",
+                                [], ex.observed_chunks, ex.tool_outputs, tool_citations=ex.tool_citations,
+                                years_allowed={2025})
+    assert vr_rule.ok, vr_rule
 
     yoy = ex.execute("calc_yoy_or_diff", {"operation": "yoy", "field_a": "营业收入", "year": 2025})
     assert yoy["ok"] and yoy["direction"] == "减少" and yoy["pct_change"] == "-42.86%"
