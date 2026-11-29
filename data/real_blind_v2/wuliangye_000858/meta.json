@@ -1,0 +1,49 @@
+{
+  "slug": "wuliangye_000858",
+  "name": "宜宾五粮液股份有限公司",
+  "short": "五粮液",
+  "code": "000858",
+  "year": 2024,
+  "industry": "食品饮料/白酒",
+  "column": "szse",
+  "role": "blind_v2",
+  "url": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223311527.PDF",
+  "announcement_title": "2024年年度报告",
+  "sha256_original": "b737191a758994a35e9442d46847de771fe48b758feb9a7f35601def922435e7",
+  "original_pages": 147,
+  "selected_pages": {
+    "公司信息": [
+      6
+    ],
+    "主要会计数据": [
+      7
+    ],
+    "前五名客户": [
+      15
+    ],
+    "重大诉讼": [
+      44
+    ],
+    "对外担保": [],
+    "审计报告": [
+      53
+    ],
+    "合并资产负债表": [
+      56,
+      57,
+      58
+    ],
+    "合并利润表": [
+      60,
+      61,
+      62
+    ],
+    "合并现金流量表": [
+      64,
+      65
+    ]
+  },
+  "excerpt_pdf": "五粮液2024年年度报告_节选.pdf",
+  "sha256_excerpt_pdf": "638dcf6d0ed476c8aebbeb91e1bd79436ee0759ed615687d82a105eb53137435",
+  "excerpt_txt": "五粮液2024年年度报告_节选.txt"
+}

@@ -1,0 +1,53 @@
+{
+  "slug": "naura_002371",
+  "name": "北方华创科技集团股份有限公司",
+  "short": "北方华创",
+  "code": "002371",
+  "year": 2024,
+  "industry": "半导体设备",
+  "column": "szse",
+  "role": "blind_v2",
+  "url": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223309278.PDF",
+  "announcement_title": "2024年年度报告",
+  "sha256_original": "70168364fd518323effa2d11ff337a172783e3597ed6f896353ca62ea3f75cfe",
+  "original_pages": 190,
+  "selected_pages": {
+    "公司信息": [
+      9
+    ],
+    "主要会计数据": [
+      10
+    ],
+    "前五名客户": [
+      29
+    ],
+    "重大诉讼": [
+      73
+    ],
+    "对外担保": [
+      74,
+      75
+    ],
+    "审计报告": [
+      87
+    ],
+    "合并资产负债表": [
+      90,
+      91,
+      92,
+      93
+    ],
+    "合并利润表": [
+      95,
+      96,
+      97
+    ],
+    "合并现金流量表": [
+      99,
+      100
+    ]
+  },
+  "excerpt_pdf": "北方华创2024年年度报告_节选.pdf",
+  "sha256_excerpt_pdf": "4a1c6b93b5f14f00563a983e5ece72a6d87302d23f155be6ceb16e2c3ab89d48",
+  "excerpt_txt": "北方华创2024年年度报告_节选.txt"
+}

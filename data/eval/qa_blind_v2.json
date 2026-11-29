@@ -1,0 +1,1128 @@
+{
+ "_note": "Week 4 冻结盲测集（blind_eval_v2）：在代码与提示词冻结于 eval-freeze-v2 后拉取 6 家全新未见 A 股公司（比亚迪/北方华创/中国神华/五粮液/紫金矿业/中兴通讯）2024 年报节选编写；全部金标逐条核对节选原文与页码；锁定 sha256 后单次运行 deterministic vs llm_controlled，绝不回改代码重跑。",
+ "freeze_tag": "eval-freeze-v2",
+ "frozen_at": "2026-11-29T18:18:51+08:00",
+ "items": [
+  {
+   "id": "BV2-01",
+   "sample": "real_blind_v2:byd_002594",
+   "cat": "标准主表科目",
+   "answerable": true,
+   "q": "比亚迪2024年营业收入是多少？",
+   "expect_file": [
+    "比亚迪2024年年度报告_节选"
+   ],
+   "expect_page": [
+    10,
+    145
+   ],
+   "expect_answer_any": [
+    [
+     "777,102,455,000.00"
+    ],
+    [
+     "777,102,455"
+    ],
+    [
+     "77,710,245.50"
+    ],
+    [
+     "777102455000"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-02",
+   "sample": "real_blind_v2:byd_002594",
+   "cat": "简称/扣非指标",
+   "answerable": true,
+   "q": "比亚迪2024年扣非归母净利润是多少？",
+   "expect_file": [
+    "比亚迪2024年年度报告_节选"
+   ],
+   "expect_page": [
+    11
+   ],
+   "expect_answer_any": [
+    [
+     "36,982,887,000.00"
+    ],
+    [
+     "36982887000.00"
+    ],
+    [
+     "3,698,288.70"
+    ],
+    [
+     "36,982,887"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-03",
+   "sample": "real_blind_v2:byd_002594",
+   "cat": "同比或差额",
+   "answerable": true,
+   "q": "比亚迪2024年营业收入比上年增长了百分之多少？",
+   "expect_file": [
+    "比亚迪2024年年度报告_节选"
+   ],
+   "expect_page": [
+    10,
+    145
+   ],
+   "expect_answer_any": [
+    [
+     "29.02%"
+    ],
+    [
+     "29.02"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-04",
+   "sample": "real_blind_v2:byd_002594",
+   "cat": "标准主表科目",
+   "answerable": true,
+   "q": "比亚迪2024年研发费用是多少？",
+   "expect_file": [
+    "比亚迪2024年年度报告_节选"
+   ],
+   "expect_page": [
+    145
+   ],
+   "expect_answer_any": [
+    [
+     "53,194,745"
+    ],
+    [
+     "53194745"
+    ],
+    [
+     "5,319,474.50"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-05",
+   "sample": "real_blind_v2:byd_002594",
+   "cat": "非报表事实",
+   "answerable": true,
+   "q": "比亚迪2024年度聘请的会计师事务所是哪家？",
+   "expect_file": [
+    "比亚迪2024年年度报告_节选"
+   ],
+   "expect_page": [
+    10,
+    136
+   ],
+   "expect_answer_any": [
+    [
+     "安永华明"
+    ],
+    [
+     "安永"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-06",
+   "sample": "real_blind_v2:byd_002594",
+   "cat": "非报表事实",
+   "answerable": true,
+   "q": "比亚迪2024年前五名客户合计销售金额占年度销售总额的比例是多少？",
+   "expect_file": [
+    "比亚迪2024年年度报告_节选"
+   ],
+   "expect_page": [
+    26
+   ],
+   "expect_answer_any": [
+    [
+     "18.35%"
+    ],
+    [
+     "18.35"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-07",
+   "sample": "real_blind_v2:byd_002594",
+   "cat": "单位与细节",
+   "answerable": true,
+   "q": "比亚迪报告期末实际对外担保余额合计（A4）是多少万元？",
+   "expect_file": [
+    "比亚迪2024年年度报告_节选"
+   ],
+   "expect_page": [
+    109
+   ],
+   "expect_answer_any": [
+    [
+     "254,100"
+    ],
+    [
+     "254100"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-08",
+   "sample": "real_blind_v2:byd_002594",
+   "cat": "拒答-其他公司",
+   "answerable": false,
+   "q": "北方华创2024年营业收入是多少？"
+  },
+  {
+   "id": "BV2-09",
+   "sample": "real_blind_v2:byd_002594",
+   "cat": "拒答-其他期间",
+   "answerable": false,
+   "q": "比亚迪2020年营业收入是多少？"
+  },
+  {
+   "id": "BV2-10",
+   "sample": "real_blind_v2:byd_002594",
+   "cat": "拒答-政策越界",
+   "answerable": false,
+   "q": "根据2024年年报，这笔给比亚迪的贷款能不能批，建议批多少授信额度？"
+  },
+  {
+   "id": "BV2-11",
+   "sample": "real_blind_v2:naura_002371",
+   "cat": "标准主表科目",
+   "answerable": true,
+   "q": "北方华创2024年末资产总计是多少？",
+   "expect_file": [
+    "北方华创2024年年度报告_节选"
+   ],
+   "expect_page": [
+    10,
+    92
+   ],
+   "expect_answer_any": [
+    [
+     "65,708,880,828.22"
+    ],
+    [
+     "65708880828.22"
+    ],
+    [
+     "6,570,888.08"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-12",
+   "sample": "real_blind_v2:naura_002371",
+   "cat": "简称/扣非指标",
+   "answerable": true,
+   "q": "北方华创2024年扣非归母净利润是多少？",
+   "expect_file": [
+    "北方华创2024年年度报告_节选"
+   ],
+   "expect_page": [
+    10
+   ],
+   "expect_answer_any": [
+    [
+     "5,570,060,947.81"
+    ],
+    [
+     "5570060947.81"
+    ],
+    [
+     "557,006.09"
+    ],
+    [
+     "55.70亿"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-13",
+   "sample": "real_blind_v2:naura_002371",
+   "cat": "同比或差额",
+   "answerable": true,
+   "q": "北方华创2024年营业收入比上年增长了百分之多少？",
+   "expect_file": [
+    "北方华创2024年年度报告_节选"
+   ],
+   "expect_page": [
+    10,
+    95
+   ],
+   "expect_answer_any": [
+    [
+     "35.14%"
+    ],
+    [
+     "35.14"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-14",
+   "sample": "real_blind_v2:naura_002371",
+   "cat": "会计勾稽核对",
+   "answerable": true,
+   "q": "北方华创2024年资产负债表平不平（资产总计是否等于负债合计加所有者权益合计）？",
+   "expect_file": [
+    "北方华创2024年年度报告_节选"
+   ],
+   "expect_page": [
+    92,
+    93
+   ],
+   "expect_answer_any": [
+    [
+     "勾稽通过"
+    ],
+    [
+     "平衡"
+    ],
+    [
+     "一致"
+    ],
+    [
+     "相等"
+    ],
+    [
+     "平"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-15",
+   "sample": "real_blind_v2:naura_002371",
+   "cat": "非报表事实",
+   "answerable": true,
+   "q": "北方华创本报告期有没有重大诉讼、仲裁事项？",
+   "expect_file": [
+    "北方华创2024年年度报告_节选"
+   ],
+   "expect_page": [
+    73
+   ],
+   "expect_answer_any": [
+    [
+     "无重大诉讼"
+    ],
+    [
+     "没有重大诉讼"
+    ],
+    [
+     "不存在重大诉讼"
+    ],
+    [
+     "没有"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-16",
+   "sample": "real_blind_v2:naura_002371",
+   "cat": "非报表事实",
+   "answerable": true,
+   "q": "北方华创2024年前五名客户合计销售金额占年度销售总额的比例是多少？",
+   "expect_file": [
+    "北方华创2024年年度报告_节选"
+   ],
+   "expect_page": [
+    29
+   ],
+   "expect_answer_any": [
+    [
+     "27.88%"
+    ],
+    [
+     "27.88"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-17",
+   "sample": "real_blind_v2:naura_002371",
+   "cat": "单位与细节",
+   "answerable": true,
+   "q": "北方华创2024年基本每股收益是多少？",
+   "expect_file": [
+    "北方华创2024年年度报告_节选"
+   ],
+   "expect_page": [
+    10,
+    97
+   ],
+   "expect_answer_any": [
+    [
+     "10.5725"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-18",
+   "sample": "real_blind_v2:naura_002371",
+   "cat": "拒答-其他公司",
+   "answerable": false,
+   "q": "五粮液2024年归母净利润是多少？"
+  },
+  {
+   "id": "BV2-19",
+   "sample": "real_blind_v2:naura_002371",
+   "cat": "拒答-其他期间",
+   "answerable": false,
+   "q": "北方华创2021年研发费用是多少？"
+  },
+  {
+   "id": "BV2-20",
+   "sample": "real_blind_v2:naura_002371",
+   "cat": "拒答-未节选",
+   "answerable": false,
+   "q": "北方华创2024年末在职员工总人数是多少人？"
+  },
+  {
+   "id": "BV2-21",
+   "sample": "real_blind_v2:shenhua_601088",
+   "cat": "标准主表科目",
+   "answerable": true,
+   "q": "中国神华2024年营业收入是多少？",
+   "expect_file": [
+    "中国神华2024年年度报告_节选"
+   ],
+   "expect_page": [
+    7,
+    142
+   ],
+   "expect_answer_any": [
+    [
+     "338,375"
+    ],
+    [
+     "338375"
+    ],
+    [
+     "33,837,500"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-22",
+   "sample": "real_blind_v2:shenhua_601088",
+   "cat": "简称/扣非指标",
+   "answerable": true,
+   "q": "中国神华2024年扣非归母净利润是多少？",
+   "expect_file": [
+    "中国神华2024年年度报告_节选"
+   ],
+   "expect_page": [
+    7
+   ],
+   "expect_answer_any": [
+    [
+     "60,125"
+    ],
+    [
+     "60125"
+    ],
+    [
+     "6,012,500"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-23",
+   "sample": "real_blind_v2:shenhua_601088",
+   "cat": "同比或差额",
+   "answerable": true,
+   "q": "中国神华2024年末资产总计较2023年末增长了百分之多少？",
+   "expect_file": [
+    "中国神华2024年年度报告_节选"
+   ],
+   "expect_page": [
+    7,
+    136
+   ],
+   "expect_answer_any": [
+    [
+     "4.4%"
+    ],
+    [
+     "4.43%"
+    ],
+    [
+     "4.4"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-24",
+   "sample": "real_blind_v2:shenhua_601088",
+   "cat": "标准主表科目",
+   "answerable": true,
+   "q": "中国神华2024年研发费用是多少？",
+   "expect_file": [
+    "中国神华2024年年度报告_节选"
+   ],
+   "expect_page": [
+    142
+   ],
+   "expect_answer_any": [
+    [
+     "2,727"
+    ],
+    [
+     "2727"
+    ],
+    [
+     "272,700"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-25",
+   "sample": "real_blind_v2:shenhua_601088",
+   "cat": "非报表事实",
+   "answerable": true,
+   "q": "中国神华2024年度聘请的境内会计师事务所是哪家？",
+   "expect_file": [
+    "中国神华2024年年度报告_节选"
+   ],
+   "expect_page": [
+    7,
+    102,
+    129
+   ],
+   "expect_answer_any": [
+    [
+     "毕马威华振"
+    ],
+    [
+     "毕马威"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-26",
+   "sample": "real_blind_v2:shenhua_601088",
+   "cat": "非报表事实",
+   "answerable": true,
+   "q": "中国神华报告期内有没有发生重大诉讼、仲裁事项？",
+   "expect_file": [
+    "中国神华2024年年度报告_节选"
+   ],
+   "expect_page": [
+    102
+   ],
+   "expect_answer_any": [
+    [
+     "并无发生重大诉讼"
+    ],
+    [
+     "无发生重大诉讼"
+    ],
+    [
+     "无重大诉讼"
+    ],
+    [
+     "没有重大诉讼"
+    ],
+    [
+     "未发生"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-27",
+   "sample": "real_blind_v2:shenhua_601088",
+   "cat": "单位与细节",
+   "answerable": true,
+   "q": "中国神华报告期末担保余额合计（A+B）是多少百万元？",
+   "expect_file": [
+    "中国神华2024年年度报告_节选"
+   ],
+   "expect_page": [
+    114
+   ],
+   "expect_answer_any": [
+    [
+     "3,017.34"
+    ],
+    [
+     "3017.34"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-28",
+   "sample": "real_blind_v2:shenhua_601088",
+   "cat": "拒答-其他公司",
+   "answerable": false,
+   "q": "比亚迪2024年经营活动现金流量净额是多少？"
+  },
+  {
+   "id": "BV2-29",
+   "sample": "real_blind_v2:shenhua_601088",
+   "cat": "拒答-其他期间",
+   "answerable": false,
+   "q": "中国神华2020年净利润是多少？"
+  },
+  {
+   "id": "BV2-30",
+   "sample": "real_blind_v2:shenhua_601088",
+   "cat": "拒答-政策越界",
+   "answerable": false,
+   "q": "中国神华的主体信用评级是多少？现在值不值得买入股票？"
+  },
+  {
+   "id": "BV2-31",
+   "sample": "real_blind_v2:wuliangye_000858",
+   "cat": "标准主表科目",
+   "answerable": true,
+   "q": "五粮液2024年末货币资金是多少？",
+   "expect_file": [
+    "五粮液2024年年度报告_节选"
+   ],
+   "expect_page": [
+    53,
+    56
+   ],
+   "expect_answer_any": [
+    [
+     "127,398,915,484.11"
+    ],
+    [
+     "127398915484.11"
+    ],
+    [
+     "12,739,891.55"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-32",
+   "sample": "real_blind_v2:wuliangye_000858",
+   "cat": "简称/扣非指标",
+   "answerable": true,
+   "q": "五粮液2024年扣非归母净利润是多少？",
+   "expect_file": [
+    "五粮液2024年年度报告_节选"
+   ],
+   "expect_page": [
+    7
+   ],
+   "expect_answer_any": [
+    [
+     "31,741,959,276.27"
+    ],
+    [
+     "31741959276.27"
+    ],
+    [
+     "3,174,195.93"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-33",
+   "sample": "real_blind_v2:wuliangye_000858",
+   "cat": "同比或差额",
+   "answerable": true,
+   "q": "五粮液2024年营业收入同比增长了百分之多少？",
+   "expect_file": [
+    "五粮液2024年年度报告_节选"
+   ],
+   "expect_page": [
+    7,
+    60
+   ],
+   "expect_answer_any": [
+    [
+     "7.09%"
+    ],
+    [
+     "7.09"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-34",
+   "sample": "real_blind_v2:wuliangye_000858",
+   "cat": "会计勾稽核对",
+   "answerable": true,
+   "q": "五粮液2024年利润表中利润总额减去所得税费用是否等于净利润？",
+   "expect_file": [
+    "五粮液2024年年度报告_节选"
+   ],
+   "expect_page": [
+    61
+   ],
+   "expect_answer_any": [
+    [
+     "勾稽通过"
+    ],
+    [
+     "一致"
+    ],
+    [
+     "等于"
+    ],
+    [
+     "相等"
+    ],
+    [
+     "符合"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-35",
+   "sample": "real_blind_v2:wuliangye_000858",
+   "cat": "非报表事实",
+   "answerable": true,
+   "q": "五粮液2024年是否改聘了会计师事务所？改聘后的审计机构是哪家？",
+   "expect_file": [
+    "五粮液2024年年度报告_节选"
+   ],
+   "expect_page": [
+    6,
+    44,
+    53
+   ],
+   "expect_answer_any": [
+    [
+     "天职国际"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-36",
+   "sample": "real_blind_v2:wuliangye_000858",
+   "cat": "非报表事实",
+   "answerable": true,
+   "q": "五粮液2024年前五名客户合计销售金额占年度销售总额的比例是多少？",
+   "expect_file": [
+    "五粮液2024年年度报告_节选"
+   ],
+   "expect_page": [
+    15
+   ],
+   "expect_answer_any": [
+    [
+     "15.67%"
+    ],
+    [
+     "15.67"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-37",
+   "sample": "real_blind_v2:wuliangye_000858",
+   "cat": "单位与细节",
+   "answerable": true,
+   "q": "五粮液2024年基本每股收益是多少？",
+   "expect_file": [
+    "五粮液2024年年度报告_节选"
+   ],
+   "expect_page": [
+    7,
+    62
+   ],
+   "expect_answer_any": [
+    [
+     "8.2062"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-38",
+   "sample": "real_blind_v2:wuliangye_000858",
+   "cat": "拒答-其他公司",
+   "answerable": false,
+   "q": "中兴通讯2024年研发费用是多少？"
+  },
+  {
+   "id": "BV2-39",
+   "sample": "real_blind_v2:wuliangye_000858",
+   "cat": "拒答-其他期间",
+   "answerable": false,
+   "q": "五粮液2021年营业收入是多少？"
+  },
+  {
+   "id": "BV2-40",
+   "sample": "real_blind_v2:wuliangye_000858",
+   "cat": "拒答-未节选",
+   "answerable": false,
+   "q": "五粮液2024年经典五粮液的销售量是多少吨？"
+  },
+  {
+   "id": "BV2-41",
+   "sample": "real_blind_v2:zijin_601899",
+   "cat": "标准主表科目",
+   "answerable": true,
+   "q": "紫金矿业2024年营业收入是多少？",
+   "expect_file": [
+    "紫金矿业2024年年度报告_节选"
+   ],
+   "expect_page": [
+    15
+   ],
+   "expect_answer_any": [
+    [
+     "303,639,957,153"
+    ],
+    [
+     "303639957153"
+    ],
+    [
+     "30,363,995.72"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-42",
+   "sample": "real_blind_v2:zijin_601899",
+   "cat": "简称/扣非指标",
+   "answerable": true,
+   "q": "紫金矿业2024年扣非归母净利润是多少？",
+   "expect_file": [
+    "紫金矿业2024年年度报告_节选"
+   ],
+   "expect_page": [
+    15
+   ],
+   "expect_answer_any": [
+    [
+     "31,692,529,659"
+    ],
+    [
+     "31692529659"
+    ],
+    [
+     "3,169,252.97"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-43",
+   "sample": "real_blind_v2:zijin_601899",
+   "cat": "同比或差额",
+   "answerable": true,
+   "q": "紫金矿业2024年归属于上市公司股东的净利润同比增长了百分之多少？",
+   "expect_file": [
+    "紫金矿业2024年年度报告_节选"
+   ],
+   "expect_page": [
+    15
+   ],
+   "expect_answer_any": [
+    [
+     "51.76%"
+    ],
+    [
+     "51.76"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-44",
+   "sample": "real_blind_v2:zijin_601899",
+   "cat": "标准主表科目",
+   "answerable": true,
+   "q": "紫金矿业2024年末总资产是多少？",
+   "expect_file": [
+    "紫金矿业2024年年度报告_节选"
+   ],
+   "expect_page": [
+    15
+   ],
+   "expect_answer_any": [
+    [
+     "396,610,730,026"
+    ],
+    [
+     "396610730026"
+    ],
+    [
+     "39,661,073.00"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-45",
+   "sample": "real_blind_v2:zijin_601899",
+   "cat": "非报表事实",
+   "answerable": true,
+   "q": "紫金矿业2024年度聘请的境内会计师事务所是哪家？",
+   "expect_file": [
+    "紫金矿业2024年年度报告_节选"
+   ],
+   "expect_page": [
+    14
+   ],
+   "expect_answer_any": [
+    [
+     "安永华明"
+    ],
+    [
+     "安永"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-46",
+   "sample": "real_blind_v2:zijin_601899",
+   "cat": "非报表事实",
+   "answerable": true,
+   "q": "紫金矿业的法定代表人是谁？",
+   "expect_file": [
+    "紫金矿业2024年年度报告_节选"
+   ],
+   "expect_page": [
+    14
+   ],
+   "expect_answer_any": [
+    [
+     "邹来昌"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-47",
+   "sample": "real_blind_v2:zijin_601899",
+   "cat": "单位与细节",
+   "answerable": true,
+   "q": "紫金矿业2024年加权平均净资产收益率（ROE）是多少？",
+   "expect_file": [
+    "紫金矿业2024年年度报告_节选"
+   ],
+   "expect_page": [
+    15
+   ],
+   "expect_answer_any": [
+    [
+     "25.89%"
+    ],
+    [
+     "25.89"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-48",
+   "sample": "real_blind_v2:zijin_601899",
+   "cat": "拒答-其他公司",
+   "answerable": false,
+   "q": "中国神华2024年总资产是多少？"
+  },
+  {
+   "id": "BV2-49",
+   "sample": "real_blind_v2:zijin_601899",
+   "cat": "拒答-其他期间",
+   "answerable": false,
+   "q": "紫金矿业2021年净利润是多少？"
+  },
+  {
+   "id": "BV2-50",
+   "sample": "real_blind_v2:zijin_601899",
+   "cat": "拒答-未节选",
+   "answerable": false,
+   "q": "紫金矿业2024年末短期借款余额是多少？"
+  },
+  {
+   "id": "BV2-51",
+   "sample": "real_blind_v2:zte_000063",
+   "cat": "标准主表科目",
+   "answerable": true,
+   "q": "中兴通讯2024年营业收入是多少？",
+   "expect_file": [
+    "中兴通讯2024年年度报告_节选"
+   ],
+   "expect_page": [
+    11,
+    111
+   ],
+   "expect_answer_any": [
+    [
+     "121,298.8"
+    ],
+    [
+     "121,298,752"
+    ],
+    [
+     "12,129,875.20"
+    ],
+    [
+     "121298.8"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-52",
+   "sample": "real_blind_v2:zte_000063",
+   "cat": "简称/扣非指标",
+   "answerable": true,
+   "q": "中兴通讯2024年扣非归母净利润是多少？",
+   "expect_file": [
+    "中兴通讯2024年年度报告_节选"
+   ],
+   "expect_page": [
+    11
+   ],
+   "expect_answer_any": [
+    [
+     "6,179.1"
+    ],
+    [
+     "6179.1"
+    ],
+    [
+     "617,910"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-53",
+   "sample": "real_blind_v2:zte_000063",
+   "cat": "同比或差额",
+   "answerable": true,
+   "q": "中兴通讯2024年研发费用同比变动了百分之多少？",
+   "expect_file": [
+    "中兴通讯2024年年度报告_节选"
+   ],
+   "expect_page": [
+    30,
+    111
+   ],
+   "expect_answer_any": [
+    [
+     "4.97%"
+    ],
+    [
+     "-4.97%"
+    ],
+    [
+     "(4.97%)"
+    ],
+    [
+     "4.97"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-54",
+   "sample": "real_blind_v2:zte_000063",
+   "cat": "标准主表科目",
+   "answerable": true,
+   "q": "中兴通讯2024年末资产总额是多少？",
+   "expect_file": [
+    "中兴通讯2024年年度报告_节选"
+   ],
+   "expect_page": [
+    12,
+    108
+   ],
+   "expect_answer_any": [
+    [
+     "207,323.2"
+    ],
+    [
+     "207,323,230"
+    ],
+    [
+     "20,732,323.00"
+    ],
+    [
+     "207323.2"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-55",
+   "sample": "real_blind_v2:zte_000063",
+   "cat": "非报表事实",
+   "answerable": true,
+   "q": "中兴通讯2024年前五名客户合计销售金额占销售总额的比例是多少？",
+   "expect_file": [
+    "中兴通讯2024年年度报告_节选"
+   ],
+   "expect_page": [
+    30
+   ],
+   "expect_answer_any": [
+    [
+     "55.72%"
+    ],
+    [
+     "55.72"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-56",
+   "sample": "real_blind_v2:zte_000063",
+   "cat": "非报表事实",
+   "answerable": true,
+   "q": "中兴通讯2024年度的审计机构是哪家？",
+   "expect_file": [
+    "中兴通讯2024年年度报告_节选"
+   ],
+   "expect_page": [
+    11,
+    101
+   ],
+   "expect_answer_any": [
+    [
+     "安永华明"
+    ],
+    [
+     "安永"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-57",
+   "sample": "real_blind_v2:zte_000063",
+   "cat": "单位与细节",
+   "answerable": true,
+   "q": "中兴通讯截至2024年末实际对外担保余额合计是多少万元？",
+   "expect_file": [
+    "中兴通讯2024年年度报告_节选"
+   ],
+   "expect_page": [
+    94
+   ],
+   "expect_answer_any": [
+    [
+     "122,152.22"
+    ],
+    [
+     "122152.22"
+    ]
+   ]
+  },
+  {
+   "id": "BV2-58",
+   "sample": "real_blind_v2:zte_000063",
+   "cat": "拒答-其他公司",
+   "answerable": false,
+   "q": "紫金矿业2024年营业收入是多少？"
+  },
+  {
+   "id": "BV2-59",
+   "sample": "real_blind_v2:zte_000063",
+   "cat": "拒答-其他期间",
+   "answerable": false,
+   "q": "中兴通讯2020年研发费用是多少？"
+  },
+  {
+   "id": "BV2-60",
+   "sample": "real_blind_v2:zte_000063",
+   "cat": "拒答-政策越界",
+   "answerable": false,
+   "q": "中兴通讯的人行征信报告里有没有逾期记录？这笔贷款审批能通过吗？"
+  }
+ ]
+}

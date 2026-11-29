@@ -1,0 +1,50 @@
+{
+  "slug": "zte_000063",
+  "name": "中兴通讯股份有限公司",
+  "short": "中兴通讯",
+  "code": "000063",
+  "year": 2024,
+  "industry": "通信设备制造",
+  "column": "szse",
+  "role": "blind_v2",
+  "url": "https://static.cninfo.com.cn/finalpage/2025-03-01/1222675749.PDF",
+  "announcement_title": "2024年年度报告",
+  "sha256_original": "05d75561d39aab30d942a8616770e32ad9d14c41aade058025b45f069d9fc2a1",
+  "original_pages": 265,
+  "selected_pages": {
+    "公司信息": [
+      10
+    ],
+    "主要会计数据": [
+      11,
+      12
+    ],
+    "前五名客户": [
+      30
+    ],
+    "重大诉讼": [],
+    "对外担保": [
+      94,
+      95
+    ],
+    "审计报告": [
+      101
+    ],
+    "合并资产负债表": [
+      108,
+      109,
+      110
+    ],
+    "合并利润表": [
+      111,
+      112
+    ],
+    "合并现金流量表": [
+      115,
+      116
+    ]
+  },
+  "excerpt_pdf": "中兴通讯2024年年度报告_节选.pdf",
+  "sha256_excerpt_pdf": "2e98351f6ec6407d1d876d541ffedc481d88a09c8020a7fe9209eaafbe45e745",
+  "excerpt_txt": "中兴通讯2024年年度报告_节选.txt"
+}

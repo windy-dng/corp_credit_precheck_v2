@@ -1,0 +1,52 @@
+{
+  "slug": "byd_002594",
+  "name": "比亚迪股份有限公司",
+  "short": "比亚迪",
+  "code": "002594",
+  "year": 2024,
+  "industry": "汽车制造",
+  "column": "szse",
+  "role": "blind_v2",
+  "url": "https://static.cninfo.com.cn/finalpage/2025-03-25/1222881496.PDF",
+  "announcement_title": "2024年年度报告",
+  "sha256_original": "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3",
+  "original_pages": 290,
+  "selected_pages": {
+    "公司信息": [
+      9
+    ],
+    "主要会计数据": [
+      10,
+      11
+    ],
+    "前五名客户": [
+      26
+    ],
+    "重大诉讼": [
+      104
+    ],
+    "对外担保": [
+      109,
+      110
+    ],
+    "审计报告": [
+      136
+    ],
+    "合并资产负债表": [
+      142,
+      143,
+      144
+    ],
+    "合并利润表": [
+      145,
+      146
+    ],
+    "合并现金流量表": [
+      149,
+      150
+    ]
+  },
+  "excerpt_pdf": "比亚迪2024年年度报告_节选.pdf",
+  "sha256_excerpt_pdf": "1cce60ffd2de559c9f7460b98adfa47549a95265dcfe48f1ab07dd1c1ffe2a25",
+  "excerpt_txt": "比亚迪2024年年度报告_节选.txt"
+}

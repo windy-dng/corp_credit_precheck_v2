@@ -1,0 +1,53 @@
+{
+  "slug": "shenhua_601088",
+  "name": "中国神华能源股份有限公司",
+  "short": "中国神华",
+  "code": "601088",
+  "year": 2024,
+  "industry": "煤炭与综合能源",
+  "column": "sse",
+  "role": "blind_v2",
+  "url": "https://static.cninfo.com.cn/finalpage/2025-03-22/1222870380.PDF",
+  "announcement_title": "中国神华2024年度报告",
+  "sha256_original": "4b3a8db26ae2fb07083966fadea0f92535cfbe6d0791c3318c6511113b138e8f",
+  "original_pages": 291,
+  "selected_pages": {
+    "公司信息": [
+      6
+    ],
+    "主要会计数据": [
+      7,
+      8
+    ],
+    "前五名客户": [],
+    "重大诉讼": [
+      102
+    ],
+    "对外担保": [
+      114,
+      115
+    ],
+    "审计报告": [
+      129
+    ],
+    "合并资产负债表": [
+      136,
+      137,
+      138
+    ],
+    "合并利润表": [
+      142,
+      143,
+      144
+    ],
+    "合并现金流量表": [
+      147,
+      148,
+      149,
+      150
+    ]
+  },
+  "excerpt_pdf": "中国神华2024年年度报告_节选.pdf",
+  "sha256_excerpt_pdf": "57bd7cf73daad92f2ccd64331c94d7a41374c6c1e5d2373d0447efb7d7a242a8",
+  "excerpt_txt": "中国神华2024年年度报告_节选.txt"
+}
