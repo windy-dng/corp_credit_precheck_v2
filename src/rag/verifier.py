@@ -169,13 +169,21 @@ def verify_llm_answer(
                                   f"答案中出现无法在原文或确定性工具中找到依据的数字：{mismatched[:3]}", checks)
     checks["numbers_grounded"] = True
 
-    # 4. 单位一致校验（未经过万元换算工具时，原文显式声明千元却写成万元 → 拦下）
-    used_wan_tool = any(t.get("tool") in ("get_statement_field", "run_accounting_rule", "calc_yoy_or_diff")
-                        for t in tool_outputs)
-    if not used_wan_tool and valid_chunk_objs:
+    # 4. 单位一致校验（未经过万元换算工具时，原文或 keydata 的千元金额误标为万元 → 拦下）
+    used_wan_tool = any(
+        t.get("tool") in ("get_statement_field", "run_accounting_rule", "calc_yoy_or_diff")
+        and (t.get("result") or {}).get("source") != "keydata"
+        for t in tool_outputs
+    )
+    if not used_wan_tool and "万元" in ans and "千元" not in ans and "折合" not in ans:
         chunk_blob = "\n".join(ch.text for ch in valid_chunk_objs)
-        units = set(_UNIT_DECL_RX.findall(chunk_blob))
-        if "千元" in units and "万元" not in chunk_blob and "万元" in ans and "千元" not in ans and "折合" not in ans:
+        chunk_uses_thousand = "千元" in _UNIT_DECL_RX.findall(chunk_blob) and "万元" not in chunk_blob
+        keydata_results = (
+            json.dumps(t["result"], ensure_ascii=False)
+            for t in tool_outputs
+            if (t.get("result") or {}).get("source") == "keydata"
+        )
+        if chunk_uses_thousand or any("千元" in result and "万元" not in result for result in keydata_results):
             checks["unit_consistent"] = False
             return VerificationResult(False, "llm_unit_mismatch",
                                       "原文声明单位为千元，模型未经换算误标为万元，已拦截", checks)

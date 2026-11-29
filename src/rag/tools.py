@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from decimal import Decimal, ROUND_HALF_UP
 
 from src.rag.retriever import Chunk, HybridIndex, tokenize
@@ -201,9 +202,14 @@ class ToolExecutor:
         if ans.refused:
             return {"ok": False, "error": ans.reason}
 
-        cits = [self._record_citation(c) for c in ans.citations]
-        cited_ids = {c.chunk_id for c in ans.citations}
-        self.observed_chunks.update({c.chunk_id: c for c in self.index.chunks if c.chunk_id in cited_ids})
+        cits = []
+        for c in ans.citations:
+            tool_cit = replace(
+                c,
+                chunk_id=f"m{c.material_id}-p{c.page}-keydata-{field_name}",
+                snippet=(ans.answer or c.snippet)[:160],
+            )
+            cits.append(self._record_citation(tool_cit))
         out = {
             "ok": True,
             "source": "keydata",

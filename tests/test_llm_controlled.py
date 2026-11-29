@@ -175,8 +175,11 @@ def test_statement_field_keydata_fallback_verifies_original_unit(keydata_index):
     assert result["year"] == 2024 and result["field"] == "扣非归母净利润"
     assert "9,145,506 千元" in result["formatted"]
     citation, = result["citations"]
-    assert executor.observed_chunks[citation["chunk_id"]] == keydata_index.chunks[0]
-    assert executor.tool_citations[0].chunk_id == citation["chunk_id"]
+    assert citation["chunk_id"] == "m1-p2-keydata-扣非归母净利润"
+    assert citation["snippet"] == result["formatted"][:160]
+    assert not executor.observed_chunks
+    tool_citation, = executor.tool_citations
+    assert tool_citation.chunk_id == citation["chunk_id"]
     assert executor.tool_outputs == [{"tool": "get_statement_field", "result": result}]
 
     verified = verify_llm_answer(
@@ -186,6 +189,48 @@ def test_statement_field_keydata_fallback_verifies_original_unit(keydata_index):
         tool_citations=executor.tool_citations, years_allowed={2024},
     )
     assert verified.ok, verified
+
+
+@pytest.mark.parametrize(
+    ("source_unit", "answer_amount", "expected_code"),
+    [
+        pytest.param("千元", "9,145,506 千元", "ok", id="original-thousand-yuan"),
+        pytest.param("元", "9,145,506 元", "ok", id="original-yuan"),
+        pytest.param("千元", "9,145,507 千元", "llm_number_mismatch", id="fabricated-number"),
+        pytest.param("千元", "9,145,506 万元", "llm_unit_mismatch", id="wrong-unit"),
+    ],
+)
+def test_statement_field_keydata_fallback_cites_split_page(source_unit, answer_amount, expected_code):
+    page_texts = (
+        "江苏恒瑞医药股份有限公司 2024 年年度报告\n7 / 249",
+        f"主要会计数据\n单位：人民币{source_unit}\n2024年 2023年 本年比上年增减\n"
+        "营业收入 27,984,599 22,819,580 22.63%",
+        "主要会计数据\n归属于上市公司股东的扣除非经常性损益的净利润",
+        "主要会计数据\n9,145,506 7,133,730 28.20%",
+    )
+    index = HybridIndex([
+        Chunk(f"m1-p7-c{i}", 1, "2024年年度报告.pdf", "financial_statement", 7, text, year=2024)
+        for i, text in enumerate(page_texts)
+    ])
+    executor = ToolExecutor(index, statements={})
+    result = executor.get_statement_field("扣非归母净利润", 2024)
+
+    assert result["ok"] and result["source"] == "keydata"
+    citation, = result["citations"]
+    assert citation["chunk_id"] == "m1-p7-keydata-扣非归母净利润"
+    assert f"净利润：9,145,506 {source_unit}" in citation["snippet"]
+    assert not executor.observed_chunks
+    tool_citation, = executor.tool_citations
+    assert tool_citation.chunk_id == citation["chunk_id"]
+
+    verified = verify_llm_answer(
+        "2024年扣非归母净利润是多少？", f"2024 年扣非归母净利润为 {answer_amount}。",
+        [{"chunk_id": citation["chunk_id"], "quote": citation["snippet"]}],
+        executor.observed_chunks, executor.tool_outputs,
+        tool_citations=executor.tool_citations, years_allowed={2024},
+    )
+    assert verified.code == expected_code, verified
+    assert verified.ok == (expected_code == "ok")
 
 
 def test_statement_field_keydata_takes_precedence_over_statement_net_profit(keydata_index):
