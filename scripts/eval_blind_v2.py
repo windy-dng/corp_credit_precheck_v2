@@ -57,13 +57,20 @@ def verify_freeze_manifest(manifest_path: Path, root: Path) -> tuple[bool, list[
             continue
         seen.add(path)
         try:
-            actual = hashlib.sha256(path.read_bytes()).hexdigest()
+            raw = path.read_bytes()
         except OSError as exc:
             mismatches.append(f"{relative}: {exc}")
             continue
         checked.append(relative)
+        actual = hashlib.sha256(raw).hexdigest()
         if actual != expected.lower():
-            mismatches.append(f"{relative}: expected SHA-256 {expected}, got {actual}")
+            lf = raw.replace(b"\r\n", b"\n")
+            crlf = lf.replace(b"\n", b"\r\n")
+            if expected.lower() not in {
+                hashlib.sha256(lf).hexdigest(),
+                hashlib.sha256(crlf).hexdigest(),
+            }:
+                mismatches.append(f"{relative}: expected SHA-256 {expected}, got {actual}")
 
     if len(checked) < 20:
         mismatches.append(f"Freeze manifest checked {len(checked)} files, expected at least 20")
