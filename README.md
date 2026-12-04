@@ -29,21 +29,23 @@
 
 ```mermaid
 flowchart TB
-  UI["原生前端 UI (无 CDN)<br/>JWT 登录 / 乐观锁 / 复核简报"] -->|"Authorization: Bearer JWT"| API["FastAPI 路由层<br/>响应脱敏 / 401·403·409 映射"]
-  API --> SVC["PrecheckService 业务中枢<br/>纵向 RBAC + 横向 IDOR + CAS 乐观锁"]
-
-  SVC --> G1
-  SVC --> SM["6 状态审批流状态机<br/>+ 24 条 Decimal 规则引擎"]
-  SVC --> DB[("SQLite WAL<br/>同事务审计 + 独立冲突留痕")]
-
-  subgraph AI["四层受控 AI 问答管线"]
-    G1["Layer 1 前置门控<br/>政策 / 他司 / 年份零外发拒答"] --> G2["Layer 2 Decimal 确定性工具<br/>取数 / 勾稽 / 同比差额 / 检索"]
-    G2 --> G3["Layer 3 出站 PII 脱敏网关<br/>受控 LLM (DeepSeek / Qwen / Ollama)"]
-    G3 --> G4["Layer 4 五道后置硬核验<br/>锚点 / 子串 / 数字 / 单位 / 合规 Fail-Closed"]
+  subgraph L1["1. 接入与权限安全层"]
+    direction LR
+    UI["原生前端 UI (无 CDN)<br/>JWT / 乐观锁 / 复核简报"] -->|"Bearer JWT"| API["FastAPI 路由层<br/>响应脱敏 / 401·403·409"] --> SVC["PrecheckService 业务中枢<br/>RBAC + IDOR + CAS 乐观锁"]
   end
 
-  SM --> RB["可溯源人工复核简报草稿<br/>rule_id / doc_code 强锚点校验"]
-  G3 -.->|"可选 LLM 润色 + 硬校验"| RB
+  subgraph L2["2. 确定性预审核心与审计存储"]
+    direction LR
+    DB[("SQLite WAL<br/>同事务审计 + 冲突留痕")] <--> SM["6 状态审批流状态机<br/>+ 24 条 Decimal 规则"] --> RB["可溯源人工复核简报<br/>rule_id / doc_code 强锚点"]
+  end
+
+  subgraph L3["3. 四层受控 AI 问答与核验管线"]
+    direction LR
+    G1["L1 前置门控<br/>政策/他司 零外发拒答"] --> G2["L2 Decimal 工具<br/>取数 / 勾稽 / 检索"] --> G3["L3 出站 PII 脱敏<br/>DeepSeek / Qwen / Ollama"] --> G4["L4 五道硬核验<br/>锚点/数字/合规 Fail-Closed"]
+  end
+
+  L1 --> L2
+  L2 <-->|"受控问答 / 工具取数 / 可选简报润色"| L3
 ```
 
 ---
