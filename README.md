@@ -31,21 +31,21 @@
 flowchart TB
   subgraph L1["1. 接入与权限安全层"]
     direction LR
-    UI["原生前端 UI (无 CDN)<br/>JWT / 乐观锁 / 复核简报"] -->|"Bearer JWT"| API["FastAPI 路由层<br/>响应脱敏 / 401·403·409"] --> SVC["PrecheckService 业务中枢<br/>RBAC + IDOR + CAS 乐观锁"]
+    UI["原生前端 UI<br/>无 CDN · JWT<br/>乐观锁 · 简报"] -->|"Bearer JWT"| API["FastAPI 路由层<br/>响应脱敏<br/>401·403·409"] --> SVC["PrecheckService<br/>RBAC + IDOR<br/>CAS 乐观锁"]
   end
 
   subgraph L2["2. 确定性预审核心与审计存储"]
     direction LR
-    DB[("SQLite WAL<br/>同事务审计 + 冲突留痕")] <--> SM["6 状态审批流状态机<br/>+ 24 条 Decimal 规则"] --> RB["可溯源人工复核简报<br/>rule_id / doc_code 强锚点"]
+    DB[("SQLite WAL<br/>同事务审计<br/>独立冲突留痕")] <--> SM["6 状态审批流<br/>24 条 Decimal<br/>确定性规则引擎"] --> RB["可溯源复核简报<br/>rule_id 锚点<br/>doc_code 校验"]
   end
 
   subgraph L3["3. 四层受控 AI 问答与核验管线"]
     direction LR
-    G1["L1 前置门控<br/>政策/他司 零外发拒答"] --> G2["L2 Decimal 工具<br/>取数 / 勾稽 / 检索"] --> G3["L3 出站 PII 脱敏<br/>DeepSeek / Qwen / Ollama"] --> G4["L4 五道硬核验<br/>锚点/数字/合规 Fail-Closed"]
+    G1["L1 前置门控<br/>政策/他司/年份<br/>零外发拒答"] --> G2["L2 Decimal 工具<br/>取数 / 勾稽<br/>同比 / 检索"] --> G3["L3 出站脱敏<br/>DeepSeek/Qwen<br/>本机 Ollama"] --> G4["L4 五道硬核验<br/>锚点/数字/合规<br/>Fail-Closed"]
   end
 
   L1 --> L2
-  L2 <-->|"受控问答 / 工具取数 / 可选简报润色"| L3
+  L2 <-->|"受控问答 · 工具取数<br/>可选简报润色"| L3
 ```
 
 ---
