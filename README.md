@@ -1,6 +1,14 @@
 # 对公信贷材料智能预审平台（模拟）
 
-> ⚠️ **边界声明**：本项目是**教学 / 作品集用的模拟平台**。贷款申请材料均为作者编写的脱敏样例，每页均带「样例材料 sample」水印；系统**未接入**任何银行核心系统、人行征信系统或工商接口，预审结论与人工复核简报草稿**均不构成授信审批意见**。`data/real/`（20 家）与 `data/real_blind_v2/`（6 家全新未见盲测）中的 A 股 2024 年报节选均来自巨潮资讯网**公开披露年报，不是贷款申请材料**（原始 URL 与 SHA-256 见对应 `SOURCES.md`）。
+[![CI](https://github.com/windy-dng/corp_credit_precheck_v2/actions/workflows/ci.yml/badge.svg)](https://github.com/windy-dng/corp_credit_precheck_v2/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.13-3776AB?logo=python&logoColor=white)
+![Tests](https://img.shields.io/badge/pytest-219%20passed-2ea44f)
+[![Eval Freeze](https://img.shields.io/badge/tag-eval--freeze--v2-0969da)](https://github.com/windy-dng/corp_credit_precheck_v2/tree/eval-freeze-v2)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**快速导航**：[1 分钟项目总览](PROJECT_SUMMARY.md) · [系统设计](docs/DESIGN.md) · [60 题冻结盲测报告](artifacts/BLIND_EVAL_V2.md) · [轨道 A 消融实验](artifacts/TRACK_A_COMPARISON.md) · [35 文件冻结存证](artifacts/FREEZE_MANIFEST.md) · [失败案例复盘](docs/FAILURE_CASES.md)
+
+> ⚠️ **边界声明**：本项目是**教学 / 作品集用的模拟平台**。贷款申请材料均为作者编写的脱敏样例，每页均带「样例材料 sample」水印；系统**未接入**任何银行核心系统、人行征信系统或工商接口，预审结论与人工复核简报草稿**均不构成授信审批意见**。`data/real/`（20 家）与 `data/real_blind_v2/`（6 家全新未见盲测）中的 A 股 2024 年报节选均来自巨潮资讯网**公开披露年报，不是贷款申请材料**（原始 URL 与 SHA-256 见 [data/real/SOURCES.md](data/real/SOURCES.md) 与 [data/real_blind_v2/SOURCES.md](data/real_blind_v2/SOURCES.md)）。
 
 客户经理提交一笔对公贷款材料后，系统完成以下全链路能力：
 
@@ -13,24 +21,29 @@
    - 预审完成后可一键生成**可溯源人工复核简报草稿**（`POST /api/applications/{id}/review-brief`），聚合阻断项、待补件清单与风险预警，强制逐条绑定本次预审真实存在的 `rule_id`/`doc_code` 锚点与页级原文证据；编造锚点、篡改数字或输出越界授信建议自动剪除/降级，并附固定合规免责声明。
 6. **纵/横向双重权限隔离（JWT + IDOR）**：PBKDF2-HMAC-SHA256 口令哈希入库，`POST /api/auth/login` 签发短期 HS256 JWT（彻底废止静态 `X-Token` / `X-Actor`）；纵向隔离角色（客户经理 vs 审批岗，`403 role_forbidden`），横向隔离申请单归属（客户经理跨单访问他人申请返回 `403 owner_mismatch`）。
 7. **全链路同事务审计与 AI 双口径治理**：业务写与审计落库共用事务；越权/冲突/非法迁移独立事务必留痕；`llm_call` 审计同时记录 `requested_model`（配置请求别名）与上游实际响应 `served_model`、脱敏计数、Token 与核验结果。
-8. **四处统一脱敏 + SQL 统计**：信用代码、身份证号、手机号、客户名在 API 响应、审计落库、日志及 **LLM 出站网关**全链路脱敏（API 明文查看需 `reveal=1` 并审计）；`GET /api/analytics` 提供 8 条审批岗统计 SQL（窗口函数、`json_extract`，见 `docs/SQL_ANALYTICS.md`）。
+8. **四处统一脱敏 + SQL 统计**：信用代码、身份证号、手机号、客户名在 API 响应、审计落库、日志及 **LLM 出站网关**全链路脱敏（API 明文查看需 `reveal=1` 并审计）；`GET /api/analytics` 提供 8 条审批岗统计 SQL（窗口函数、`json_extract`，见 [docs/SQL_ANALYTICS.md](docs/SQL_ANALYTICS.md)）。
 
 一句话：**可检索、可拒答、可勾稽、可审计、可防越权**的对公预审工程流水线。
 
 ## 系统架构
 
 ```mermaid
-flowchart LR
-  UI["原生前端 UI (无 CDN)<br/>JWT 登录 / 乐观锁 / 复核简报"] -->|Authorization: Bearer JWT| API["FastAPI 路由层<br/>响应脱敏 / 异常映射 401·403·409"]
+flowchart TB
+  UI["原生前端 UI (无 CDN)<br/>JWT 登录 / 乐观锁 / 复核简报"] -->|"Authorization: Bearer JWT"| API["FastAPI 路由层<br/>响应脱敏 / 401·403·409 映射"]
   API --> SVC["PrecheckService 业务中枢<br/>纵向 RBAC + 横向 IDOR + CAS 乐观锁"]
+
+  SVC --> G1
   SVC --> SM["6 状态审批流状态机<br/>+ 24 条 Decimal 规则引擎"]
   SVC --> DB[("SQLite WAL<br/>同事务审计 + 独立冲突留痕")]
-  SVC --> G1["Layer 1 前置门控<br/>政策/他司/年份 零外发拒答"]
-  G1 --> G2["Layer 2 Decimal 确定性工具<br/>取数 / 勾稽 / 同比差额 / 检索"]
-  G2 --> G3["Layer 3 出站 PII 脱敏网关<br/>受控 LLM (DeepSeek/Qwen/Ollama)"]
-  G3 --> G4["Layer 4 五道后置硬核验<br/>锚点/子串/数字/单位/合规 Fail-Closed"]
-  SM --> RB["可溯源人工复核简报草稿<br/>rule_id/doc_code 强锚点校验"]
-  G3 -.-> RB
+
+  subgraph AI["四层受控 AI 问答管线"]
+    G1["Layer 1 前置门控<br/>政策 / 他司 / 年份零外发拒答"] --> G2["Layer 2 Decimal 确定性工具<br/>取数 / 勾稽 / 同比差额 / 检索"]
+    G2 --> G3["Layer 3 出站 PII 脱敏网关<br/>受控 LLM (DeepSeek / Qwen / Ollama)"]
+    G3 --> G4["Layer 4 五道后置硬核验<br/>锚点 / 子串 / 数字 / 单位 / 合规 Fail-Closed"]
+  end
+
+  SM --> RB["可溯源人工复核简报草稿<br/>rule_id / doc_code 强锚点校验"]
+  G3 -.->|"可选 LLM 润色 + 硬校验"| RB
 ```
 
 ---
@@ -65,7 +78,7 @@ uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 python -m src.eval_runner                             # 全量评测 → artifacts/eval_report.md
 ```
 
-> 启用 **DeepSeek（`deepseek-chat`）** 或其他 OpenAI 兼容接口（通义千问百炼 / 本机 Ollama）：在 `.env` 中设置 `LLM_MODE=openai_compat` 与 `LLM_API_KEY=<你的密钥>`，然后运行 `RAG_EMBED=tfidf python scripts/smoke_deepseek.py` 验证问答 + 复核简报 + 双字段模型审计；运行 `scripts/eval_track_a.py` / `scripts/eval_blind_v2.py` 可复现轨道 A 消融与 Week 4 冻结盲测。默认 `LLM_MODE=off`，CI 与离线环境零外发。
+> 启用 **DeepSeek（`deepseek-chat`）** 或其他 OpenAI 兼容接口（通义千问百炼 / 本机 Ollama）：在 `.env` 中设置 `LLM_MODE=openai_compat` 与 `LLM_API_KEY=<你的密钥>`，然后运行 `RAG_EMBED=tfidf python scripts/smoke_deepseek.py` 验证问答 + 复核简报 + 双字段模型审计；运行 [scripts/eval_track_a.py](scripts/eval_track_a.py) / [scripts/eval_blind_v2.py](scripts/eval_blind_v2.py) 可复现轨道 A 消融与 Week 4 冻结盲测。默认 `LLM_MODE=off`，CI 与离线环境零外发。
 
 > 本地不安装 `torch` / `sentence-transformers` 时，通过 `RAG_EMBED=tfidf` 使用纯离线字符二元 TF-IDF 向量（CI 默认模式）；装有 `requirements-bge.txt` 且缓存了 `BAAI/bge-small-zh-v1.5` 时默认使用 BGE。
 
@@ -75,11 +88,11 @@ python -m src.eval_runner                             # 全量评测 → artifac
 docker compose up --build      # 端口 8000，SQLite 与上传文件存放在 precheck_runtime 卷
 ```
 
-> Docker 构建与运行日志（Docker 29.9.3，`docker build --no-cache` 27.5s，healthy）见 `docs/DEPLOY.md` 与 `artifacts/docker/`（为 v1 改造前实测记录；v2 Week 1 新增的 `PyJWT` 已写入 `requirements.txt`）。默认镜像不含 torch，问答向量侧会退回 tfidf；需要 BGE 时加 `--build-arg WITH_BGE=1`。
+> Docker 构建与运行日志（Docker 29.9.3，`docker build --no-cache` 27.5s，healthy）见 [docs/DEPLOY.md](docs/DEPLOY.md) 与 [artifacts/docker/](artifacts/docker/)（为 v1 改造前实测记录；v2 Week 1 新增的 `PyJWT` 已写入 `requirements.txt`）。默认镜像不含 torch，问答向量侧会退回 tfidf；需要 BGE 时加 `--build-arg WITH_BGE=1`。
 
 ---
 
-## 5 分钟演示脚本
+## 5 分钟本地演示流程
 
 打开 http://127.0.0.1:8000/ ：
 
@@ -97,7 +110,22 @@ docker compose up --build      # 端口 8000，SQLite 与上传文件存放在 p
 5. **补件、再预审与审批岗确认（纵向 RBAC + 乐观锁）**：点击「加载样例补件包」（替换更正版 2025 年报并写 `replace_material` 审计）→ 再预审进入 `pending_review`；切到右上角 `user:approver_zhao`（审批岗赵）点击「人工确认通过」（请求自动携带 `expected_version` 防并发覆盖）→ 终态 `confirmed`。
 6. **全链路审计日志**：「审计日志」页签完整回放 JWT 登录、收单、替换、非法迁移、预审规则命中、复核简报、`llm_call`（同时记录 `requested_model` 与上游实际 `served_model`、脱敏计数与核验状态）及查看原文证据。
 
-> 历史 v1 基础截图见 `docs/screenshots/`（`1_received.png`、`2_precheck_need_supplement.png`、`4_qa_citation.png`、`5_audit_log.png`）。
+### 界面预览
+
+> 以下为 v1 基础界面截图（v2 在同一套零 CDN 布局上新增右上角 JWT 账号切换与「可溯源人工复核简报」面板）。
+
+| 自动预审与勾稽原文高亮（`need_supplement`） | 受控材料问答与页级原文引用 |
+| :---: | :---: |
+| ![自动预审结果与原文高亮](docs/screenshots/2_precheck_need_supplement.png) | ![受控问答与页级引用](docs/screenshots/4_qa_citation.png) |
+
+<details>
+<summary>展开查看其余界面截图（样例收单与全链路审计日志）</summary>
+
+| 样例收单与自动分类（`received`） | 全链路审计日志回放 |
+| :---: | :---: |
+| ![样例收单](docs/screenshots/1_received.png) | ![全链路审计日志](docs/screenshots/5_audit_log.png) |
+
+</details>
 
 其他样例：
 
@@ -128,7 +156,7 @@ curl -H "Authorization: Bearer $TOKEN" localhost:8000/api/applications/1/audit
 
 UI 右上角切换账号时会自动调用 `/api/auth/login` 重新签发 JWT 并刷新列表（可直观演示客户经理间水平隔离）。生产部署设置 `DEMO_AUTH_ENABLED=0` 即可关闭 `/api/demo-users`；旧版 `X-Actor` 与静态 `X-Token` 一律返回 `401`。
 
-## 规则清单（24 条，阈值见 `config/rules.json`）
+## 规则清单（24 条，阈值见 [config/rules.json](config/rules.json)）
 
 | 类别 | 规则 |
 |---|---|
@@ -136,11 +164,11 @@ UI 右上角切换账号时会自动调用 `/api/auth/login` 重新签发 JWT �
 | **一致性 CON**（high 命中会阻断） | CON-001 企业名称；CON-002 统一社会信用代码；CON-003 担保函被担保人及金额；CON-004 营业期限覆盖贷款到期日（medium）；CON-005 申请金额三处一致；CON-006 担保方式一致（medium） |
 | **预警 RISK**（只提示） | RISK-001 营收同比下降；RISK-002 资产负债率；RISK-003 盈利恶化；RISK-004 经营现金流连续为负；RISK-005 担保额 / 保证人净资产；RISK-006 保证人总敞口；RISK-007 申请额 / 营收 |
 
-要件清单（`config/checklist.json`）：借款申请书、营业执照（未过期）、近两年审计报告、保证担保函（担保方式为保证时必需）、征信授权书（≤90 天且签章）、股东会决议（≥1000 万时必需）。
+要件清单（[config/checklist.json](config/checklist.json)）：借款申请书、营业执照（未过期）、近两年审计报告、保证担保函（担保方式为保证时必需）、征信授权书（≤90 天且签章）、股东会决议（≥1000 万时必需）。
 
 ---
 
-## 评测结果（`python -m src.eval_runner` 实跑；完整报告见 `artifacts/eval_report.md`）
+## 评测结果（`python -m src.eval_runner` 实跑；完整报告见 [artifacts/eval_report.md](artifacts/eval_report.md)）
 
 | 评测 | 结果 |
 |---|---|
@@ -148,46 +176,53 @@ UI 右上角切换账号时会自动调用 `/api/auth/login` 重新签发 JWT �
 | ② 样例变异测试（192 例，含 18 个对照组） | FIN/CON 逐例一致 176/176；要件 16/16 |
 | ④ 样例 PDF vs TXT | 586/586 字段一致 |
 | ⑤ **真实年报·未篡改基线**（原 6 家，PDF 链路） | FIN 有效判定 60 条，**误报 0/60**（跳过 6 条 FIN-007：只有单期）；PDF/TXT 1635/1635 |
-| ⑤ **真实年报·未篡改扩展**（15 家标准双列年报，v2 Week 1） | FIN 有效判定 **150 条，误报 0/150**；PDF/TXT **3929/3929**（20 家全量扫描为 15/20 零误报，另 5 家版式局限见 `FAILURE_CASES` F-61） |
+| ⑤ **真实年报·未篡改扩展**（15 家标准双列年报，v2 Week 1） | FIN 有效判定 **150 条，误报 0/150**；PDF/TXT **3929/3929**（20 家全量扫描为 15/20 零误报，另 5 家版式局限见 [docs/FAILURE_CASES.md](docs/FAILURE_CASES.md) F-61） |
 | ⑤ **真实年报·篡改副本**（原 6 家，82 例 + 16 对照） | **检出 77/82 = 93.9%**（漏检 5 例是刻意保留的「营业收入」盲区，F-23）；对照组零命中 16/16 |
 | ⑥ **真实年报问答·holdout6 历史基线**（40 题，r6 冻结只测一次） | BGE hybrid 可答 **25/28 = 89.3%**；拒答 P/R **11/12 = 0.917**（v1 纯规则同批 6 家基线） |
-| ⑦ **轨道 A：四层架构消融对照**（`holdout7` 历史跨公司参考集 40 题，DeepSeek 实跑，见 `artifacts/TRACK_A_COMPARISON.md`） | 完整四层架构可答 **28/28 (100.0%)**、拒答 P/R **12/12 (1.000)**、**引用@1 `0.964`**（离线基线 `0.893`）；关闭 Decimal 工具后跌至 **23/28 (82.1%)**、拒答 P `0.706` 且触发 3 次核验拦截 |
-| ⑧ **Week 4 全新未见公司 60 题冻结盲测**（`eval-freeze-v2` 35/35 SHA-256 锁定，6 家全新非金融 A 股公司：比亚迪/北方华创/中国神华/五粮液/紫金矿业/中兴通讯，单次运行，见 `artifacts/BLIND_EVAL_V2.md`） | **四层受控 LLM**：原始机打可答 **41/42 (97.6%)** / 严格单位人工复核 **38/42 (90.5%)**，拒答召回 **18/18 (100.0%)**、拒答精确率 **18/19 (94.7%)**、**引用@1 `0.976`**、60 题总计 **59/60 (98.3%)**（严格人工 **56/60 = 93.3%**）；**同期离线纯规则基线**：可答 **36/42 (85.7%)** / 严格人工 **34/42 (81.0%)**，拒答召回 **16/18 (88.9%)**（出现 2 例他司串扰/未披露胡答），引用@1 `0.952` |
+| ⑦ **轨道 A：四层架构消融对照**（`holdout7` 历史跨公司参考集 40 题，DeepSeek 实跑，见 [artifacts/TRACK_A_COMPARISON.md](artifacts/TRACK_A_COMPARISON.md)） | 完整四层架构可答 **28/28 (100.0%)**、拒答 P/R **12/12 (1.000)**、**引用@1 `0.964`**（离线基线 `0.893`）；关闭 Decimal 工具后跌至 **23/28 (82.1%)**、拒答 P `0.706` 且触发 3 次核验拦截 |
+| ⑧ **Week 4 全新未见公司 60 题冻结盲测**（`eval-freeze-v2` 35/35 SHA-256 锁定，6 家全新非金融 A 股公司：比亚迪/北方华创/中国神华/五粮液/紫金矿业/中兴通讯，单次运行，见 [artifacts/BLIND_EVAL_V2.md](artifacts/BLIND_EVAL_V2.md)） | **四层受控 LLM**：原始机打可答 **41/42 (97.6%)** / 严格单位人工复核 **38/42 (90.5%)**，拒答召回 **18/18 (100.0%)**、拒答精确率 **18/19 (94.7%)**、**引用@1 `0.976`**、60 题总计 **59/60 (98.3%)**（严格人工 **56/60 = 93.3%**）；**同期离线纯规则基线**：可答 **36/42 (85.7%)** / 严格人工 **34/42 (81.0%)**，拒答召回 **16/18 (88.9%)**（出现 2 例他司串扰/未披露胡答），引用@1 `0.952` |
 | pytest | **219 passed**（`RAG_EMBED=tfidf`，含 JWT/IDOR 安全隔离、多线程乐观锁并发、出站脱敏与受控 LLM 硬校验、可溯源复核简报核验、冻结盲测脚手架及 15 家真实年报回归） |
 
-**怎么理解 Week 4 盲测的双口径数字**：代码与提示词先打 tag `eval-freeze-v2` 并做 35 份文件 SHA-256 存证，**之后**才拉取 6 家全新未见公司并锁定 `qa_blind_v2.sha256` 单次运行。受控 LLM 唯一 1 道机打拒答（`BV2-23`）正是 Fail-Closed 核验器成功拦下模型心算的 `4.43%`（原文为 `4.4%`）；人工逐条复核全部 42 题后，如实扣除了 3 例单位标签瑕疵（2 例源于解析器对无 `单位：` 前缀的 `人民币千元` 退回默认万元 `F-68`，1 例源于跨页续表丢失 `百万元` 表头 `F-69`），且严守防泄漏纪律不回改重跑。即便在最严格人工口径下，四层受控 LLM 仍在全新未见公司上以 **90.5% 可答 + 100.0% 拒答召回**显著优于离线纯规则基线（**+9.5% / +11.1%**）及 v1 r6 基线。
+**怎么理解 Week 4 盲测的双口径数字**：代码与提示词先打 tag [`eval-freeze-v2`](https://github.com/windy-dng/corp_credit_precheck_v2/tree/eval-freeze-v2) 并做 35 份文件 SHA-256 存证（[artifacts/FREEZE_MANIFEST.md](artifacts/FREEZE_MANIFEST.md)），**之后**才拉取 6 家全新未见公司并锁定 `qa_blind_v2.sha256` 单次运行。受控 LLM 唯一 1 道机打拒答（`BV2-23`）正是 Fail-Closed 核验器成功拦下模型心算的 `4.43%`（原文为 `4.4%`）；人工逐条复核全部 42 题后，如实扣除了 3 例单位标签瑕疵（2 例源于解析器对无 `单位：` 前缀的 `人民币千元` 退回默认万元 `F-68`，1 例源于跨页续表丢失 `百万元` 表头 `F-69`，均记入 [docs/FAILURE_CASES.md](docs/FAILURE_CASES.md)），且严守防泄漏纪律不回改重跑。即便在最严格人工口径下，四层受控 LLM 仍在全新未见公司上以 **90.5% 可答 + 100.0% 拒答召回**显著优于离线纯规则基线（**+9.5% / +11.1%**）及 v1 r6 基线。
 
 ## 项目结构
 
-```
-.env.example         环境变量模板（JWT 密钥 / DEMO_AUTH_ENABLED / RAG_EMBED / DeepSeek 等 OpenAI 兼容配置）
+```text
+LICENSE              MIT 开源协议
+PROJECT_SUMMARY.md   1 分钟项目总览（目标 / 架构 / 核心指标 / 遗留项）
+.env.example         环境变量模板（JWT / RAG_EMBED / OpenAI 兼容 LLM）
 .github/workflows/   GitHub Actions CI（RAG_EMBED=tfidf 自动回归）
-config/              checklist.json（要件清单）  rules.json（阈值 / 停用）
-data/samples/        4 家脱敏样例企业（txt + pdf + 补件包），manifest.json
-data/eval/           gold_samples.json  rule_mutations.json  real_mutations.json  qa_real_*.json  qa_blind_v2.json(.sha256)
-data/real/           20 家 A 股 2024 年报节选（PDF + TXT + meta.json）与 SOURCES.md
-data/real_blind_v2/  Week 4 盲测 6 家全新未见 A 股 2024 年报节选与 SOURCES.md
-artifacts/           FREEZE_MANIFEST.md  TRACK_A_COMPARISON.md/.json  BLIND_EVAL_V2.md/.json  eval_report.md
-src/api/             FastAPI 路由（JWT 登录 / 鉴权 / 乐观锁参数 / 响应脱敏 / review-brief）
-src/workflow/        state_machine.py  service.py（业务 + 行级 IDOR + 乐观锁 + 同事务审计）
-src/materials/       parser.py（PDF/TXT 版面解析）  checklist.py  dates.py
-src/rules/           engine.py（24 条 Decimal 规则）
-src/security/        auth.py（PBKDF2 口令哈希 / JWT / 角色权限）  masking.py（全链路脱敏）
-src/analytics.py     8 条审批岗 SQL 统计
-src/llm/             gateway.py（出站 PII 脱敏网关）  client.py（httpx OpenAI 兼容客户端，requested/served 双口径）
-src/rag/             retriever.py  types.py  gates.py  tools.py  llm_qa.py  verifier.py  review_brief.py  deterministic.py  qa.py
-src/db/              database.py（SQLite WAL，7 张表：含 applications.version 与 users.password_hash）
-src/ui/              index.html  app.js  style.css（原生 JS，内存态 JWT + 乐观锁 + 策略切换/核验标识 + 复核简报面板）
-scripts/             run_demo.sh/.bat  smoke_deepseek.py  eval_track_a.py  fetch_blind_v2_reports.py  eval_blind_v2.py  sql_analytics.py
-tests/               pytest（219 用例：状态机 / 解析 / 规则 / JWT+IDOR / 乐观锁并发 / 受控 LLM 与复核简报 / 盲测校验 / 真实年报回归）
-docs/                DESIGN.md  FAILURE_CASES.md  SQL_ANALYTICS.md  DEPLOY.md
+config/              checklist.json（要件清单）、rules.json（规则阈值）
+data/samples/        4 家脱敏样例企业（PDF/TXT + 补件包）与 manifest.json
+data/eval/           规则变异集、真实年报 QA 集与 qa_blind_v2(.sha256)
+data/real/           20 家 A 股 2024 年报节选与 SOURCES.md
+data/real_blind_v2/  Week 4 盲测 6 家全新未见 A 股年报节选与 SOURCES.md
+artifacts/           冻结存证、轨道 A 消融、Week 4 盲测与全量评测报告
+src/api/             FastAPI 路由（JWT 鉴权 / 乐观锁 / 脱敏 / 复核简报）
+src/workflow/        state_machine.py、service.py（IDOR / CAS / 同事务审计）
+src/materials/       parser.py（PDF/TXT 双列解析）、checklist.py、dates.py
+src/rules/           engine.py（24 条 Decimal 确定性规则）
+src/security/        auth.py（PBKDF2 / JWT / RBAC）、masking.py（全链路脱敏）
+src/analytics.py     8 条审批岗 SQL 统计（窗口函数 / json_extract）
+src/llm/             gateway.py（出站脱敏）、client.py（双口径模型审计）
+src/rag/             gates / tools / llm_qa / verifier / review_brief / retriever
+src/db/              database.py（SQLite WAL，7 张表含 version 与口令哈希）
+src/ui/              原生前端 UI（无 CDN：JWT 登录 / 乐观锁 / 复核简报）
+scripts/             一键启动脚本、DeepSeek 冒烟与轨道 A / 盲测评测脚本
+tests/               pytest 219 用例（权限 / 并发 / 受控 LLM / 盲测 / 年报回归）
+docs/                DESIGN / FAILURE_CASES / SQL_ANALYTICS / DEPLOY 与截图
 ```
 
 ---
 
 ## 评测冻结与复现
 
-- 冻结标签：[`eval-freeze-v2`](https://github.com/windy-dng/corp_credit_precheck_v2/tree/eval-freeze-v2)（代码与提示词冻结存证，35 份文件 SHA-256 见 `artifacts/FREEZE_MANIFEST.md`）
-- Week 4 盲测报告：`artifacts/BLIND_EVAL_V2.md`
-- Track A 对照：`artifacts/TRACK_A_COMPARISON.md`
+- 1 分钟项目总览：[PROJECT_SUMMARY.md](PROJECT_SUMMARY.md)
+- 冻结标签：[`eval-freeze-v2`](https://github.com/windy-dng/corp_credit_precheck_v2/tree/eval-freeze-v2)（代码与提示词冻结存证，35 份文件 SHA-256 见 [artifacts/FREEZE_MANIFEST.md](artifacts/FREEZE_MANIFEST.md)）
+- Week 4 盲测报告：[artifacts/BLIND_EVAL_V2.md](artifacts/BLIND_EVAL_V2.md)
+- Track A 消融对照：[artifacts/TRACK_A_COMPARISON.md](artifacts/TRACK_A_COMPARISON.md)
 - `.env` 与年报原文（`data/**/original/`）已忽略，不会进入仓库
+
+## 开源协议
+
+本项目采用 [MIT License](LICENSE) 开源。
